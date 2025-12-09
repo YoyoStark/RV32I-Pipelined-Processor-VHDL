@@ -28,7 +28,7 @@ def control_unit_logic(opcode):
     # =========================================================================
     signals["RegWrite"] = bit_3
     signals["MemRead"] = bit_4
-    signals["MemWrite"] = ((~bit_4) & (~bit_3) & ((bit_5) | (~bit_2))) & 1
+    signals["MemWrite"] = ((~bit_4 | bit_2) & (~bit_3) & ((bit_5) | (~bit_2))) & 1
     signals["ALUOp"] = lower_3_bits
 
     # ALUSrc logic
@@ -109,6 +109,8 @@ def control_unit_logic(opcode):
     # JMP (Unconditional)
 
     signals["Jump"] = ((bit_5 | bit_9) & bit_8) & 1
+    signals["Jump_Mem"] = ((bit_5 | bit_9) & bit_8 & bit_4) & 1
+    signals["Jump_Imm"] = ((bit_5 | bit_9) & bit_8 & ~bit_4) & 1
     signals["RegDst"] = ~(bit_3 & bit_8) & 0b1
     signals["AddrSrc"] = bit_2
     return signals
@@ -130,6 +132,8 @@ INSTRUCTION_SPECS = [
             "MemWrite": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "SP_Write": 0,
             "Flag_W": 0,
             "ALUOp": 5,
@@ -147,6 +151,8 @@ INSTRUCTION_SPECS = [
             "Jump": 0,
             "ALUOp": 6,
             "Flag_W": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
         },
     },
     {
@@ -161,6 +167,8 @@ INSTRUCTION_SPECS = [
             "Branch": 0,
             "Jump": 0,
             "ALUOp": 5,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
         },
     },
     {
@@ -178,6 +186,8 @@ INSTRUCTION_SPECS = [
             "ALUSrc": 0,
             "RegDst": 1,
             "MemtoReg": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
         },
     },
     {
@@ -207,6 +217,8 @@ INSTRUCTION_SPECS = [
             "SP_Write": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUOp": 4,
             "ALUSrc": 0,
             "Flag_W": 0,
@@ -224,6 +236,8 @@ INSTRUCTION_SPECS = [
             "MemtoReg": 2,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUOp": 7,
             "RegDst": 1,
             "Flag_W": 0,
@@ -242,6 +256,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 4,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "RegDst": 1,
             "MemtoReg": 0,
             "Flag_W": 0,
@@ -258,6 +274,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 7,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "Flag_W": 0,
         },  # Assuming Hardware implementation
     },
@@ -274,6 +292,8 @@ INSTRUCTION_SPECS = [
             "ALUSrc": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "RegDst": 1,
             "MemtoReg": 0,
         },
@@ -291,6 +311,8 @@ INSTRUCTION_SPECS = [
             "ALUSrc": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "RegDst": 1,
             "MemtoReg": 0,
         },
@@ -307,6 +329,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 1,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUSrc": 0,
             "RegDst": 1,
             "MemtoReg": 0,
@@ -325,6 +349,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "RegDst": 0,
             "MemtoReg": 0,
         },
@@ -341,6 +367,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 6,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUSrc": 2,
             "AddrSrc": 1,
             "Flag_W": 0,
@@ -357,6 +385,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUSrc": 2,
             "RegDst": 1,
             "AddrSrc": 0,
@@ -376,6 +406,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 3,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "RegDst": 0,
             "MemtoReg": 0,
             "Flag_W": 0,
@@ -394,6 +426,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "RegDst": 0,
             "AddrSrc": 0,
             "Flag_W": 0,
@@ -411,6 +445,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 0,
             "Branch": 0,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "AddrSrc": 0,
             "Flag_W": 0,
         },
@@ -426,6 +462,8 @@ INSTRUCTION_SPECS = [
             "SP_Write": 0,
             "Branch": 3,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUOp": 6,
             "Flag_W": 0,
         },
@@ -440,6 +478,8 @@ INSTRUCTION_SPECS = [
             "SP_Write": 0,
             "Branch": 2,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUOp": 6,
             "Flag_W": 0,
         },
@@ -454,6 +494,8 @@ INSTRUCTION_SPECS = [
             "SP_Write": 0,
             "Branch": 1,
             "Jump": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 0,
             "ALUOp": 6,
             "Flag_W": 0,
         },
@@ -469,6 +511,8 @@ INSTRUCTION_SPECS = [
             "Branch": 0,
             "Jump": 1,
             "Flag_W": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 1,
         },
     },
     {
@@ -484,6 +528,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 6,
             "ALUSrc": 2,
             "Flag_W": 0,
+            "Jump_Mem": 0,
+            "Jump_Imm": 1,
         },
     },
     {
@@ -499,14 +545,16 @@ INSTRUCTION_SPECS = [
             "Jump": 1,
             "ALUSrc": 2,
             "Flag_W": 0,
+            "Jump_Mem": 1,
+            "Jump_Imm": 0,
         },
     },
     {
         "name": "INT",
-        "opcode": 0b0100100110,  # MemWr=1(Push PC), Bit5=1, ALUOp=6 0100100110
+        "opcode": 0b0100110110,  # MemWr=1(Push PC), Bit5=1, ALUOp=6 0100100110
         "expected": {
             "RegWrite": 0,
-            "MemRead": 0,
+            "MemRead": 1,
             "MemWrite": 1,
             "SP_Write": 1,
             "Branch": 0,
@@ -514,6 +562,8 @@ INSTRUCTION_SPECS = [
             "ALUOp": 6,
             "ALUSrc": 2,
             "Flag_W": 0,
+            "Jump_Mem": 1,
+            "Jump_Imm": 0,
         },
     },
     {
@@ -529,6 +579,8 @@ INSTRUCTION_SPECS = [
             "Branch": 0,
             "Jump": 1,
             "ALUSrc": 2,
+            "Jump_Mem": 1,
+            "Jump_Imm": 0,
         },
     },
 ]
