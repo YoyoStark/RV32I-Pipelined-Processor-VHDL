@@ -4,60 +4,57 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity memory is
     generic (
-        Address_bits : INTEGER := 18;  
-        Data_width   : INTEGER := 32   
+        Address_bits : integer := 18;
+        Data_width   : integer := 32
     );
     port(
-        clk     : in  std_logic;
-        reset   : in  std_logic;
-        
-        WriteAddress : in std_logic_vector(Address_bits - 1 downto 0);
-        ReadAddress  : in std_logic_vector(Address_bits - 1 downto 0);
-        Write_data   : in std_logic_vector(Data_width - 1 downto 0);
-        Read_data    : out std_logic_vector(Data_width - 1 downto 0);
+        clk       : in  std_logic;
+        reset     : in  std_logic;
 
-        --control signals
-        wr_en   : in  std_logic;  -- write enable
-        re_en   : in  std_logic   -- read enable
+        addr      : in  std_logic_vector(Address_bits - 1 downto 0);
+        data_in   : in  std_logic_vector(Data_width - 1 downto 0);
+        data_out  : out std_logic_vector(Data_width - 1 downto 0);
+
+        wr_en     : in  std_logic;  
+        re_en     : in  std_logic  
     );
 end entity;
 
 architecture Behavioral of memory is
 
-    type memory_array IS ARRAY (0 TO 2**Address_bits - 1)
-        OF STD_LOGIC_VECTOR(Data_width - 1 DOWNTO 0);
+    type memory_array is array (0 to 2**Address_bits - 1)
+        of std_logic_vector(Data_width - 1 downto 0);
 
-    signal memory : memory_array := (OTHERS => (OTHERS => '0'));
-    signal read_data_reg : std_logic_vector(Data_width - 1 downto 0);
+    signal mem : memory_array := (others => (others => '0'));
+    --signal data_out_reg : std_logic_vector(Data_width - 1 downto 0);
 
 begin
 
-    --  WRITE PROCESS 
-    process(clk)
+    -- WRITE PROCESS (rising edge only)
+    
+    write_proc : process(clk)
     begin
         if rising_edge(clk) then
             if reset = '1' then
-                memory <= (OTHERS => (OTHERS => '0'));
-            else
-                if wr_en = '1' then
-                    memory(to_integer(unsigned(WriteAddress))) <= Write_data;
-                end if;
+                mem <= (others => (others => '0'));
+            elsif wr_en = '1' then
+                mem(to_integer(unsigned(addr))) <= data_in;
             end if;
         end if;
     end process;
 
-    --  READ PROCESS 
-    process(ReadAddress, re_en, memory, reset)
+    -- READ PROCESS 
+    read_proc : process(addr, re_en, mem)
     begin
-        if reset = '1' then
-            read_data_reg <= (others => '0');
-        elsif re_en = '1' then
-            read_data_reg <= memory(to_integer(unsigned(ReadAddress)));
+        if re_en = '1' then
+            data_out <= mem(to_integer(unsigned(addr)));
         else
-            read_data_reg <= (others => '0');  
+            data_out <= (others => '0');  -- output 0 when not reading
         end if;
     end process;
 
-    Read_data <= read_data_reg;
+
+
+    --data_out <= data_out_reg;
 
 end Behavioral;
