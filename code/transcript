@@ -1,0 +1,127 @@
+# do run.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 02:15:49 on Dec 13,2025
+# vcom -reportprogress 300 -work work components/ALU/oneBitAdder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity oneBitAdder
+# -- Compiling architecture oba of oneBitAdder
+# End time: 02:15:49 on Dec 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 02:15:49 on Dec 13,2025
+# vcom -reportprogress 300 -work work components/ALU/NBitAdder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Full_N_Adder
+# -- Compiling architecture F_nadd of Full_N_Adder
+# End time: 02:15:49 on Dec 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 02:15:49 on Dec 13,2025
+# vcom -reportprogress 300 -work work components/ALU/CarrySelecterAdder_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity CarrySelectAdder_N
+# -- Compiling architecture rtl of CarrySelectAdder_N
+# End time: 02:15:49 on Dec 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 02:15:50 on Dec 13,2025
+# vcom -reportprogress 300 -work work components/ALU/Adder_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity AdderN
+# -- Compiling architecture adderN of AdderN
+# End time: 02:15:50 on Dec 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 02:15:50 on Dec 13,2025
+# vcom -reportprogress 300 -work work components/ALU/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture YoyoStark of ALU
+# End time: 02:15:50 on Dec 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 02:15:50 on Dec 13,2025
+# vcom -reportprogress 300 -work work components/ALU/ALU_tb.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity Stark_tb
+# -- Compiling architecture yoyostark of Stark_tb
+# End time: 02:15:50 on Dec 13,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim -voptargs="+acc" work.Stark_tb 
+# Start time: 02:15:50 on Dec 13,2025
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.stark_tb(yoyostark)
+# Loading work.alu(yoyostark)
+# Loading work.addern(addern)
+# Loading work.full_n_adder(f_nadd)
+# Loading work.onebitadder(oba)
+# Loading work.carryselectadder_n(rtl)
+# hexadecimal
+# ** Note: -------------------------------------------
+#    Time: 0 ps  Iteration: 0  Instance: /stark_tb
+# ** Note: PART 1: Looping Opcodes with A=10, B=5
+#    Time: 0 ps  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 0 ps  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 80 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: PART 2: Testing Negative Flag (10 - 20)
+#    Time: 80 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 80 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 90 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: PART 3: Testing Carry Flag (Max + 1)
+#    Time: 90 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 90 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 100 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: PART 4: Testing Zero Flag on Subtraction (50 - 50)
+#    Time: 100 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 100 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 110 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: PART 5: Testing Underflow/Borrow (0 - 1)
+#    Time: 110 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 110 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 120 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: PART 6: Testing Zero Flag on Logic (0xAA.. AND 0x55..)
+#    Time: 120 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 120 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 130 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: PART 7: Testing Swap with Identical Values
+#    Time: 130 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 130 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 140 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: ALL CHECKS PASSED SUCCESSFULLY.
+#    Time: 140 ns  Iteration: 0  Instance: /stark_tb
+# ** Note: -------------------------------------------
+#    Time: 140 ns  Iteration: 0  Instance: /stark_tb
+# End time: 02:15:57 on Dec 13,2025, Elapsed time: 0:00:07
+# Errors: 0, Warnings: 0

@@ -1,6 +1,7 @@
 m255
 K4
 z2
+!s11e vcom 2020.1 2020.02, Feb 28 2020
 13
 !s112 1.1
 !i10d 8192
@@ -8,3 +9,253 @@ z2
 !i10f 100
 cModel Technology
 dD:/college/Arch/labs/lab5
+Eaddern
+Z0 w1765580590
+Z1 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z2 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 62
+Z3 dC:/Users/Yahia Galal/OneDrive/Desktop/Faculty of Engineering/Year-4/Courses/Computer Architecture/CMPS301-Project/code
+Z4 8components/ALU/Adder_N.vhd
+Z5 Fcomponents/ALU/Adder_N.vhd
+l0
+L4 1
+VT[JEX18RGL0]PRDRJNPaO1
+!s100 7?icj8zbCCMGdN_[0Ncl11
+Z6 OV;C;2020.1;71
+32
+Z7 !s110 1765584950
+!i10b 1
+Z8 !s108 1765584950.000000
+Z9 !s90 -reportprogress|300|-work|work|components/ALU/Adder_N.vhd|
+Z10 !s107 components/ALU/Adder_N.vhd|
+!i113 1
+Z11 o-work work
+Z12 tExplicit 1 CvgOpt 0
+Aaddern
+R1
+R2
+DEx4 work 6 addern 0 22 T[JEX18RGL0]PRDRJNPaO1
+!i122 62
+l45
+L17 62
+VEc]iU1EI:iJ<PJ?XO`XZ63
+!s100 Uzo`ohY2ZY?>hbMC`PJ5J2
+R6
+32
+R7
+!i10b 1
+R8
+R9
+R10
+!i113 1
+R11
+R12
+Ealu
+Z13 w1765575760
+Z14 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+R1
+R2
+!i122 63
+R3
+Z15 8components/ALU/ALU.vhd
+Z16 Fcomponents/ALU/ALU.vhd
+l0
+L5 1
+V=m4K`kXHfWYDEgKGmlkP_2
+!s100 ^Zb47n:fTm7[;h^FEkVN22
+R6
+32
+R7
+!i10b 1
+R8
+Z17 !s90 -reportprogress|300|-work|work|components/ALU/ALU.vhd|
+Z18 !s107 components/ALU/ALU.vhd|
+!i113 1
+R11
+R12
+Ayoyostark
+R14
+R1
+R2
+DEx4 work 3 alu 0 22 =m4K`kXHfWYDEgKGmlkP_2
+!i122 63
+l48
+L15 113
+VKDU8oC>c_CdE0IYje67GV2
+!s100 =O@R:JFNC6W7@l^e5H9_z2
+R6
+32
+R7
+!i10b 1
+R8
+R17
+R18
+!i113 1
+R11
+R12
+Ecarryselectadder_n
+Z19 w1760595323
+R1
+R2
+!i122 61
+R3
+Z20 8components/ALU/CarrySelecterAdder_N.vhd
+Z21 Fcomponents/ALU/CarrySelecterAdder_N.vhd
+l0
+L4 1
+Vi^WXIJUaH]7Yajfz_<Klc2
+!s100 kL>4C;31^L<72>XMAnlW^2
+R6
+32
+Z22 !s110 1765584949
+!i10b 1
+Z23 !s108 1765584949.000000
+Z24 !s90 -reportprogress|300|-work|work|components/ALU/CarrySelecterAdder_N.vhd|
+Z25 !s107 components/ALU/CarrySelecterAdder_N.vhd|
+!i113 1
+R11
+R12
+Artl
+R1
+R2
+DEx4 work 18 carryselectadder_n 0 22 i^WXIJUaH]7Yajfz_<Klc2
+!i122 61
+l27
+L14 30
+VI_5DhBIEaNRBNEncl9iHJ1
+!s100 7DMT@A2=Z<441RGa2leRD1
+R6
+32
+R22
+!i10b 1
+R23
+R24
+R25
+!i113 1
+R11
+R12
+Efull_n_adder
+Z26 w1759571958
+R1
+R2
+!i122 60
+R3
+Z27 8components/ALU/NBitAdder.vhd
+Z28 Fcomponents/ALU/NBitAdder.vhd
+l0
+L4 1
+V>aD`BP]Jn[NW:b`6]VR][1
+!s100 I<oKPUBg02gNE4cOQbiAV0
+R6
+32
+R22
+!i10b 1
+R23
+Z29 !s90 -reportprogress|300|-work|work|components/ALU/NBitAdder.vhd|
+Z30 !s107 components/ALU/NBitAdder.vhd|
+!i113 1
+R11
+R12
+Af_nadd
+R1
+R2
+DEx4 work 12 full_n_adder 0 22 >aD`BP]Jn[NW:b`6]VR][1
+!i122 60
+l25
+L15 17
+VG6M>gN<NcPO8]Z2j>1[lN2
+!s100 M:IDLi:czlY9IWk<dKkA23
+R6
+32
+R22
+!i10b 1
+R23
+R29
+R30
+!i113 1
+R11
+R12
+Eonebitadder
+Z31 w1759528170
+R1
+R2
+!i122 59
+R3
+Z32 8components/ALU/oneBitAdder.vhd
+Z33 Fcomponents/ALU/oneBitAdder.vhd
+l0
+L4 1
+V=<h19h@Tk7SBUGgCN[<m00
+!s100 g7VN:3DUZ3fR:ee<n9@dc0
+R6
+32
+R22
+!i10b 1
+R23
+Z34 !s90 -reportprogress|300|-work|work|components/ALU/oneBitAdder.vhd|
+Z35 !s107 components/ALU/oneBitAdder.vhd|
+!i113 1
+R11
+R12
+Aoba
+R1
+R2
+DEx4 work 11 onebitadder 0 22 =<h19h@Tk7SBUGgCN[<m00
+!i122 59
+l12
+L11 5
+VY`0@@l7^4Bn[hM<iob77`1
+!s100 =n:@7mRag03`BLTF]4B_<1
+R6
+32
+R22
+!i10b 1
+R23
+R34
+R35
+!i113 1
+R11
+R12
+Estark_tb
+Z36 w1765582026
+R14
+R1
+R2
+!i122 64
+R3
+Z37 8components/ALU/ALU_tb.vhd
+Z38 Fcomponents/ALU/ALU_tb.vhd
+l0
+L5 1
+V7LZd>aK^gR<Bbz;:k8DfL3
+!s100 ]1e7^^O57f>HKB@7hQE?i0
+R6
+32
+R7
+!i10b 1
+R8
+Z39 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
+Z40 !s107 components/ALU/ALU_tb.vhd|
+!i113 1
+R11
+R12
+Ayoyostark
+R14
+R1
+R2
+Z41 DEx4 work 8 stark_tb 0 22 7LZd>aK^gR<Bbz;:k8DfL3
+!i122 64
+l32
+Z42 L8 195
+Z43 VJ0]MO>UFPBHdZlV971BmK0
+Z44 !s100 :z>V6ToOJMnc[NEUz<i?z3
+R6
+32
+R7
+!i10b 1
+R8
+R39
+R40
+!i113 1
+R11
+R12
