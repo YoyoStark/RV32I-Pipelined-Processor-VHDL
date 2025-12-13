@@ -1,0 +1,55 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use work.cpu_pkg.all;
+
+entity PCSrc_Control_Unit is
+    Port ( opcode : in  std_logic_vector (9 downto 0);
+            reset : in std_logic;
+            Jump_Mem : in std_logic;
+            Branch : in std_logic_vector (1 downto 0);
+            PCSrc : out std_logic_vector (1 downto 0)
+    );
+end PCSrc_Control_Unit;
+
+architecture arch_pc_src_control_unit of PCSrc_Control_Unit is
+
+    signal bit_0, bit_1, bit_2, bit_3, bit_4, bit_5 : std_logic;
+    signal bit_6, bit_7, bit_8, bit_9 : std_logic;
+    signal Jump_Imm : std_logic;
+
+BEGIN
+
+    -- Extract bits from opcode
+    bit_0 <= opcode(0);
+    bit_1 <= opcode(1);
+    bit_2 <= opcode(2);
+    bit_3 <= opcode(3);
+    bit_4 <= opcode(4);
+    bit_5 <= opcode(5);
+    bit_6 <= opcode(6);
+    bit_7 <= opcode(7);
+    bit_8 <= opcode(8);
+    bit_9 <= opcode(9);
+
+    Jump_Imm <= (bit_5 or bit_9) and bit_8 and (not bit_4);
+    -- Decode Logic
+    process(reset, opcode, Jump_Mem, Branch)
+    begin
+        if reset = '1' then
+            PCSrc <= "00"; -- pc+1
+        else
+            if Jump_Mem = '1' then
+                PCSrc <= "01"; -- jump to mem address
+            elsif Jump_Imm = '1' then
+                PCSrc <= "10"; -- jump to immediate address
+            elsif (Branch(0) or Branch(1)) = '1' then
+                PCSrc <= "11"; -- branch
+            else
+                PCSrc <= "00"; -- pc+1
+            end if;
+
+        end if;
+    end process;
+
+end architecture arch_pc_src_control_unit;
