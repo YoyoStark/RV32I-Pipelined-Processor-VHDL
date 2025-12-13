@@ -135,12 +135,12 @@ R25
 R11
 R12
 Econtrol_unit
-Z26 w1765623237
-Z27 DPx4 work 7 cpu_pkg 0 22 OnnV9FU3PUAzRB;[T@>B>1
+Z26 w1765626952
+Z27 DPx4 work 7 cpu_pkg 0 22 KUUaC@;[F8f:ie7oNkPG@3
 R14
 R1
 R2
-!i122 103
+!i122 118
 Z28 dD:/college/Arch/project/CMPS301-Project/code
 Z29 8components\control_unit\control_unit.vhd
 Z30 Fcomponents\control_unit\control_unit.vhd
@@ -150,9 +150,9 @@ VAkW6@1Q6Dckk]BfD8kG=S2
 !s100 gBc?i^_hL:f`nB^;G86=12
 R6
 32
-Z31 !s110 1765626794
+Z31 !s110 1765635442
 !i10b 1
-Z32 !s108 1765626794.000000
+Z32 !s108 1765635442.000000
 Z33 !s90 components\control_unit\control_unit.vhd|
 Z34 !s107 components\control_unit\control_unit.vhd|
 !i113 1
@@ -163,7 +163,7 @@ R14
 R1
 R2
 DEx4 work 12 control_unit 0 22 AkW6@1Q6Dckk]BfD8kG=S2
-!i122 103
+!i122 118
 l18
 L13 84
 V9HI;M_g?c:3FF<jP0GSOG1
@@ -225,15 +225,15 @@ R12
 Pcpu_pkg
 R1
 R2
-!i122 102
-w1765623344
+!i122 117
+w1765635431
 R28
 8pkg\records.vhd
 Fpkg\records.vhd
 l0
 L4 1
-VOnnV9FU3PUAzRB;[T@>B>1
-!s100 `Xl>z`<bCCO06GR7do?^O3
+VKUUaC@;[F8f:ie7oNkPG@3
+!s100 9PogKKJQ[WQ7^4TC7=hSP1
 R6
 32
 R31
@@ -326,26 +326,26 @@ R53
 R11
 R12
 Epcsrc_control_unit
-Z54 w1765626790
+R26
 R27
 R14
 R1
 R2
-!i122 104
+!i122 119
 R28
-Z55 8components\control_unit\pc_src_control_unit.vhd
-Z56 Fcomponents\control_unit\pc_src_control_unit.vhd
+Z54 8components\control_unit\pc_src_control_unit.vhd
+Z55 Fcomponents\control_unit\pc_src_control_unit.vhd
 l0
 L6 1
 V0DQhhUhC]?Y]FdLCI?Ok>2
 !s100 N7:MI?gNM1EPb:Hheh;=d0
 R6
 32
-Z57 !s110 1765626795
+R31
 !i10b 1
 R32
-Z58 !s90 components\control_unit\pc_src_control_unit.vhd|
-Z59 !s107 components\control_unit\pc_src_control_unit.vhd|
+Z56 !s90 components\control_unit\pc_src_control_unit.vhd|
+Z57 !s107 components\control_unit\pc_src_control_unit.vhd|
 !i113 1
 R12
 Aarch_pc_src_control_unit
@@ -353,30 +353,30 @@ R27
 R14
 R1
 R2
-Z60 DEx4 work 18 pcsrc_control_unit 0 22 0DQhhUhC]?Y]FdLCI?Ok>2
-!i122 104
+Z58 DEx4 work 18 pcsrc_control_unit 0 22 0DQhhUhC]?Y]FdLCI?Ok>2
+!i122 119
 l21
-Z61 L15 41
-Z62 VbP7ZP?k^Q_hTn[f<:>nN01
-Z63 !s100 ^flA]nSJmDhag9ElhFQ`C3
+Z59 L15 41
+Z60 VbP7ZP?k^Q_hTn[f<:>nN01
+Z61 !s100 ^flA]nSJmDhag9ElhFQ`C3
 R6
 32
-R57
+R31
 !i10b 1
 R32
-R58
-R59
+R56
+R57
 !i113 1
 R12
 Estark_tb
-Z64 w1765582026
+Z62 w1765582026
 R14
 R1
 R2
 !i122 64
 R3
-Z65 8components/ALU/ALU_tb.vhd
-Z66 Fcomponents/ALU/ALU_tb.vhd
+Z63 8components/ALU/ALU_tb.vhd
+Z64 Fcomponents/ALU/ALU_tb.vhd
 l0
 L5 1
 V7LZd>aK^gR<Bbz;:k8DfL3
@@ -386,8 +386,8 @@ R6
 R7
 !i10b 1
 R8
-Z67 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
-Z68 !s107 components/ALU/ALU_tb.vhd|
+Z65 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
+Z66 !s107 components/ALU/ALU_tb.vhd|
 !i113 1
 R11
 R12
@@ -406,8 +406,8 @@ R6
 R7
 !i10b 1
 R8
-R67
-R68
+R65
+R66
 !i113 1
 R11
 R12
