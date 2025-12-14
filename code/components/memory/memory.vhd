@@ -1,11 +1,14 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
+use std.textio.all;
+use ieee.std_logic_textio.all;
 
 entity memory is
     generic (
         Address_bits : integer := 18;
-        Data_width   : integer := 32
+        Data_width   : integer := 32;
+        Filename     : string  := "components/memory/program2.mem" -- File to initialize memory from
     );
     port(
         clk       : in  std_logic;
@@ -25,7 +28,29 @@ architecture Behavioral of memory is
     type memory_array is array (0 to 2**Address_bits - 1)
         of std_logic_vector(Data_width - 1 downto 0);
 
-    signal mem : memory_array := (others => (others => '0'));
+impure function InitRamFromFile(RamFileName : in string) return memory_array is
+    file RamFile : text open read_mode is RamFileName;
+        variable RamFileLine : line;
+        variable temp_data   : std_logic_vector(Data_width-1 downto 0);
+        variable temp_mem    : memory_array := (others => (others => '0'));
+        variable index       : integer := 0;
+    begin
+        while not endfile(RamFile) loop
+            readline(RamFile, RamFileLine);
+            read(RamFileLine, temp_data);
+            temp_mem(index) := temp_data;
+            index := index + 1;
+            
+            -- Safety break if file is longer than memory
+            if index >= 2**Address_bits then exit; end if;
+        end loop;
+        return temp_mem;
+    end function;
+
+    -- Initialize signal using the function
+    signal mem : memory_array := InitRamFromFile(Filename);
+
+    --signal mem : memory_array := (others => (others => '0'));
     --signal data_out_reg : std_logic_vector(Data_width - 1 downto 0);
 
 begin

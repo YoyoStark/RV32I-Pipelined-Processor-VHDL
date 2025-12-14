@@ -284,14 +284,59 @@ R48
 !i113 1
 R11
 R12
+Ememory
+Z49 w1765755273
+Z50 DPx4 ieee 16 std_logic_textio 0 22 ^l:n6VFdg74Q?CKDhjD]D3
+R14
+R1
+R2
+!i122 128
+R3
+Z51 8components/memory/memory.vhd
+Z52 Fcomponents/memory/memory.vhd
+l0
+L7 1
+VNJcW:i^HJ7U_QRF[<115Q3
+!s100 >zz8Lg>aZ`oB2HAReFEe[0
+R6
+32
+Z53 !s110 1765755397
+!i10b 1
+Z54 !s108 1765755397.000000
+Z55 !s90 -reportprogress|300|-work|work|components/memory/memory.vhd|
+Z56 !s107 components/memory/memory.vhd|
+!i113 1
+R11
+R12
+Abehavioral
+R50
+R14
+R1
+R2
+Z57 DEx4 work 6 memory 0 22 NJcW:i^HJ7U_QRF[<115Q3
+!i122 128
+l56
+Z58 L26 60
+Z59 VUE2:3nP1V0kI1B<Vc0MFk0
+Z60 !s100 _OaDgQgf6DOfHM6J;6:i?1
+R6
+32
+R53
+!i10b 1
+R54
+R55
+R56
+!i113 1
+R11
+R12
 Eonebitadder
-Z49 w1759528170
+Z61 w1759528170
 R1
 R2
 !i122 59
 R3
-Z50 8components/ALU/oneBitAdder.vhd
-Z51 Fcomponents/ALU/oneBitAdder.vhd
+Z62 8components/ALU/oneBitAdder.vhd
+Z63 Fcomponents/ALU/oneBitAdder.vhd
 l0
 L4 1
 V=<h19h@Tk7SBUGgCN[<m00
@@ -301,8 +346,8 @@ R6
 R22
 !i10b 1
 R23
-Z52 !s90 -reportprogress|300|-work|work|components/ALU/oneBitAdder.vhd|
-Z53 !s107 components/ALU/oneBitAdder.vhd|
+Z64 !s90 -reportprogress|300|-work|work|components/ALU/oneBitAdder.vhd|
+Z65 !s107 components/ALU/oneBitAdder.vhd|
 !i113 1
 R11
 R12
@@ -320,8 +365,8 @@ R6
 R22
 !i10b 1
 R23
-R52
-R53
+R64
+R65
 !i113 1
 R11
 R12
@@ -333,8 +378,8 @@ R1
 R2
 !i122 119
 R28
-Z54 8components\control_unit\pc_src_control_unit.vhd
-Z55 Fcomponents\control_unit\pc_src_control_unit.vhd
+Z66 8components\control_unit\pc_src_control_unit.vhd
+Z67 Fcomponents\control_unit\pc_src_control_unit.vhd
 l0
 L6 1
 V0DQhhUhC]?Y]FdLCI?Ok>2
@@ -344,8 +389,8 @@ R6
 R31
 !i10b 1
 R32
-Z56 !s90 components\control_unit\pc_src_control_unit.vhd|
-Z57 !s107 components\control_unit\pc_src_control_unit.vhd|
+Z68 !s90 components\control_unit\pc_src_control_unit.vhd|
+Z69 !s107 components\control_unit\pc_src_control_unit.vhd|
 !i113 1
 R12
 Aarch_pc_src_control_unit
@@ -353,30 +398,30 @@ R27
 R14
 R1
 R2
-Z58 DEx4 work 18 pcsrc_control_unit 0 22 0DQhhUhC]?Y]FdLCI?Ok>2
+DEx4 work 18 pcsrc_control_unit 0 22 0DQhhUhC]?Y]FdLCI?Ok>2
 !i122 119
 l21
-Z59 L15 41
-Z60 VbP7ZP?k^Q_hTn[f<:>nN01
-Z61 !s100 ^flA]nSJmDhag9ElhFQ`C3
+L15 41
+VbP7ZP?k^Q_hTn[f<:>nN01
+!s100 ^flA]nSJmDhag9ElhFQ`C3
 R6
 32
 R31
 !i10b 1
 R32
-R56
-R57
+R68
+R69
 !i113 1
 R12
 Estark_tb
-Z62 w1765582026
+Z70 w1765582026
 R14
 R1
 R2
 !i122 64
 R3
-Z63 8components/ALU/ALU_tb.vhd
-Z64 Fcomponents/ALU/ALU_tb.vhd
+Z71 8components/ALU/ALU_tb.vhd
+Z72 Fcomponents/ALU/ALU_tb.vhd
 l0
 L5 1
 V7LZd>aK^gR<Bbz;:k8DfL3
@@ -386,8 +431,8 @@ R6
 R7
 !i10b 1
 R8
-Z65 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
-Z66 !s107 components/ALU/ALU_tb.vhd|
+Z73 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
+Z74 !s107 components/ALU/ALU_tb.vhd|
 !i113 1
 R11
 R12
@@ -406,8 +451,8 @@ R6
 R7
 !i10b 1
 R8
-R65
-R66
+R73
+R74
 !i113 1
 R11
 R12

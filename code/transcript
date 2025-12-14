@@ -1,176 +1,186 @@
-# ERROR: No extended dataflow license exists
-# do {components\control_unit\run_control_unit_tb.do}
+# do memory.do
+# ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 13:09:02 on Dec 13,2025
-# vcom -reportprogress 300 -2008 pkg/records.vhd 
-# -- Loading package STANDARD
-# -- Loading package TEXTIO
-# -- Loading package std_logic_1164
-# -- Compiling package cpu_pkg
-# End time: 13:09:02 on Dec 13,2025, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 13:09:02 on Dec 13,2025
-# vcom -reportprogress 300 -2008 components/control_unit/control_unit.vhd 
+# Start time: 01:29:37 on Dec 15,2025
+# vcom -reportprogress 300 -work work components/memory/memory.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Loading package NUMERIC_STD
-# -- Loading package cpu_pkg
-# -- Compiling entity Control_Unit
-# -- Compiling architecture arch_control_unit of Control_Unit
-# End time: 13:09:02 on Dec 13,2025, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
+# -- Loading package std_logic_textio
+# -- Compiling entity memory
+# -- Compiling architecture Behavioral of memory
+# ** Warning: components/memory/memory.vhd(31): (vcom-1194) FILE declaration was written using VHDL 1987 syntax.
+# ** Error: components/memory/memory.vhd(50): (vcom-1136) Unknown identifier "Filename".
+# ** Error: components/memory/memory.vhd(52): (vcom-1294) Declaration with designator "mem" already exists in this region.
+# ** =====> Prior declaration of "mem" is at components/memory/memory.vhd(50).
+# ** Note: components/memory/memory.vhd(84): VHDL Compiler exiting
+# End time: 01:29:37 on Dec 15,2025, Elapsed time: 0:00:00
+# Errors: 2, Warnings: 1
+# ** Error: C:/intelFPGA/20.1/modelsim_ase/win32aloem/vcom failed.
+# Error in macro ./memory.do line 3
+# C:/intelFPGA/20.1/modelsim_ase/win32aloem/vcom failed.
+#     while executing
+# "vcom -work work components/memory/memory.vhd"
+do memory.do
+# ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 13:09:02 on Dec 13,2025
-# vcom -reportprogress 300 -2008 components/control_unit/control_unit_tb.vhd 
+# Start time: 01:31:10 on Dec 15,2025
+# vcom -reportprogress 300 -work work components/memory/memory.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Loading package NUMERIC_STD
-# -- Loading package cpu_pkg
-# -- Compiling entity Control_Unit_TB
-# -- Compiling architecture tb_behavior of Control_Unit_TB
-# End time: 13:09:02 on Dec 13,2025, Elapsed time: 0:00:00
-# Errors: 0, Warnings: 0
-# vsim -c work.Control_Unit_TB 
-# Start time: 13:09:03 on Dec 13,2025
+# -- Loading package std_logic_textio
+# -- Compiling entity memory
+# -- Compiling architecture Behavioral of memory
+# ** Warning: components/memory/memory.vhd(32): (vcom-1194) FILE declaration was written using VHDL 1987 syntax.
+# ** Error: components/memory/memory.vhd(53): (vcom-1294) Declaration with designator "mem" already exists in this region.
+# ** =====> Prior declaration of "mem" is at components/memory/memory.vhd(51).
+# ** Note: components/memory/memory.vhd(85): VHDL Compiler exiting
+# End time: 01:31:11 on Dec 15,2025, Elapsed time: 0:00:01
+# Errors: 1, Warnings: 1
+# ** Error: C:/intelFPGA/20.1/modelsim_ase/win32aloem/vcom failed.
+# Error in macro ./memory.do line 3
+# C:/intelFPGA/20.1/modelsim_ase/win32aloem/vcom failed.
+#     while executing
+# "vcom -work work components/memory/memory.vhd"
+do memory.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 01:32:04 on Dec 15,2025
+# vcom -reportprogress 300 -work work components/memory/memory.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package std_logic_textio
+# -- Compiling entity memory
+# -- Compiling architecture Behavioral of memory
+# ** Warning: components/memory/memory.vhd(32): (vcom-1194) FILE declaration was written using VHDL 1987 syntax.
+# End time: 01:32:04 on Dec 15,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 1
+# vsim memory 
+# Start time: 01:32:04 on Dec 15,2025
 # Loading std.standard
 # Loading std.textio(body)
 # Loading ieee.std_logic_1164(body)
 # Loading ieee.numeric_std(body)
-# Loading work.cpu_pkg
-# Loading work.control_unit_tb(tb_behavior)
-# Loading work.control_unit(arch_control_unit)
-# ** Error: NOP: MemWrite failed
-#    Time: 30 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: NOP: RegDst failed
-#    Time: 30 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: NOP: PASSED
-#    Time: 30 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: HLT: PASSED
-#    Time: 40 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: SETC: PASSED
-#    Time: 50 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: NOT: RegWrite failed
-#    Time: 60 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: NOT: PASSED
-#    Time: 60 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: INC: PASSED
-#    Time: 70 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: OUT: RegWrite failed
-#    Time: 80 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: OUT: PASSED
-#    Time: 80 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: IN: RegWrite failed
-#    Time: 90 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: IN: MemRead failed
-#    Time: 90 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: IN: MemtoReg failed
-#    Time: 90 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: IN: PASSED
-#    Time: 90 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: MOV: MemtoReg failed
-#    Time: 100 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: MOV: PASSED
-#    Time: 100 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: SWAP: PASSED
-#    Time: 110 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: ADD: MemtoReg failed
-#    Time: 120 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: ADD: PASSED
-#    Time: 120 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: SUB: PASSED
-#    Time: 130 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: AND: PASSED
-#    Time: 140 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: IADD: RegDst failed
-#    Time: 150 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: IADD: PASSED
-#    Time: 150 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: PUSH: RegWrite failed
-#    Time: 160 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: PUSH: MemWrite failed
-#    Time: 160 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: PUSH: SP_Write failed
-#    Time: 160 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: PUSH: AddrSrc failed
-#    Time: 160 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: PUSH: PASSED
-#    Time: 160 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: POP: RegWrite failed
-#    Time: 170 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: POP: MemRead failed
-#    Time: 170 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: POP: AddrSrc failed
-#    Time: 170 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: POP: MemtoReg failed
-#    Time: 170 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: POP: PASSED
-#    Time: 170 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: LDM: RegDst failed
-#    Time: 180 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: LDM: PASSED
-#    Time: 180 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: LDD: MemRead failed
-#    Time: 190 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: LDD: MemtoReg failed
-#    Time: 190 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: LDD: PASSED
-#    Time: 190 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: STD: RegWrite failed
-#    Time: 200 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: STD: MemWrite failed
-#    Time: 200 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: STD: PASSED
-#    Time: 200 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: JZ: Branch failed
-#    Time: 210 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: JZ: PASSED
-#    Time: 210 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: JN: Branch failed
-#    Time: 220 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: JN: PASSED
-#    Time: 220 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: JC: Branch failed
-#    Time: 230 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: JC: PASSED
-#    Time: 230 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: JMP: Branch failed
-#    Time: 240 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: JMP: Jump_Imm failed
-#    Time: 240 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: JMP: PASSED
-#    Time: 240 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: CALL: MemWrite failed
-#    Time: 250 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: CALL: SP_Write failed
-#    Time: 250 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: CALL: PASSED
-#    Time: 250 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: RET: MemRead failed
-#    Time: 260 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: RET: Jump_Mem failed
-#    Time: 260 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: RET: PASSED
-#    Time: 260 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Error: INT: MemWrite failed
-#    Time: 270 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: INT: PASSED
-#    Time: 270 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: RTI: PASSED
-#    Time: 280 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: ============================================
-#    Time: 280 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: TESTBENCH COMPLETE
-#    Time: 280 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: Tests Passed: 26
-#    Time: 280 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: Tests Failed: 0
-#    Time: 280 ns  Iteration: 0  Instance: /control_unit_tb
-# ** Note: ============================================
-#    Time: 280 ns  Iteration: 0  Instance: /control_unit_tb
-# ==========================================
-# Control Unit Testbench simulation complete!
-# End time: 13:09:14 on Dec 13,2025, Elapsed time: 0:00:11
-# Errors: 33, Warnings: 0
+# Loading ieee.std_logic_textio(body)
+# Loading work.memory(behavioral)
+# ** Warning: (vsim-7) Failed to open VHDL file "program2.mem" in rb mode.
+# No such file or directory. (errno = ENOENT)
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Fatal: (vsim-7) Failed to open VHDL file "program2.mem" in rb mode.
+# No such file or directory. (errno = ENOENT)
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd Line: 38
+# FATAL ERROR while loading design
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./memory.do PAUSED at line 6
+do memory.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 01:34:36 on Dec 15,2025
+# vcom -reportprogress 300 -work work components/memory/memory.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package std_logic_textio
+# -- Compiling entity memory
+# -- Compiling architecture Behavioral of memory
+# End time: 01:34:36 on Dec 15,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim memory 
+# Start time: 01:32:04 on Dec 15,2025
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading ieee.std_logic_textio(body)
+# Loading work.memory(behavioral)
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character ':' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character ':' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '2' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '3' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '4' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '5' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '6' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '7' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '8' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '9' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character 'A' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character 'B' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character 'C' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character 'D' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character 'E' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character 'F' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character ':' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character ':' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '2' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '3' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '4' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '5' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '6' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '7' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '8' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character '9' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# ** Error: (vsim-3560) STD_LOGIC_1164.READ(STD_ULOGIC_VECTOR) Error: Character 'A' read, expected STD_ULOGIC literal.
+#    Time: 0 ps  Iteration: 0  Instance: /memory File: components/memory/memory.vhd
+# Error loading design
+# Error: Error loading design
+#        Pausing macro execution
+# MACRO ./memory.do PAUSED at line 6
+do memory.do
+# ** Warning: (vlib-34) Library already exists at "work".
+# Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
+# Start time: 01:36:37 on Dec 15,2025
+# vcom -reportprogress 300 -work work components/memory/memory.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package std_logic_textio
+# -- Compiling entity memory
+# -- Compiling architecture Behavioral of memory
+# End time: 01:36:37 on Dec 15,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim memory 
+# Start time: 01:32:04 on Dec 15,2025
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading ieee.std_logic_textio(body)
+# Loading work.memory(behavioral)
+quit
+# End time: 01:38:12 on Dec 15,2025, Elapsed time: 0:06:08
+# Errors: 28, Warnings: 1
