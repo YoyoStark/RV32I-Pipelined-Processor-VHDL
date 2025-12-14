@@ -313,12 +313,12 @@ R50
 R14
 R1
 R2
-Z57 DEx4 work 6 memory 0 22 NJcW:i^HJ7U_QRF[<115Q3
+DEx4 work 6 memory 0 22 NJcW:i^HJ7U_QRF[<115Q3
 !i122 128
 l56
-Z58 L26 60
-Z59 VUE2:3nP1V0kI1B<Vc0MFk0
-Z60 !s100 _OaDgQgf6DOfHM6J;6:i?1
+L26 60
+VUE2:3nP1V0kI1B<Vc0MFk0
+!s100 _OaDgQgf6DOfHM6J;6:i?1
 R6
 32
 R53
@@ -330,13 +330,13 @@ R56
 R11
 R12
 Eonebitadder
-Z61 w1759528170
+Z57 w1759528170
 R1
 R2
 !i122 59
 R3
-Z62 8components/ALU/oneBitAdder.vhd
-Z63 Fcomponents/ALU/oneBitAdder.vhd
+Z58 8components/ALU/oneBitAdder.vhd
+Z59 Fcomponents/ALU/oneBitAdder.vhd
 l0
 L4 1
 V=<h19h@Tk7SBUGgCN[<m00
@@ -346,8 +346,8 @@ R6
 R22
 !i10b 1
 R23
-Z64 !s90 -reportprogress|300|-work|work|components/ALU/oneBitAdder.vhd|
-Z65 !s107 components/ALU/oneBitAdder.vhd|
+Z60 !s90 -reportprogress|300|-work|work|components/ALU/oneBitAdder.vhd|
+Z61 !s107 components/ALU/oneBitAdder.vhd|
 !i113 1
 R11
 R12
@@ -365,8 +365,8 @@ R6
 R22
 !i10b 1
 R23
-R64
-R65
+R60
+R61
 !i113 1
 R11
 R12
@@ -378,8 +378,8 @@ R1
 R2
 !i122 119
 R28
-Z66 8components\control_unit\pc_src_control_unit.vhd
-Z67 Fcomponents\control_unit\pc_src_control_unit.vhd
+Z62 8components\control_unit\pc_src_control_unit.vhd
+Z63 Fcomponents\control_unit\pc_src_control_unit.vhd
 l0
 L6 1
 V0DQhhUhC]?Y]FdLCI?Ok>2
@@ -389,8 +389,8 @@ R6
 R31
 !i10b 1
 R32
-Z68 !s90 components\control_unit\pc_src_control_unit.vhd|
-Z69 !s107 components\control_unit\pc_src_control_unit.vhd|
+Z64 !s90 components\control_unit\pc_src_control_unit.vhd|
+Z65 !s107 components\control_unit\pc_src_control_unit.vhd|
 !i113 1
 R12
 Aarch_pc_src_control_unit
@@ -409,19 +409,62 @@ R6
 R31
 !i10b 1
 R32
-R68
-R69
+R64
+R65
 !i113 1
 R12
+Estackpointer
+Z66 w1765755831
+R14
+R1
+R2
+!i122 129
+R3
+Z67 8.\components\memory\SP.vhd
+Z68 F.\components\memory\SP.vhd
+l0
+L5 1
+V^4i0KiNIFC<Uz[?8lEb<E2
+!s100 cU?<RnbGhToV[k9QOI;1D1
+R6
+32
+Z69 !s110 1765755919
+!i10b 1
+Z70 !s108 1765755919.000000
+Z71 !s90 -work|work|.\components\memory\SP.vhd|
+!s107 .\components\memory\SP.vhd|
+!i113 1
+R11
+R12
+Asp
+R14
+R1
+R2
+DEx4 work 12 stackpointer 0 22 ^4i0KiNIFC<Uz[?8lEb<E2
+!i122 129
+l21
+L19 19
+VFU1lZcOUZF`meiIOPoL>g0
+!s100 ?]nZl5ef?g:>b0]kf4VmB0
+R6
+32
+R69
+!i10b 1
+R70
+R71
+Z72 !s107 .\components\memory\SP.vhd|
+!i113 1
+R11
+R12
 Estark_tb
-Z70 w1765582026
+Z73 w1765582026
 R14
 R1
 R2
 !i122 64
 R3
-Z71 8components/ALU/ALU_tb.vhd
-Z72 Fcomponents/ALU/ALU_tb.vhd
+Z74 8components/ALU/ALU_tb.vhd
+Z75 Fcomponents/ALU/ALU_tb.vhd
 l0
 L5 1
 V7LZd>aK^gR<Bbz;:k8DfL3
@@ -431,8 +474,8 @@ R6
 R7
 !i10b 1
 R8
-Z73 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
-Z74 !s107 components/ALU/ALU_tb.vhd|
+Z76 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
+Z77 !s107 components/ALU/ALU_tb.vhd|
 !i113 1
 R11
 R12
@@ -451,8 +494,8 @@ R6
 R7
 !i10b 1
 R8
-R73
-R74
+R76
+R77
 !i113 1
 R11
 R12
