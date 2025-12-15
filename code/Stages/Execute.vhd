@@ -1,0 +1,94 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use IEEE.NUMERIC_STD.ALL;
+use work.cpu_pkg.ALL;
+
+entity Stage_Execute is
+    Port (
+        -- Inputs from ID/EX Register
+        ID_EX_In    : in t_ID_EX_Pipe;
+
+        -- Outputs to EX/MEM Register
+        EX_MEM_Out  : out t_EX_MEM_Pipe
+    );
+end Stage_Execute;
+
+architecture Behavioral of Stage_Execute is
+
+    component ALU is
+        Port ( 
+            A : in  STD_LOGIC_VECTOR (31 downto 0);
+            B : in  STD_LOGIC_VECTOR (31 downto 0);
+            AluOp : in  STD_LOGIC_VECTOR (2 downto 0);
+            Result : out STD_LOGIC_VECTOR (31 downto 0);
+            Result_2 : out STD_LOGIC_VECTOR (31 downto 0);
+            CCR : out STD_LOGIC_VECTOR (3 downto 0)
+        );
+    end component;
+
+    component SignExtend is
+        Port ( 
+            Input  : in  STD_LOGIC_VECTOR (15 downto 0);
+            Output : out STD_LOGIC_VECTOR (31 downto 0)
+        );
+    end component;
+
+    signal Src_A : std_logic_vector(31 downto 0); 
+    signal Src_B : std_logic_vector(31 downto 0); 
+    signal Extended_Imm : std_logic_vector(31 downto 0);
+    
+    signal ALU_Res1_Sig : std_logic_vector(31 downto 0);
+    signal ALU_Res2_Sig : std_logic_vector(31 downto 0);
+    signal ALU_CCR_Sig : std_logic_vector(3 downto 0);
+
+begin
+
+    U_SignExtend : SignExtend
+    port map (
+        Input  => ID_EX_In.Imm,
+        Output => Extended_Imm
+    );
+
+    -- 1. Input A Setup (Direct from Register, No Forwarding Mux)
+    Src_A <= ID_EX_In.Reg_Read_Data_1;
+
+    -- 2. Input B Setup (Mux between Register and Immediate)
+    -- If ALUSrc='0' use Reg_Data_2, If '1' use Immediate
+    Src_B <= ID_EX_In.Reg_Read_Data_2 when ID_EX_In.Control_Flags.ALUSrc = "00" else Extended_Imm;
+
+    -- 3. ALU Instantiation
+    U_ALU : ALU
+    port map (
+        A => Src_A,
+        B => Src_B,
+        AluOp => ID_EX_In.Control_Flags.ALUOp,
+        Result => ALU_Res1_Sig,
+        Result_2 => ALU_Res2_Sig,
+        CCR => ALU_CCR_Sig
+    );
+
+    -- 4. Output Assignment
+    
+    -- Pass Controls and PC+1
+    EX_MEM_Out.Control_Flags <= ID_EX_In.Control_Flags;
+    EX_MEM_Out.PC_Plus_1 <= ID_EX_In.PC_Plus_1;
+    EX_MEM_Out.IN_Port <= ID_EX_In.IN_Port;
+
+    -- ALU Results
+    EX_MEM_Out.ALU_Result_1 <= ALU_Res1_Sig;
+    EX_MEM_Out.ALU_Result_2 <= ALU_Res2_Sig;
+
+    -- Memory Write Data
+    EX_MEM_Out.Mem_Write_Data <= ID_EX_In.Reg_Read_Data_2; 
+
+    EX_MEM_Out.Reg_Write_addr_1 <= ID_EX_In.Rdst_addr; 
+    EX_MEM_Out.Reg_Write_addr_2 <= ID_EX_In.Rsrc2_addr; 
+
+    -- CCR Mapping (Mapping 4-bit ALU CCR to 3-bit Pipe CCR)
+    EX_MEM_Out.CCR(2) <= ALU_CCR_Sig(3); -- Z
+    EX_MEM_Out.CCR(1) <= ALU_CCR_Sig(2); -- N
+    EX_MEM_Out.CCR(0) <= ALU_CCR_Sig(1); -- C
+    
+    EX_MEM_Out.SP <= (others => '0'); 
+
+end Behavioral;
