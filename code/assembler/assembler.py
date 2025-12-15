@@ -127,7 +127,7 @@ def encode_line(line):
     # ================= J-TYPE =================
     elif instr in J_TYPE:
         addr = imm_bin(tokens[1], 18)
-        return opcode + "0000" + addr
+        return opcode + "0000" + addr   # incase of interupt , add 2 on the addr bits
 
 # ---------- ASSEMBLER DRIVER ----------
 def assemble(asm_file, mem_file):

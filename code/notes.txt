@@ -1,0 +1,14 @@
+mux in input A 
+output of the alu must reach the sp 
+mux 2 bya5od 3 values
+
+instruction 24 bit in decode (ta2ryban men 15 to 13)
+
+# incase of interupt , add 2 on the addr bits
+.ORG OF the memory
+
+what is missing ?
+    1. 3 remaining Stages -> magdy 2 (fadel WB)
+    2. Real Pipeline Registers
+    3. TOP wel HAZARD we prediction
+    4. dynamic branch prediction
