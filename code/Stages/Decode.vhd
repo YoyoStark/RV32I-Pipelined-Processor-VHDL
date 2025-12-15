@@ -108,7 +108,7 @@ begin
             ID_EX.IN_Port           <= IF_ID.IN_Port;
 
             ID_EX.Rsrc2_addr        <= rd_addr2;
-            ID_EX.Rdst_addr         <= IF_ID.Instruction(24 downto 22);
+            ID_EX.Rdst_addr         <= IF_ID.Instruction(15 downto 13);
 
             -- Control signals
             ID_EX.Control_Flags   <= ctrl_flags_sig;
