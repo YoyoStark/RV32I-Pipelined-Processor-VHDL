@@ -8,6 +8,8 @@ entity Stage_Execute is
         -- Inputs from ID/EX Register
         ID_EX_In    : in t_ID_EX_Pipe;
 
+        Current_SP  : in std_logic_vector(31 downto 0); 
+
         -- Outputs to EX/MEM Register
         EX_MEM_Out  : out t_EX_MEM_Pipe
     );
@@ -49,13 +51,16 @@ begin
         Output => Extended_Imm
     );
 
-    -- 1. Input A Setup (Direct from Register, No Forwarding Mux)
-    Src_A <= ID_EX_In.Reg_Read_Data_1;
+    -- 1. Input A Setup 
+    Src_A <= ID_EX_In.Reg_Read_Data_1 when ID_EX_In.Control_Flags.SP_Write = '0' else Current_SP;
 
     -- 2. Input B Setup (Mux between Register and Immediate)
-    -- If ALUSrc='0' use Reg_Data_2, If '1' use Immediate
-    Src_B <= ID_EX_In.Reg_Read_Data_2 when ID_EX_In.Control_Flags.ALUSrc = "00" else Extended_Imm;
-
+    -- If ALUSrc='00' use Reg_Data_2, If '01' use Immediate, if '10' use 1 
+    Src_B <= 
+        ID_EX_In.Reg_Read_Data_2  when ID_EX_In.Control_Flags.ALUSrc = "00" else 
+        Extended_Imm              when ID_EX_In.Control_Flags.ALUSrc = "01" else
+        x"00000001";            
+        
     -- 3. ALU Instantiation
     U_ALU : ALU
     port map (
