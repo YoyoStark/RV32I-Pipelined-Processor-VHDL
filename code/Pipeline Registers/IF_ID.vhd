@@ -14,19 +14,19 @@ entity Pipe_IF_ID is
     );
 end Pipe_IF_ID;
 
-architecture Behavioral of Pipe_IF_ID is
+architecture IF_ID of Pipe_IF_ID is
 begin
     process(clk, rst)
     begin
         if rst = '1' then
-            Output <= C_IF_ID_RESET;
+            OUTT <= C_IF_ID_RESET;
         elsif rising_edge(clk) then
             if flush = '1' then
-                Output <= C_IF_ID_RESET;
+                OUTT <= C_IF_ID_RESET;
             elsif en = '1' then
-                Output <= Input;
+                OUTT <= INN;
             end if;
             -- If en = '0', Stall
         end if;
     end process;
-end Behavioral;
+end IF_ID;
