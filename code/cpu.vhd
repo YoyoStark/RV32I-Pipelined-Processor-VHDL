@@ -148,9 +148,11 @@ architecture arch_cpu of cpu is
     -- Instantiate Writeback Stage
     Writeback_Stage_Inst : entity work.writeback
         port map (
+            clk => clk,
+            reset => reset,
             WB_WrData1 => WB_WrData1,
-            MEM_WB => MEM_WB_Pipe_Sig_Out
+            MEM_WB => MEM_WB_Pipe_Sig_Out,
+            Out_Port_Data => Out_Port -- Output assignment
         );
-    -- Output assignment
-    -- Out_Port <= MEM_WB_Pipe_Sig.Write_Data;  -- Example connection, adjust as necessary
+    
 end arch_cpu;

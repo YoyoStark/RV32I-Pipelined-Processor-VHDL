@@ -113,6 +113,9 @@ def control_unit_logic(opcode):
     signals["Jump_Imm"] = ((bit_5 | bit_9) & bit_8 & ~bit_4) & 1
     signals["RegDst"] = ~(bit_3 & bit_8) & 0b1
     signals["AddrSrc"] = bit_2
+
+    signals["Out_Write"] = 1 if opcode == 0b0000000100 else 0  # OUT
+
     return signals
 
 
@@ -137,6 +140,7 @@ INSTRUCTION_SPECS = [
             "SP_Write": 0,
             "Flag_W": 0,
             "ALUOp": 5,
+            "Out_Write": 0,
         },
     },
     {
@@ -153,6 +157,7 @@ INSTRUCTION_SPECS = [
             "Flag_W": 0,
             "Jump_Mem": 0,
             "Jump_Imm": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -169,6 +174,7 @@ INSTRUCTION_SPECS = [
             "ALUOp": 5,
             "Jump_Mem": 0,
             "Jump_Imm": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -188,6 +194,7 @@ INSTRUCTION_SPECS = [
             "MemtoReg": 0,
             "Jump_Mem": 0,
             "Jump_Imm": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -205,6 +212,7 @@ INSTRUCTION_SPECS = [
             "ALUSrc": 2,
             "RegDst": 1,
             "MemtoReg": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -222,6 +230,7 @@ INSTRUCTION_SPECS = [
             "ALUOp": 4,
             "ALUSrc": 0,
             "Flag_W": 0,
+            "Out_Write": 1,
         },
         # Note: OUT usually writes to a port, handled by separate IO enable signal in real HW
     },
@@ -241,6 +250,7 @@ INSTRUCTION_SPECS = [
             "ALUOp": 7,
             "RegDst": 1,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     # --- Two Operands ---
@@ -261,6 +271,7 @@ INSTRUCTION_SPECS = [
             "RegDst": 1,
             "MemtoReg": 0,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -277,6 +288,7 @@ INSTRUCTION_SPECS = [
             "Jump_Mem": 0,
             "Jump_Imm": 0,
             "Flag_W": 0,
+            "Out_Write": 0,
         },  # Assuming Hardware implementation
     },
     {
@@ -296,6 +308,7 @@ INSTRUCTION_SPECS = [
             "Jump_Imm": 0,
             "RegDst": 1,
             "MemtoReg": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -315,6 +328,7 @@ INSTRUCTION_SPECS = [
             "Jump_Imm": 0,
             "RegDst": 1,
             "MemtoReg": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -334,6 +348,7 @@ INSTRUCTION_SPECS = [
             "ALUSrc": 0,
             "RegDst": 1,
             "MemtoReg": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -353,6 +368,7 @@ INSTRUCTION_SPECS = [
             "Jump_Imm": 0,
             "RegDst": 0,
             "MemtoReg": 0,
+            "Out_Write": 0,
         },
     },
     # --- Memory Ops ---
@@ -372,6 +388,7 @@ INSTRUCTION_SPECS = [
             "ALUSrc": 2,
             "AddrSrc": 1,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -392,6 +409,7 @@ INSTRUCTION_SPECS = [
             "AddrSrc": 0,
             "MemtoReg": 1,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -411,6 +429,7 @@ INSTRUCTION_SPECS = [
             "RegDst": 0,
             "MemtoReg": 0,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -431,6 +450,7 @@ INSTRUCTION_SPECS = [
             "RegDst": 0,
             "AddrSrc": 0,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -449,6 +469,7 @@ INSTRUCTION_SPECS = [
             "Jump_Imm": 0,
             "AddrSrc": 0,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     # --- Branch / Control ---
@@ -466,6 +487,7 @@ INSTRUCTION_SPECS = [
             "Jump_Imm": 0,
             "ALUOp": 6,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -482,6 +504,8 @@ INSTRUCTION_SPECS = [
             "Jump_Imm": 0,
             "ALUOp": 6,
             "Flag_W": 0,
+            "Out_Write": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -498,6 +522,7 @@ INSTRUCTION_SPECS = [
             "Jump_Imm": 0,
             "ALUOp": 6,
             "Flag_W": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -513,6 +538,7 @@ INSTRUCTION_SPECS = [
             "Flag_W": 0,
             "Jump_Mem": 0,
             "Jump_Imm": 1,
+            "Out_Write": 0,
         },
     },
     {
@@ -530,6 +556,7 @@ INSTRUCTION_SPECS = [
             "Flag_W": 0,
             "Jump_Mem": 0,
             "Jump_Imm": 1,
+            "Out_Write": 0,
         },
     },
     {
@@ -547,6 +574,7 @@ INSTRUCTION_SPECS = [
             "Flag_W": 0,
             "Jump_Mem": 1,
             "Jump_Imm": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -564,6 +592,7 @@ INSTRUCTION_SPECS = [
             "Flag_W": 0,
             "Jump_Mem": 1,
             "Jump_Imm": 0,
+            "Out_Write": 0,
         },
     },
     {
@@ -581,6 +610,7 @@ INSTRUCTION_SPECS = [
             "ALUSrc": 2,
             "Jump_Mem": 1,
             "Jump_Imm": 0,
+            "Out_Write": 0,
         },
     },
 ]

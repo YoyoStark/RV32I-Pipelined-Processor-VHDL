@@ -81,6 +81,7 @@ begin
         assert control_flags.ALUSrc = "10" report "NOP: ALUSrc failed" severity error;
         assert control_flags.MemtoReg = "00" report "NOP: MemtoReg failed" severity error;
         assert control_flags.AluOp = "101" report "NOP: ALUOp failed" severity error;
+        assert control_flags.Out_Write = '0' report "NOP: Out_Write failed" severity error;
         report "NOP: PASSED" severity note;
         pass_count := pass_count + 1;
 
@@ -91,6 +92,7 @@ begin
         assert control_flags.MemRead = '0' report "HLT: MemRead failed" severity error;
         assert control_flags.MemWrite = '0' report "HLT: MemWrite failed" severity error;
         assert control_flags.AluOp = "110" report "HLT: ALUOp failed" severity error;
+        assert control_flags.Out_Write = '0' report "HLT: Out_Write failed" severity error;
         report "HLT: PASSED" severity note;
         pass_count := pass_count + 1;
 
@@ -124,6 +126,7 @@ begin
         assert control_flags.AluOp = "000" report "INC: ALUOp failed" severity error;
         assert control_flags.ALUSrc = "10" report "INC: ALUSrc failed" severity error;
         assert control_flags.RegDst = '1' report "INC: RegDst failed" severity error;
+        assert control_flags.Out_Write = '0' report "INC: Out_Write failed" severity error;
         report "INC: PASSED" severity note;
         pass_count := pass_count + 1;
 
@@ -134,6 +137,7 @@ begin
         assert control_flags.MemRead = '0' report "OUT: MemRead failed" severity error;
         assert control_flags.AluOp = "100" report "OUT: ALUOp failed" severity error;
         assert control_flags.ALUSrc = "00" report "OUT: ALUSrc failed" severity error;
+        assert control_flags.Out_Write = '1' report "OUT: Out_Write failed" severity error;
         report "OUT: PASSED" severity note;
         pass_count := pass_count + 1;
 
@@ -221,6 +225,7 @@ begin
         assert control_flags.AluOp = "110" report "PUSH: ALUOp failed" severity error;
         assert control_flags.ALUSrc = "10" report "PUSH: ALUSrc failed" severity error;
         assert control_flags.AddrSrc = '1' report "PUSH: AddrSrc failed" severity error;
+        assert control_flags.Out_Write = '1' report "PUSH: Out_Write failed" severity error;
         report "PUSH: PASSED" severity note;
         pass_count := pass_count + 1;
 
