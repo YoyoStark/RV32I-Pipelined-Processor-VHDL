@@ -126,8 +126,9 @@ architecture arch_cpu of cpu is
     -- Instantiate Execute Stage
     Execute_Stage_Inst : entity work.Stage_Execute
         port map (
+            clk => clk,
+            reset => reset,
             ID_EX_In => ID_EX_Pipe_Sig_Out,
-            Current_SP => open,  -- connect as needed
             EX_MEM_Out => EX_MEM_Pipe_Sig_In
         );
 

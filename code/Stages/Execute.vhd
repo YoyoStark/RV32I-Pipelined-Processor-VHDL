@@ -5,10 +5,10 @@ use work.cpu_pkg.ALL;
 
 entity Stage_Execute is
     Port (
+        clk : in  STD_LOGIC;
+        reset : in  STD_LOGIC;
         -- Inputs from ID/EX Register
         ID_EX_In    : in t_ID_EX_Pipe;
-
-        Current_SP  : in std_logic_vector(31 downto 0); 
 
         -- Outputs to EX/MEM Register
         EX_MEM_Out  : out t_EX_MEM_Pipe
@@ -35,6 +35,16 @@ architecture Behavioral of Stage_Execute is
         );
     end component;
 
+    component StackPointer is
+        Port ( 
+            clk : in  STD_LOGIC;
+            rst : in  STD_LOGIC;
+            SP_Write : in  STD_LOGIC; 
+            New_Sp : in  STD_LOGIC_VECTOR (31 downto 0); -- New SP Value
+            Current_Sp : out STD_LOGIC_VECTOR (31 downto 0)  -- Current SP Value
+        );
+    end component;
+
     signal Src_A : std_logic_vector(31 downto 0); 
     signal Src_B : std_logic_vector(31 downto 0); 
     signal Extended_Imm : std_logic_vector(31 downto 0);
@@ -42,6 +52,9 @@ architecture Behavioral of Stage_Execute is
     signal ALU_Res1_Sig : std_logic_vector(31 downto 0);
     signal ALU_Res2_Sig : std_logic_vector(31 downto 0);
     signal ALU_CCR_Sig : std_logic_vector(3 downto 0);
+
+    signal Current_SP  : std_logic_vector(31 downto 0); 
+
 
 begin
 
@@ -51,6 +64,14 @@ begin
         Output => Extended_Imm
     );
 
+    SP: StackPointer
+    port map (
+        clk => clk,
+        rst => reset, 
+        SP_Write => ID_EX_In.Control_Flags.SP_Write,
+        New_Sp => Src_A,  -- Will be set later
+        Current_Sp => Current_SP
+    );
     -- 1. Input A Setup 
     Src_A <= ID_EX_In.Reg_Read_Data_1 when ID_EX_In.Control_Flags.SP_Write = '0' else Current_SP;
 
@@ -94,6 +115,6 @@ begin
     EX_MEM_Out.CCR(1) <= ALU_CCR_Sig(2); -- N
     EX_MEM_Out.CCR(0) <= ALU_CCR_Sig(1); -- C
     
-    EX_MEM_Out.SP <= (others => '0'); 
+    EX_MEM_Out.SP <= Current_SP; 
 
 end Behavioral;
