@@ -4,8 +4,7 @@ use IEEE.NUMERIC_STD.ALL;
 
 entity StackPointer is
     generic (
-        DATA_WIDTH : integer := 32;
-        INIT_VAL   : std_logic_vector(31 downto 0) := x"AAAAAAAA" 
+        DATA_WIDTH : integer := 32
     );
     Port ( 
         clk : in  STD_LOGIC;
@@ -17,13 +16,13 @@ entity StackPointer is
 end StackPointer;
 
 architecture sp of StackPointer is
-    signal sp_reg : std_logic_vector(DATA_WIDTH-1 downto 0) := INIT_VAL;
+    signal sp_reg : std_logic_vector(DATA_WIDTH-1 downto 0) := (others => '1'); -- Initialize SP to all 1s
 begin
 
     process(clk, rst)
     begin
         if rst = '1' then
-            sp_reg <= INIT_VAL; -- Reset value
+            sp_reg <= (others => '1'); -- Reset value
 
         elsif rising_edge(clk) then
             if SP_Write = '1' then

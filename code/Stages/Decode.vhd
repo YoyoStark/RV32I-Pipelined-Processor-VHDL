@@ -16,6 +16,10 @@ entity decode is
         WB_WrAddr1   : in std_logic_vector(2 downto 0);
         WB_WrData1   : in std_logic_vector(31 downto 0);
 
+        WB_WrEn2     : in std_logic;
+        WB_WrAddr2   : in std_logic_vector(2 downto 0);
+        WB_WrData2   : in std_logic_vector(31 downto 0);
+
         -- To ID/EX pipeline register
         ID_EX   : out t_ID_EX_Pipe
     );

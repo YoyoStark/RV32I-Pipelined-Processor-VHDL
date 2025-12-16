@@ -90,6 +90,13 @@ BEGIN
             -- AddrSrc = bit_2
             control_flags.AddrSrc <= bit_2;
 
+            -- Out_Write = '1' for OUT opcode (0000000100), else '0'
+            if opcode = "0000000100" then
+                control_flags.Out_Write <= '1';
+            else
+                control_flags.Out_Write <= '0';
+            end if;
+
         end if;
     end process;
 
