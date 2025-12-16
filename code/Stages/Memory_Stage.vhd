@@ -11,6 +11,7 @@ entity Memory_Stage is
         -- Outputs to Top Level (Shared Memory Interface)
         Mem_Wr_En      : out std_logic;    -- Memory Write Enable
         Mem_Rd_En      : out std_logic;    -- Memory Read Enable
+        branch_fetch      : out std_logic;    -- Memory Write Enable
         Mem_Write_Data_Out  : out std_logic_vector(31 downto 0); -- Goes to Top-Level Addr Mux
         Mem_Addr_Out  : out std_logic_vector(31 downto 0); -- Goes to Top-Level Addr Mux
         Mem_WB_Out   : out t_MEM_WB_Pipe -- Output to MEM/WB Pipeline Register
@@ -18,6 +19,8 @@ entity Memory_Stage is
 end Memory_Stage;
 
 architecture Behavioral of Memory_Stage is
+    signal branch_jc, branch_jn, branch_jz : std_logic;
+
 begin
 
     -- 1. Address Selection Logic (The Mini-Mux)
@@ -52,6 +55,12 @@ begin
     -- This signal tells the Hazard Unit: "Hey, I'm using the memory, STALL THE FETCH!"
     Mem_Wr_En      <= EX_MEM_In.Control_Flags.MemWrite;   -- Control signal
     Mem_Rd_En      <= EX_MEM_In.Control_Flags.MemRead;    -- Control signal
-
+    -- Branch decision logic (clean version)
+    -- Branch(1:0): 00 = no branch, 01 = JC, 10 = JN, 11 = JZ
+    
+    branch_jz <= '1' when (EX_MEM_In.Control_Flags.Branch = "11" and EX_MEM_In.CCR(0) = '1') else '0'; -- Zero flag
+    branch_jn <= '1' when (EX_MEM_In.Control_Flags.Branch = "10" and EX_MEM_In.CCR(1) = '1') else '0'; -- Negative flag
+    branch_jc <= '1' when (EX_MEM_In.Control_Flags.Branch = "01" and EX_MEM_In.CCR(2) = '1') else '0'; -- Carry flag
+    branch_fetch <= branch_jz or branch_jn or branch_jc; 
 
 end Behavioral;

@@ -140,7 +140,7 @@ Z27 DPx4 work 7 cpu_pkg 0 22 L3nc6R;D:]UEfo@^n];dM1
 R14
 R1
 R2
-!i122 186
+!i122 576
 Z28 dD:/college/Arch/project/CMPS301-Project/code
 Z29 8components\control_unit\control_unit.vhd
 Z30 Fcomponents\control_unit\control_unit.vhd
@@ -150,9 +150,9 @@ VAkW6@1Q6Dckk]BfD8kG=S2
 !s100 gBc?i^_hL:f`nB^;G86=12
 R6
 32
-Z31 !s110 1765911870
+Z31 !s110 1765918646
 !i10b 1
-Z32 !s108 1765911870.000000
+Z32 !s108 1765918646.000000
 Z33 !s90 components\control_unit\control_unit.vhd|
 Z34 !s107 components\control_unit\control_unit.vhd|
 !i113 1
@@ -163,7 +163,7 @@ R14
 R1
 R2
 DEx4 work 12 control_unit 0 22 AkW6@1Q6Dckk]BfD8kG=S2
-!i122 186
+!i122 576
 l18
 L13 84
 V9HI;M_g?c:3FF<jP0GSOG1
@@ -222,11 +222,61 @@ R42
 !i113 1
 R43
 R12
+Ecpu
+Z44 w1765918638
+R27
+R1
+R2
+!i122 587
+R28
+Z45 8cpu.vhd
+Z46 Fcpu.vhd
+l0
+L5 1
+V`@MGMcIb1CZSVL@>RaGoH0
+!s100 =?REkHj^dJDbf1HVLjd6=3
+R6
+32
+Z47 !s110 1765918648
+!i10b 1
+Z48 !s108 1765918648.000000
+Z49 !s90 cpu.vhd|
+Z50 !s107 cpu.vhd|
+!i113 1
+R12
+Aarch_cpu
+Z51 DEx4 work 12 memory_stage 0 22 WMJ8gTE9Zn5KjNiNS9E4o0
+Z52 DEx4 work 11 fetch_stage 0 22 >;Rhh55aR8aIz6mPn?h@Z3
+Z53 DPx4 ieee 16 std_logic_textio 0 22 ^l:n6VFdg74Q?CKDhjD]D3
+R14
+Z54 DEx4 work 6 memory 0 22 NJcW:i^HJ7U_QRF[<115Q3
+Z55 DEx4 work 11 pipe_mem_wb 0 22 `[lTLHjGnn_hYnaKdS6Jn0
+Z56 DEx4 work 11 pipe_ex_mem 0 22 5TOEzPJUJM6P``Yi<72eg3
+Z57 DEx4 work 10 pipe_id_ex 0 22 MaoMD`:nHHRg>aLjnAPN:1
+Z58 DEx4 work 10 pipe_if_id 0 22 dTQe;QK8R4Q`1<R][TUNE3
+R27
+R1
+R2
+DEx4 work 3 cpu 0 22 `@MGMcIb1CZSVL@>RaGoH0
+!i122 509
+l36
+L13 109
+VicWd@akSh]^cIAL<jdebH3
+!s100 W]EkbIQ;WUOHnhzWEg>5K2
+R6
+32
+!s110 1765917442
+!i10b 1
+!s108 1765917442.000000
+R49
+R50
+!i113 1
+R12
 Pcpu_pkg
 R1
 R2
-!i122 185
-w1765908405
+!i122 575
+Z59 w1765914004
 R28
 8pkg\records.vhd
 Fpkg\records.vhd
@@ -236,79 +286,77 @@ VL3nc6R;D:]UEfo@^n];dM1
 !s100 3oBez8fok6`[?<Nkc5e<E2
 R6
 32
-R31
+!s110 1765918645
 !i10b 1
-R32
+!s108 1765918645.000000
 !s90 pkg\records.vhd|
 !s107 pkg\records.vhd|
 !i113 1
 R12
 Edecode
-Z44 w1765819425
-Z45 DPx4 work 7 cpu_pkg 0 22 KUUaC@;[F8f:ie7oNkPG@3
-R14
-R1
-R2
-!i122 136
-R3
-Z46 8.\Stages\Decode.vhd
-Z47 F.\Stages\Decode.vhd
-l0
-L6 1
-VI;596^L0WBPCkWE9d:cUa2
-!s100 BPY:oQ:SfZKE4<C?61>fl2
-R6
-32
-Z48 !s110 1765819427
-!i10b 1
-Z49 !s108 1765819427.000000
-Z50 !s90 -work|work|.\Stages\Decode.vhd|
-Z51 !s107 .\Stages\Decode.vhd|
-!i113 1
-R11
-R12
-Artl
-R45
-R14
-R1
-R2
-DEx4 work 6 decode 0 22 I;596^L0WBPCkWE9d:cUa2
-!i122 136
-l57
-L24 94
-Vh^[i9:N6o0;<4oCHJJ7]m0
-!s100 EMceoUEdF8`nJ?Qo=30Bd2
-R6
-32
-R48
-!i10b 1
-R49
-R50
-R51
-!i113 1
-R11
-R12
-Efetch_stage
-Z52 w1765909919
+Z60 w1765917587
 R27
 R14
 R1
 R2
-!i122 188
+!i122 581
 R28
-Z53 8stages\Fetch.vhd
-Z54 Fstages\Fetch.vhd
+Z61 8stages\Decode.vhd
+Z62 Fstages\Decode.vhd
+l0
+L6 1
+V4YRTW4k[JCYfNKE;cI6[50
+!s100 [_j^1@2fj^ZHIBD`W7Z6R1
+R6
+32
+Z63 !s110 1765918647
+!i10b 1
+Z64 !s108 1765918647.000000
+Z65 !s90 stages\Decode.vhd|
+Z66 !s107 stages\Decode.vhd|
+!i113 1
+R12
+Artl
+R27
+R14
+R1
+R2
+DEx4 work 6 decode 0 22 4YRTW4k[JCYfNKE;cI6[50
+!i122 581
+l61
+L28 95
+V8gmdnf2OYE5k5:c7E7mD<3
+!s100 zA<_L^Bgcz?Va2;=jY?2]3
+R6
+32
+R63
+!i10b 1
+R64
+R65
+R66
+!i113 1
+R12
+Efetch_stage
+R59
+R27
+R14
+R1
+R2
+!i122 578
+R28
+Z67 8stages\Fetch.vhd
+Z68 Fstages\Fetch.vhd
 l0
 L6 1
 V>;Rhh55aR8aIz6mPn?h@Z3
 !s100 gS02QLo0;6dhkTJG>maN60
 R6
 32
-Z55 !s110 1765911871
+R31
 !i10b 1
-Z56 !s108 1765911871.000000
-Z57 !s90 stages\Fetch.vhd|
-Z58 !s107 stages\Fetch.vhd|
+R32
+Z69 !s90 stages\Fetch.vhd|
+Z70 !s107 stages\Fetch.vhd|
 !i113 1
 R12
 Aarch_fetch_stage
@@ -316,29 +364,29 @@ R27
 R14
 R1
 R2
-DEx4 work 11 fetch_stage 0 22 >;Rhh55aR8aIz6mPn?h@Z3
-!i122 188
+R52
+!i122 578
 l43
-L29 65
-VBjcBLQ>d6<7cG08hm:5F<1
-!s100 OFX`6fAZ@NVP^n;cXZG[T2
+L29 64
+VE:T2gR`LLdH?hm2L3cEnb3
+!s100 DUBVSa<VgLHW3agB[S4FR0
 R6
 32
-R55
+R31
 !i10b 1
-R56
-R57
-R58
+R32
+R69
+R70
 !i113 1
 R12
 Efull_n_adder
-Z59 w1759571958
+Z71 w1759571958
 R1
 R2
 !i122 60
 R3
-Z60 8components/ALU/NBitAdder.vhd
-Z61 Fcomponents/ALU/NBitAdder.vhd
+Z72 8components/ALU/NBitAdder.vhd
+Z73 Fcomponents/ALU/NBitAdder.vhd
 l0
 L4 1
 V>aD`BP]Jn[NW:b`6]VR][1
@@ -348,8 +396,8 @@ R6
 R22
 !i10b 1
 R23
-Z62 !s90 -reportprogress|300|-work|work|components/ALU/NBitAdder.vhd|
-Z63 !s107 components/ALU/NBitAdder.vhd|
+Z74 !s90 -reportprogress|300|-work|work|components/ALU/NBitAdder.vhd|
+Z75 !s107 components/ALU/NBitAdder.vhd|
 !i113 1
 R11
 R12
@@ -367,41 +415,41 @@ R6
 R22
 !i10b 1
 R23
-R62
-R63
+R74
+R75
 !i113 1
 R11
 R12
 Ememory
-Z64 w1765755273
-Z65 DPx4 ieee 16 std_logic_textio 0 22 ^l:n6VFdg74Q?CKDhjD]D3
+Z76 w1765755273
+R53
 R14
 R1
 R2
 !i122 128
 R3
-Z66 8components/memory/memory.vhd
-Z67 Fcomponents/memory/memory.vhd
+Z77 8components/memory/memory.vhd
+Z78 Fcomponents/memory/memory.vhd
 l0
 L7 1
 VNJcW:i^HJ7U_QRF[<115Q3
 !s100 >zz8Lg>aZ`oB2HAReFEe[0
 R6
 32
-Z68 !s110 1765755397
+Z79 !s110 1765755397
 !i10b 1
-Z69 !s108 1765755397.000000
-Z70 !s90 -reportprogress|300|-work|work|components/memory/memory.vhd|
-Z71 !s107 components/memory/memory.vhd|
+Z80 !s108 1765755397.000000
+Z81 !s90 -reportprogress|300|-work|work|components/memory/memory.vhd|
+Z82 !s107 components/memory/memory.vhd|
 !i113 1
 R11
 R12
 Abehavioral
-R65
+R53
 R14
 R1
 R2
-DEx4 work 6 memory 0 22 NJcW:i^HJ7U_QRF[<115Q3
+R54
 !i122 128
 l56
 L26 60
@@ -409,63 +457,63 @@ VUE2:3nP1V0kI1B<Vc0MFk0
 !s100 _OaDgQgf6DOfHM6J;6:i?1
 R6
 32
-R68
+R79
 !i10b 1
-R69
-R70
-R71
+R80
+R81
+R82
 !i113 1
 R11
 R12
 Ememory_stage
-Z72 w1765911862
+Z83 w1765916703
 R27
 R1
 R2
-!i122 189
+!i122 579
 R28
-Z73 8stages\Memory_Stage.vhd
-Z74 Fstages\Memory_Stage.vhd
+Z84 8stages\Memory_Stage.vhd
+Z85 Fstages\Memory_Stage.vhd
 l0
 L5 1
-VT0z<<DaSnV[mE@ie]3jk11
-!s100 oK9W@D3c4a1Ch`0YYU^^Y0
+VWMJ8gTE9Zn5KjNiNS9E4o0
+!s100 di6=cd8H[bKAC2X]L^0mi1
 R6
 32
-R55
+R63
 !i10b 1
-R56
-Z75 !s90 stages\Memory_Stage.vhd|
-Z76 !s107 stages\Memory_Stage.vhd|
+R32
+Z86 !s90 stages\Memory_Stage.vhd|
+Z87 !s107 stages\Memory_Stage.vhd|
 !i113 1
 R12
 Abehavioral
 R27
 R1
 R2
-Z77 DEx4 work 12 memory_stage 0 22 T0z<<DaSnV[mE@ie]3jk11
-!i122 189
-l21
-Z78 L20 38
-Z79 VSXSWa9WUMZW3VnCSh6>QR0
-Z80 !s100 Vzg3[9FeM?MY?;DzK^kIi0
+R51
+!i122 579
+l24
+L21 46
+VEgAJ0GFZ:>:Q7^2k]dR693
+!s100 ?`hWdn46hj2DI`SL;ZSSP2
 R6
 32
-R55
+R63
 !i10b 1
-R56
-R75
-R76
+R32
+R86
+R87
 !i113 1
 R12
 Eonebitadder
-Z81 w1759528170
+Z88 w1759528170
 R1
 R2
 !i122 59
 R3
-Z82 8components/ALU/oneBitAdder.vhd
-Z83 Fcomponents/ALU/oneBitAdder.vhd
+Z89 8components/ALU/oneBitAdder.vhd
+Z90 Fcomponents/ALU/oneBitAdder.vhd
 l0
 L4 1
 V=<h19h@Tk7SBUGgCN[<m00
@@ -475,8 +523,8 @@ R6
 R22
 !i10b 1
 R23
-Z84 !s90 -reportprogress|300|-work|work|components/ALU/oneBitAdder.vhd|
-Z85 !s107 components/ALU/oneBitAdder.vhd|
+Z91 !s90 -reportprogress|300|-work|work|components/ALU/oneBitAdder.vhd|
+Z92 !s107 components/ALU/oneBitAdder.vhd|
 !i113 1
 R11
 R12
@@ -486,7 +534,7 @@ R2
 DEx4 work 11 onebitadder 0 22 =<h19h@Tk7SBUGgCN[<m00
 !i122 59
 l12
-Z86 L11 5
+Z93 L11 5
 VY`0@@l7^4Bn[hM<iob77`1
 !s100 =n:@7mRag03`BLTF]4B_<1
 R6
@@ -494,32 +542,32 @@ R6
 R22
 !i10b 1
 R23
-R84
-R85
+R91
+R92
 !i113 1
 R11
 R12
 Epcsrc_control_unit
-Z87 w1765907186
+R59
 R27
 R14
 R1
 R2
-!i122 187
+!i122 577
 R28
-Z88 8components\control_unit\pc_src_control_unit.vhd
-Z89 Fcomponents\control_unit\pc_src_control_unit.vhd
+Z94 8components\control_unit\pc_src_control_unit.vhd
+Z95 Fcomponents\control_unit\pc_src_control_unit.vhd
 l0
 L6 1
 VGlKh7VGZnEc0K1H2Q2FIJ0
 !s100 bahBmeG<FFjl;d<jJ9bc93
 R6
 32
-R55
+R31
 !i10b 1
 R32
-Z90 !s90 components\control_unit\pc_src_control_unit.vhd|
-Z91 !s107 components\control_unit\pc_src_control_unit.vhd|
+Z96 !s90 components\control_unit\pc_src_control_unit.vhd|
+Z97 !s107 components\control_unit\pc_src_control_unit.vhd|
 !i113 1
 R12
 Aarch_pc_src_control_unit
@@ -528,211 +576,203 @@ R14
 R1
 R2
 DEx4 work 18 pcsrc_control_unit 0 22 GlKh7VGZnEc0K1H2Q2FIJ0
-!i122 187
+!i122 577
 l21
 L15 41
 VafGnXcT@b<XOBcIXbVUFR0
 !s100 iE<?22<eOK3HOj[DHcUJU1
 R6
 32
-R55
+R31
 !i10b 1
 R32
-R90
-R91
+R96
+R97
 !i113 1
 R12
 Epipe_ex_mem
-Z92 w1765883230
-R45
+Z98 w1765905958
+R27
 R1
 R2
-!i122 137
-R3
-Z93 8.\Pipeline_Registers\EX_Mem.vhd
-Z94 F.\Pipeline_Registers\EX_Mem.vhd
+!i122 585
+R28
+Z99 8Pipeline_Registers\EX_MEM.vhd
+Z100 FPipeline_Registers\EX_MEM.vhd
 l0
 L5 1
-V[1>n19]bJgbo_^V:k7hCM1
+V5TOEzPJUJM6P``Yi<72eg3
 !s100 UAQCXR_8Vb;VR^^RU7G?D2
 R6
 32
-Z95 !s110 1765883937
+R47
 !i10b 1
-Z96 !s108 1765883937.000000
-Z97 !s90 -work|work|.\Pipeline_Registers\EX_Mem.vhd|
-Z98 !s107 .\Pipeline_Registers\EX_Mem.vhd|
+R48
+Z101 !s90 Pipeline_Registers\EX_MEM.vhd|
+Z102 !s107 Pipeline_Registers\EX_MEM.vhd|
 !i113 1
-R11
 R12
 Aex_mem
-R45
+R27
 R1
 R2
-DEx4 work 11 pipe_ex_mem 0 22 [1>n19]bJgbo_^V:k7hCM1
-!i122 137
+R56
+!i122 585
 l18
-Z99 L17 16
-Vh]A[Q8]B`C3[B9egEke^Y2
+Z103 L17 16
+VcJ@[Xm`Q8`JnBMfZ1Lz0P2
 !s100 PaK0g4d2Of7@mGFD`F<D40
 R6
 32
-R95
+R47
 !i10b 1
-R96
-R97
-R98
+R48
+R101
+R102
 !i113 1
-R11
 R12
 Epipe_id_ex
-Z100 w1765883029
-R45
+R98
+R27
 R1
 R2
-!i122 138
-R3
-Z101 8.\Pipeline_Registers\ID_EX.vhd
-Z102 F.\Pipeline_Registers\ID_EX.vhd
+!i122 584
+R28
+Z104 8Pipeline_Registers\ID_EX.vhd
+Z105 FPipeline_Registers\ID_EX.vhd
 l0
 L5 1
-V51g=UG;Mz022hhbZoEjlL1
+VMaoMD`:nHHRg>aLjnAPN:1
 !s100 K3[e?kU3H8CO<bfkEXW1g1
 R6
 32
-Z103 !s110 1765883947
+R47
 !i10b 1
-Z104 !s108 1765883947.000000
-Z105 !s90 -work|work|.\Pipeline_Registers\ID_EX.vhd|
-Z106 !s107 .\Pipeline_Registers\ID_EX.vhd|
+R64
+Z106 !s90 Pipeline_Registers\ID_EX.vhd|
+Z107 !s107 Pipeline_Registers\ID_EX.vhd|
 !i113 1
-R11
 R12
 Aid_ex
-R45
+R27
 R1
 R2
-DEx4 work 10 pipe_id_ex 0 22 51g=UG;Mz022hhbZoEjlL1
-!i122 138
+R57
+!i122 584
 l18
-R99
-VMaQNT5FojPYc:KkcG2bO@0
+R103
+VA2EW6T:ianZe>Wa0I[aGT1
 !s100 U`9i1T904B=U0oVlVb3Ym2
 R6
 32
-R103
+R47
 !i10b 1
-R104
-R105
+R64
 R106
+R107
 !i113 1
-R11
 R12
 Epipe_if_id
-Z107 w1765882413
-R45
+R98
+R27
 R1
 R2
-!i122 139
-R3
-Z108 8.\Pipeline_Registers\IF_ID.vhd
-Z109 F.\Pipeline_Registers\IF_ID.vhd
+!i122 583
+R28
+Z108 8Pipeline_Registers\IF_ID.vhd
+Z109 FPipeline_Registers\IF_ID.vhd
 l0
 L5 1
-VRJOg5kAOVncTdc3`oY8IT2
+VdTQe;QK8R4Q`1<R][TUNE3
 !s100 A?O>j[TFeWiRPR3f8OTWM2
 R6
 32
-Z110 !s110 1765883953
+R63
 !i10b 1
-Z111 !s108 1765883953.000000
-Z112 !s90 -work|work|.\Pipeline_Registers\IF_ID.vhd|
-Z113 !s107 .\Pipeline_Registers\IF_ID.vhd|
+R64
+Z110 !s90 Pipeline_Registers\IF_ID.vhd|
+Z111 !s107 Pipeline_Registers\IF_ID.vhd|
 !i113 1
-R11
 R12
 Aif_id
-R45
+R27
 R1
 R2
-DEx4 work 10 pipe_if_id 0 22 RJOg5kAOVncTdc3`oY8IT2
-!i122 139
+R58
+!i122 583
 l18
-R99
-V``@]:F<W[hh3f_b8H<AOV3
+R103
+Vg>ZBSdQNQ1NTASg;J5Sl>0
 !s100 jS?k[cAW2:0aFjS:kk`;g3
 R6
 32
-R110
+R63
 !i10b 1
+R64
+R110
 R111
-R112
-R113
 !i113 1
-R11
 R12
 Epipe_mem_wb
-Z114 w1765883974
-R45
+R98
+R27
 R1
 R2
-!i122 141
-R3
-Z115 8.\Pipeline_Registers\Mem_WB.vhd
-Z116 F.\Pipeline_Registers\Mem_WB.vhd
+!i122 586
+R28
+Z112 8Pipeline_Registers\MEM_WB.vhd
+Z113 FPipeline_Registers\MEM_WB.vhd
 l0
 L5 1
-VgU3mK8@:TAl>_b_YVlg5V2
+V`[lTLHjGnn_hYnaKdS6Jn0
 !s100 CQC_]4J`]FmW_KUU74nfR0
 R6
 32
-Z117 !s110 1765883979
+R47
 !i10b 1
-Z118 !s108 1765883979.000000
-Z119 !s90 -work|work|.\Pipeline_Registers\Mem_WB.vhd|
-Z120 !s107 .\Pipeline_Registers\Mem_WB.vhd|
+R48
+Z114 !s90 Pipeline_Registers\MEM_WB.vhd|
+Z115 !s107 Pipeline_Registers\MEM_WB.vhd|
 !i113 1
-R11
 R12
 Amem_wb
-R45
+R27
 R1
 R2
-DEx4 work 11 pipe_mem_wb 0 22 gU3mK8@:TAl>_b_YVlg5V2
-!i122 141
+R55
+!i122 586
 l18
 L17 13
-VBia@Lh2HaTgd<[6<iX[M:2
+V6]XY73WhWElD22NN>nlcz2
 !s100 _N3^PJg]l8fIbjXDhh>OK3
 R6
 32
-R117
+R47
 !i10b 1
-R118
-R119
-R120
+R48
+R114
+R115
 !i113 1
-R11
 R12
 Esignextend
-Z121 w1765756211
+Z116 w1765756211
 R1
 R2
 !i122 130
 R3
-Z122 8.\components\SigExt\SignExtender.vhd
-Z123 F.\components\SigExt\SignExtender.vhd
+Z117 8.\components\SigExt\SignExtender.vhd
+Z118 F.\components\SigExt\SignExtender.vhd
 l0
 L4 1
 VzFY=^WhOo5G7YjOnzoPb?3
 !s100 _a:9k[XE03;F56e^K5SWk3
 R6
 32
-Z124 !s110 1765756228
+Z119 !s110 1765756228
 !i10b 1
-Z125 !s108 1765756228.000000
-Z126 !s90 -work|work|.\components\SigExt\SignExtender.vhd|
-Z127 !s107 .\components\SigExt\SignExtender.vhd|
+Z120 !s108 1765756228.000000
+Z121 !s90 -work|work|.\components\SigExt\SignExtender.vhd|
+Z122 !s107 .\components\SigExt\SignExtender.vhd|
 !i113 1
 R11
 R12
@@ -742,39 +782,39 @@ R2
 DEx4 work 10 signextend 0 22 zFY=^WhOo5G7YjOnzoPb?3
 !i122 130
 l12
-R86
+R93
 Vb[`C_2infDC43KonATRSM2
 !s100 =@FSZd>2H4XdZ;=P1aS2V1
 R6
 32
-R124
+R119
 !i10b 1
-R125
-R126
-R127
+R120
+R121
+R122
 !i113 1
 R11
 R12
 Estackpointer
-Z128 w1765755831
+Z123 w1765755831
 R14
 R1
 R2
 !i122 129
 R3
-Z129 8.\components\memory\SP.vhd
-Z130 F.\components\memory\SP.vhd
+Z124 8.\components\memory\SP.vhd
+Z125 F.\components\memory\SP.vhd
 l0
 L5 1
 V^4i0KiNIFC<Uz[?8lEb<E2
 !s100 cU?<RnbGhToV[k9QOI;1D1
 R6
 32
-Z131 !s110 1765755919
+Z126 !s110 1765755919
 !i10b 1
-Z132 !s108 1765755919.000000
-Z133 !s90 -work|work|.\components\memory\SP.vhd|
-Z134 !s107 .\components\memory\SP.vhd|
+Z127 !s108 1765755919.000000
+Z128 !s90 -work|work|.\components\memory\SP.vhd|
+Z129 !s107 .\components\memory\SP.vhd|
 !i113 1
 R11
 R12
@@ -790,68 +830,66 @@ VFU1lZcOUZF`meiIOPoL>g0
 !s100 ?]nZl5ef?g:>b0]kf4VmB0
 R6
 32
-R131
+R126
 !i10b 1
-R132
-R133
-R134
+R127
+R128
+R129
 !i113 1
 R11
 R12
 Estage_execute
-Z135 w1765818736
-R45
+R98
+R27
 R14
 R1
 R2
-!i122 132
-R3
-Z136 8.\Stages\Execute.vhd
-Z137 F.\Stages\Execute.vhd
+!i122 582
+R28
+Z130 8stages\Execute.vhd
+Z131 Fstages\Execute.vhd
 l0
 L6 1
-Vh^mnhG7a[7Ve3W7_DGMn`3
-!s100 CcU`VCTV=oEna_;_EYJ652
+VO8Tfi<aCJiOZl`j:Cbk>@3
+!s100 lBiY`k2f1ib`:l?km3@Qi3
 R6
 32
-Z138 !s110 1765818738
+R63
 !i10b 1
-Z139 !s108 1765818738.000000
-Z140 !s90 -work|work|.\Stages\Execute.vhd|
-Z141 !s107 .\Stages\Execute.vhd|
+R64
+Z132 !s90 stages\Execute.vhd|
+Z133 !s107 stages\Execute.vhd|
 !i113 1
-R11
 R12
 Abehavioral
-R45
+R27
 R14
 R1
 R2
-DEx4 work 13 stage_execute 0 22 h^mnhG7a[7Ve3W7_DGMn`3
-!i122 132
-l44
-L16 79
-VMMQ<[W_W4HFNB<FhiZ6AK3
-!s100 IOQI[VjM@DlazagAJEBf73
+DEx4 work 13 stage_execute 0 22 O8Tfi<aCJiOZl`j:Cbk>@3
+!i122 582
+l46
+L18 82
+VCdoGd4YL8aEaN@VYBa0ZI0
+!s100 [d^ZOGOolTSc35gBgbOiK0
 R6
 32
-R138
+R63
 !i10b 1
-R139
-R140
-R141
+R64
+R132
+R133
 !i113 1
-R11
 R12
 Estark_tb
-Z142 w1765582026
+Z134 w1765582026
 R14
 R1
 R2
 !i122 64
 R3
-Z143 8components/ALU/ALU_tb.vhd
-Z144 Fcomponents/ALU/ALU_tb.vhd
+Z135 8components/ALU/ALU_tb.vhd
+Z136 Fcomponents/ALU/ALU_tb.vhd
 l0
 L5 1
 V7LZd>aK^gR<Bbz;:k8DfL3
@@ -861,8 +899,8 @@ R6
 R7
 !i10b 1
 R8
-Z145 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
-Z146 !s107 components/ALU/ALU_tb.vhd|
+Z137 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
+Z138 !s107 components/ALU/ALU_tb.vhd|
 !i113 1
 R11
 R12
@@ -881,8 +919,51 @@ R6
 R7
 !i10b 1
 R8
-R145
-R146
+R137
+R138
 !i113 1
 R11
+R12
+Ewriteback
+Z139 w1765918418
+R27
+R14
+R1
+R2
+!i122 580
+R28
+Z140 8stages\Writeback.vhd
+Z141 Fstages\Writeback.vhd
+l0
+L8 1
+VG;@1c>bgXD?mf5HU_<a[k1
+!s100 j63<=fLQZBBR52inziP]n1
+R6
+32
+R63
+!i10b 1
+R64
+Z142 !s90 stages\Writeback.vhd|
+Z143 !s107 stages\Writeback.vhd|
+!i113 1
+R12
+Artl
+R27
+R14
+R1
+R2
+DEx4 work 9 writeback 0 22 G;@1c>bgXD?mf5HU_<a[k1
+!i122 580
+l22
+L21 17
+VL5R9<I3o8i>cn4YoomA@=0
+!s100 H=GBD<cQ9lgm]l[MA=;2D1
+R6
+32
+R63
+!i10b 1
+R64
+R142
+R143
+!i113 1
 R12

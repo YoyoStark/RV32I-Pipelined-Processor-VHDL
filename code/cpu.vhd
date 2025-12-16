@@ -1,0 +1,155 @@
+library IEEE;
+use IEEE.STD_LOGIC_1164.ALL;
+use work.cpu_pkg.ALL;
+
+entity cpu is
+    Port ( clk : in  std_logic;
+           reset : in  std_logic;
+           In_Port: in  std_logic_vector (31 downto 0);
+           Out_Port: out  std_logic_vector (31 downto 0)
+    );
+end cpu;
+
+architecture arch_cpu of cpu is
+
+    -- Signals for inter-stage connections
+    signal IF_ID_Pipe_Sig_In: t_IF_ID_Pipe;
+    signal ID_EX_Pipe_Sig_In : t_ID_EX_Pipe;
+    signal EX_MEM_Pipe_Sig_In : t_EX_MEM_Pipe;
+    signal MEM_WB_Pipe_Sig_In: t_MEM_WB_Pipe;
+
+    signal IF_ID_Pipe_Sig_Out: t_IF_ID_Pipe;
+    signal ID_EX_Pipe_Sig_Out : t_ID_EX_Pipe;
+    signal EX_MEM_Pipe_Sig_Out : t_EX_MEM_Pipe;
+    signal MEM_WB_Pipe_Sig_Out: t_MEM_WB_Pipe;
+
+    signal Mem_Read_Data : std_logic_vector(31 downto 0);
+    signal Mem_Write_Data : std_logic_vector(31 downto 0);
+    signal PC_Out : std_logic_vector(31 downto 0);
+    signal WB_WrData1 : std_logic_vector(31 downto 0);
+    signal Mem_Addr_Out : std_logic_vector(31 downto 0);
+    signal Mem_Addr : std_logic_vector(31 downto 0);
+
+    -- control signals
+    signal branch_fetch : std_logic;
+    signal Write_en : std_logic;
+    signal Read_en : std_logic;
+
+    begin
+        -- Instantiate pipeline registers
+    Pipe_IF_ID_Inst : entity work.Pipe_IF_ID
+        port map (
+            clk => clk,
+            rst => reset,
+            en => '1',
+            flush => '0',
+            INN => IF_ID_Pipe_Sig_In,
+            OUTT => IF_ID_Pipe_Sig_Out
+        );
+    Pipe_ID_EX_Inst : entity work.Pipe_ID_EX
+        port map (
+            clk => clk,
+            rst => reset,
+            en => '1',
+            flush => '0',
+            INN => ID_EX_Pipe_Sig_In,
+            OUTT => ID_EX_Pipe_Sig_Out
+        );
+    Pipe_EX_MEM_Inst : entity work.Pipe_EX_MEM
+        port map (
+            clk => clk,
+            rst => reset,
+            en => '1',
+            flush => '0',
+            INN => EX_MEM_Pipe_Sig_In,
+            OUTT => EX_MEM_Pipe_Sig_Out
+        );
+    Pipe_MEM_WB_Inst : entity work.Pipe_MEM_WB
+    port map (
+        clk => clk,
+        rst => reset,
+        en => '1',
+        INN => MEM_WB_Pipe_Sig_In,
+        OUTT => MEM_WB_Pipe_Sig_Out
+    );
+
+    -- Instantiate Memory
+    Mem_Addr <= PC_Out when ((Read_en or Write_en) = '0') else Mem_Addr_Out; -- memory address mux logic
+    Memory_Block: entity work.Memory 
+        Generic map (
+                Address_bits => 12,
+                Data_width => 32
+        )
+        port map (
+            clk => clk,
+            reset => reset,
+            re_en => Read_en,  -- Placeholder, connect as needed
+            wr_en => Write_en,  -- Placeholder, connect as needed
+            addr => Mem_Addr,
+            data_in => Mem_Write_Data,  -- Connect as needed
+            data_out => Mem_Read_Data  -- Placeholder, connect as needed
+        );
+
+    -- Instantiate Fetch Stage
+    Fetch_Stage_Inst : entity work.Fetch_Stage
+        port map (
+            clk => clk,
+            reset => reset,
+            Stall => '0',  -- Placeholder, connect as needed : TODO
+            Jump_Mem => MEM_WB_Pipe_Sig_Out.control_flags.Jump_Mem,  -- Placeholder, connect as needed
+            branch_fetch => branch_fetch,  -- Placeholder, connect as needed
+            Branch_Target => EX_MEM_Pipe_Sig_Out.Offset,  -- Placeholder, connect as needed
+            Mem_Data_In => Mem_Read_Data,  -- Placeholder, connect as needed
+            IN_Port_Data => In_Port,
+            PC_Out => PC_Out,  
+            IF_ID_Out => IF_ID_Pipe_Sig_In
+        );
+
+    -- Instantiate Decode Stage
+    Decode_Stage_Inst : entity work.decode
+        port map (
+            clk => clk,
+            reset => reset,
+            IF_ID => IF_ID_Pipe_Sig_Out,
+
+            WB_WrEn1 => MEM_WB_Pipe_Sig_Out.Control_Flags.RegWrite,
+            WB_WrAddr1 => MEM_WB_Pipe_Sig_Out.Reg_Write_addr_1,
+            WB_WrData1 => WB_WrData1,
+            
+            WB_WrEn2 => '0',
+            WB_WrAddr2 => (others => '0'),
+            WB_WrData2 => (others => '0'),
+
+            ID_EX => ID_EX_Pipe_Sig_In
+        );
+
+    -- Instantiate Execute Stage
+    Execute_Stage_Inst : entity work.Stage_Execute
+        port map (
+            ID_EX_In => ID_EX_Pipe_Sig_Out,
+            Current_SP => open,  -- connect as needed
+            EX_MEM_Out => EX_MEM_Pipe_Sig_In
+        );
+
+    -- Instantiation Memory Stage
+    Memory_Stage_Inst : entity work.Memory_Stage
+        port map (
+            EX_MEM_In => EX_MEM_Pipe_Sig_Out,
+            Mem_Data_IN => Mem_Read_Data,  -- Placeholder, connect as needed
+            Mem_Wr_En => Write_en,  
+            Mem_Rd_En => Read_en,  
+            branch_fetch => branch_fetch,  -- New output connection
+            Mem_Write_Data_Out => Mem_Write_Data,  -- Connect as needed
+            Mem_Addr_Out => Mem_Addr_Out, 
+            Mem_WB_Out => MEM_WB_Pipe_Sig_In
+        );
+
+    -- Instantiate Writeback Stage
+    Writeback_Stage_Inst : entity work.writeback
+        port map (
+            WB_WrData1 => WB_WrData1,
+            MEM_WB => MEM_WB_Pipe_Sig_Out
+        );
+    -- Output assignment
+    -- Out_Port <= MEM_WB_Pipe_Sig.Write_Data;  -- Example connection, adjust as necessary
+end arch_cpu;
