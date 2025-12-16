@@ -7,7 +7,7 @@ entity PCSrc_Control_Unit is
     Port ( opcode : in  std_logic_vector (9 downto 0);
             reset : in std_logic;
             Jump_Mem : in std_logic;
-            Branch : in std_logic_vector (1 downto 0);
+            branch_fetch : in std_logic;
             PCSrc : out std_logic_vector (1 downto 0)
     );
 end PCSrc_Control_Unit;
@@ -34,7 +34,7 @@ BEGIN
 
     Jump_Imm <= (bit_5 or bit_9) and bit_8 and (not bit_4);
     -- Decode Logic
-    process(reset, opcode, Jump_Mem, Branch)
+    process(reset, opcode, Jump_Mem, branch_fetch)
     begin
         if reset = '1' then
             PCSrc <= "01"; -- mem address on reset M[0]
@@ -43,7 +43,7 @@ BEGIN
                 PCSrc <= "01"; -- jump to mem address
             elsif Jump_Imm = '1' then
                 PCSrc <= "10"; -- jump to immediate address
-            elsif (Branch(0) or Branch(1)) = '1' then
+            elsif branch_fetch = '1' then
                 PCSrc <= "11"; -- branch
             else
                 PCSrc <= "00"; -- pc+1
