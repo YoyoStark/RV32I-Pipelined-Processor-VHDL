@@ -82,7 +82,7 @@ package cpu_pkg is
 
         
         -- Addresses for Forwarding/Writeback
-        Offset: std_logic_vector(7 downto 0);
+        Offset: std_logic_vector(11 downto 0);
         Reg_Write_addr_1    : std_logic_vector(2 downto 0);
         Reg_Write_addr_2    : std_logic_vector(2 downto 0);
         
