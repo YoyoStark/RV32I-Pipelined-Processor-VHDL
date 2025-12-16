@@ -48,7 +48,6 @@ begin
         if reset = '1' then
             -- Reset Vector: Typically 0 or a specific start address
             PC_Reg <= (others => '0'); 
-            IF_ID_Out <= C_IF_ID_RESET; -- Also reset IF/ID Pipeline Register
         elsif rising_edge(clk) then
             if Stall = '0' then 
                 -- Only update PC if we are NOT stalled by the Memory Stage
