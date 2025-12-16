@@ -22,7 +22,7 @@ begin
             OUTT <= C_ID_EX_RESET;
         elsif rising_edge(clk) then
             if flush = '1' then
-                -- When flushing (e.g., branch mispredict), we insert a bubble
+                -- When flushing , we insert a bubble
                 OUTT <= C_ID_EX_RESET;
             elsif en = '1' then
                 OUTT <= INN;
