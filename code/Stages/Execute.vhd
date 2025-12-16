@@ -115,6 +115,8 @@ begin
     EX_MEM_Out.CCR(1) <= ALU_CCR_Sig(2); -- N
     EX_MEM_Out.CCR(0) <= ALU_CCR_Sig(1); -- C
     
-    EX_MEM_Out.SP <= Current_SP; 
+    EX_MEM_Out.SP <= Current_SP;
+
+    EX_MEM_Out.Offset <= Extended_Imm(11 downto 0); 
 
 end Behavioral;

@@ -85,7 +85,7 @@ architecture arch_cpu of cpu is
             reset => reset,
             re_en => Read_en,  -- Placeholder, connect as needed
             wr_en => Write_en,  -- Placeholder, connect as needed
-            addr => Mem_Addr,
+            addr => Mem_Addr(11 downto 0),  -- Assuming word-aligned addresses
             data_in => Mem_Write_Data,  -- Connect as needed
             data_out => Mem_Read_Data  -- Placeholder, connect as needed
         );
