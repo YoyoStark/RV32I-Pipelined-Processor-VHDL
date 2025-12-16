@@ -35,7 +35,7 @@ package cpu_pkg is
     -- Helper to reset the pipeline register
     constant C_IF_ID_RESET : t_IF_ID_Pipe := (
         PC_Plus_1 => (others => '0'),
-        Instruction => (others => '0'),
+        Instruction => "10000001010000000000000000000000", -- NOP Instruction
         IN_Port => (others => '0')
     );
 

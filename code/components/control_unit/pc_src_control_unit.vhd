@@ -37,7 +37,7 @@ BEGIN
     process(reset, opcode, Jump_Mem, Branch)
     begin
         if reset = '1' then
-            PCSrc <= "00"; -- pc+1
+            PCSrc <= "01"; -- mem address on reset M[0]
         else
             if Jump_Mem = '1' then
                 PCSrc <= "01"; -- jump to mem address
