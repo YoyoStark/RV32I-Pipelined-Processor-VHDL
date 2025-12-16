@@ -19,10 +19,10 @@ begin
     process(clk, rst)
     begin
         if rst = '1' then
-            Output <= C_MEM_WB_RESET;
+            OUTT <= C_MEM_WB_RESET;
         elsif rising_edge(clk) then
             if en = '1' then
-                Output <= Input;
+                OUTT <= INN;
             end if;
         end if;
     end process;
