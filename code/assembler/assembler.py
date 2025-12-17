@@ -1,8 +1,14 @@
 # ==========================================
-# Assembler for Custom CMP-style 32-bit ISA
-# RAW memory image output (one word per line)
+# CMP-style 32-bit Assembler
+# Output: 32-bit binary memory image
+# Supports:
+# - Multiple .ORG
+# - Raw hex data words
+# - Binary output
+# - ADDI alias for IADD
 # ==========================================
 
+# ---------- OPCODES (10 bits) ----------
 OPCODES = {
     "NOP":  "1000000101",
     "HLT":  "0000000110",
@@ -17,7 +23,7 @@ OPCODES = {
     "ADD":  "0000001000",
     "SUB":  "0000001110",
     "AND":  "0000001001",
-    "IADD": "0100001000",
+    "IADD": "0100001000",   # ADDI alias
 
     "PUSH": "0000100110",
     "POP":  "0000111000",
@@ -46,33 +52,32 @@ J_TYPE = {"JZ","JN","JC","JMP","CALL","INT"}
 
 # ---------- HELPERS ----------
 def reg_bin(reg):
-    reg = reg.strip().upper()
+    reg = reg.upper()
     if not reg.startswith("R"):
         raise ValueError(f"Invalid register {reg}")
-    num = int(reg[1:])
-    if not (0 <= num <= 7):
-        raise ValueError(f"Register out of range (R0–R7): {reg}")
-    return format(num, "03b")
+    n = int(reg[1:])
+    if not (0 <= n <= 7):
+        raise ValueError(f"Register out of range: {reg}")
+    return format(n, "03b")
 
 def imm_bin(val, bits):
     return format(int(val, 16) & ((1 << bits) - 1), f"0{bits}b")
 
-def parse_mem_operand(op):
-    if "(" not in op or not op.endswith(")"):
-        raise ValueError(f"Invalid memory operand: {op}")
+def parse_mem(op):
     imm, reg = op.split("(")
     return imm, reg[:-1]
 
 # ---------- ENCODE ----------
 def encode_line(line):
-    line = line.split("#")[0].split(";")[0].strip()
-    if not line:
-        return None
-
     line = line.replace(",", " ")
-    tokens = [t for t in line.split() if t]
+    tokens = line.split()
 
     instr = tokens[0].upper()
+
+    # ADDI alias
+    if instr == "ADDI":
+        instr = "IADD"
+
     opcode = OPCODES[instr]
 
     # -------- R-TYPE --------
@@ -97,13 +102,11 @@ def encode_line(line):
             rsrc1 = reg_bin(tokens[1])
             rdst  = reg_bin(tokens[2])
 
-        bin_str = opcode + rsrc1 + rsrc2 + rdst + ("0" * 13)
-        return f"{int(bin_str, 2):08X}"
+        return opcode + rsrc1 + rsrc2 + rdst + "0"*13
 
     # -------- I-TYPE --------
-    elif instr in I_TYPE:
+    if instr in I_TYPE:
         rsrc1 = rsrc2 = "000"
-        imm = "0" * 16
 
         if instr == "IADD":
             rsrc2 = reg_bin(tokens[1])
@@ -115,48 +118,52 @@ def encode_line(line):
             imm = imm_bin(tokens[2], 16)
 
         elif instr in {"LDD","STD"}:
-            imm_val, base = parse_mem_operand(tokens[2])
+            imm_val, base = parse_mem(tokens[2])
             rsrc1 = reg_bin(base)
             rsrc2 = reg_bin(tokens[1])
             imm = imm_bin(imm_val, 16)
 
-        bin_str = opcode + rsrc1 + rsrc2 + imm
-        return f"{int(bin_str, 2):08X}"
+        return opcode + rsrc1 + rsrc2 + imm
 
     # -------- J-TYPE --------
-    elif instr in J_TYPE:
+    if instr in J_TYPE:
         addr = int(tokens[1], 16)
         if instr == "INT":
             addr += 2
-        bin_str = opcode + "0000" + imm_bin(str(addr), 18)
-        return f"{int(bin_str, 2):08X}"
+        return opcode + "0000" + imm_bin(str(addr), 18)
 
 # ---------- ASSEMBLER ----------
 def assemble(asm_file, mem_file):
-    mem = []  # list of memory words
+    memory = {}
+    addr = 0
 
     with open(asm_file) as f:
-        for line in f:
-            clean = line.strip()
-            if not clean:
+        for raw in f:
+            line = raw.split("#")[0].split(";")[0].strip()
+            if not line:
                 continue
 
-            # Handle .ORG
-            if clean.upper().startswith(".ORG"):
-                new_addr = int(clean.split()[1], 16)
-                if new_addr < len(mem):
-                    raise ValueError(".ORG cannot go backwards")
-                while len(mem) < new_addr:
-                    mem.append("00000000")
+            # .ORG
+            if line.upper().startswith(".ORG"):
+                addr = int(line.split()[1], 16)
                 continue
 
-            encoded = encode_line(clean)
-            if encoded:
-                mem.append(encoded)
+            # RAW HEX DATA
+            if all(c in "0123456789ABCDEFabcdef" for c in line):
+                memory[addr] = imm_bin(line, 32)
+                addr += 1
+                continue
+
+            # Instruction
+            binary = encode_line(line)
+            memory[addr] = binary
+            addr += 1
+
+    max_addr = max(memory.keys()) if memory else 0
 
     with open(mem_file, "w") as f:
-        for word in mem:
-            f.write(word + "\n")
+        for i in range(max_addr + 1):
+            f.write(memory.get(i, "0"*32) + "\n")
 
     print(f"[OK] Assembly complete → {mem_file}")
 
