@@ -1,43 +1,14 @@
-; ===============================
-; FULL ISA TEST FILE (26 instr)
-; ===============================
-
-NOP
-SETC
-
-LDM  R1, 10
-LDM  R2, 3
-
-ADD  R3, R1, R2
-SUB  R4, R1, R2
-AND  R5, R1, R2
-
-INC  R5
-NOT  R4
-
-MOV  R3, R6
-SWAP R6, R2
-
-IADD R7, R1, 5
-
-PUSH R7
-POP  R0
-
-STD  R0, 0, R1
-LDD  R2, 0, R1
-
-OUT  R2
-IN   R3
-
-JZ   22
-JN   23
-JC   24
-JMP  25
-
-CALL 26
-RET
-
-INT  1
-RTI
+NOP            #No change
+NOT R1         #R1 =FFFFFFFF , C--> no change, N --> 1, Z --> 0
+INC R1	       #R1 =00000000 , C --> 1 , N --> 0 , Z --> 1
+IN R1	       #R1= 5,add 5 on the in port,flags no change	
+IN R2          #R2= 10,add 10 on the in port, flags no change
+NOT R2	       #R2= FFFFFFEF, C --> no change, N -->1,Z --> 0
+INC R1         #R1= 6, C --> 0, N --> 0, Z--> 0
+OUT R1
+OUT R2
+SETC	       C --> 1, N --> no change, Z --> no change
+INC R2	       #R2= FFFFFFF0, C --> 0, N -->1, Z --> 0
+OUT R2
 
 HLT
