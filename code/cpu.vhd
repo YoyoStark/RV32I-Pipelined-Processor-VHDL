@@ -34,6 +34,7 @@ architecture arch_cpu of cpu is
     signal branch_fetch : std_logic;
     signal Write_en : std_logic;
     signal Read_en : std_logic;
+    signal Read_en_Or_1 : std_logic;
 
     begin
         -- Instantiate pipeline registers
@@ -74,21 +75,24 @@ architecture arch_cpu of cpu is
     );
 
     -- Instantiate Memory
+    Read_en_Or_1 <= Read_en or '1';  -- Example logic to ensure read enable is active
     Mem_Addr <= PC_Out when ((Read_en or Write_en) = '0') else Mem_Addr_Out; -- memory address mux logic
     Memory_Block: entity work.Memory 
         Generic map (
                 Address_bits => 12,
                 Data_width => 32
         )
+        
         port map (
             clk => clk,
             reset => reset,
-            re_en => Read_en,  -- Placeholder, connect as needed
+            re_en => Read_en_Or_1 ,  -- Placeholder, connect as needed
             wr_en => Write_en,  -- Placeholder, connect as needed
             addr => Mem_Addr(11 downto 0),  -- Assuming word-aligned addresses
             data_in => Mem_Write_Data,  -- Connect as needed
             data_out => Mem_Read_Data  -- Placeholder, connect as needed
         );
+        Read_en_Or_1 <= Read_en or '1';  -- Example logic to ensure read enable is active
 
     -- Instantiate Fetch Stage
     Fetch_Stage_Inst : entity work.Fetch_Stage

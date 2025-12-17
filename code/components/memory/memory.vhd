@@ -61,7 +61,7 @@ begin
     begin
         if rising_edge(clk) then
             if reset = '1' then
-                mem <= (others => (others => '0'));
+                --mem <= (others => (others => '0'));
             elsif wr_en = '1' then
                 mem(to_integer(unsigned(addr))) <= data_in;
             end if;

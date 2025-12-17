@@ -32,4 +32,6 @@ vcom -work work stages/Execute.vhd
 vcom -work work cpu.vhd
 vcom -work work cpu_tb.vhd
 
-vsim cpu_tb
+vsim cpu.vhd
+
+#vsim cpu_tb
