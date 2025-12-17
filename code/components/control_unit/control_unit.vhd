@@ -12,92 +12,98 @@ end Control_Unit;
 
 architecture arch_control_unit of Control_Unit is
 
-    signal bit_0, bit_1, bit_2, bit_3, bit_4, bit_5 : std_logic;
-    signal bit_6, bit_7, bit_8, bit_9 : std_logic;
+    
 
 BEGIN
 
-    -- Extract bits from opcode
-    bit_0 <= opcode(0);
-    bit_1 <= opcode(1);
-    bit_2 <= opcode(2);
-    bit_3 <= opcode(3);
-    bit_4 <= opcode(4);
-    bit_5 <= opcode(5);
-    bit_6 <= opcode(6);
-    bit_7 <= opcode(7);
-    bit_8 <= opcode(8);
-    bit_9 <= opcode(9);
+    
 
     -- Decode Logic
     process(reset, opcode)
+    variable bit_0, bit_1, bit_2, bit_3, bit_4, bit_5 : std_logic;
+    variable bit_6, bit_7, bit_8, bit_9 : std_logic;
+    variable new_flags : t_Control_Flags;
+
     begin
+        -- Extract bits from opcode
+        bit_0 := opcode(0);
+        bit_1 := opcode(1);
+        bit_2 := opcode(2);
+        bit_3 := opcode(3);
+        bit_4 := opcode(4);
+        bit_5 := opcode(5);
+        bit_6 := opcode(6);
+        bit_7 := opcode(7);
+        bit_8 := opcode(8);
+        bit_9 := opcode(9);
+        
+        new_flags := C_CONTROL_RESET;
         if reset = '1' then
-            control_flags <= C_CONTROL_RESET;
         else
             -- RegWrite = bit_3
-            control_flags.RegWrite <= bit_3;
+            new_flags.RegWrite := bit_3;
 
             -- MemRead = bit_4
-            control_flags.MemRead <= bit_4;
+            new_flags.MemRead := bit_4;
 
             -- MemWrite = ((~bit_4 | bit_2) & (~bit_3) & ((bit_5) | (~bit_2))) & 1
-            control_flags.MemWrite <= ((not bit_4 or bit_2) and (not bit_3) and (bit_5 or not bit_2));
+            new_flags.MemWrite := ((not bit_4 or bit_2) and (not bit_3) and (bit_5 or not bit_2));
 
             -- ALUOp = lower_3_bits
-            control_flags.AluOp <= opcode(2 downto 0);
+            new_flags.AluOp := opcode(2 downto 0);
 
             -- ALUSrc Logic
             case opcode is
                 -- ALUSrc = 0 for these opcodes
                 when "0000001000" | "0000001001" | "0000001010" | "0000000100" | "0000001100" | "0000001110" =>
-                    control_flags.ALUSrc <= "00";
+                    new_flags.ALUSrc := "00";
                 -- ALUSrc = 1 for these opcodes
                 when "0100001000" | "0100011000" | "0100001011" | "0100000000" =>
-                    control_flags.ALUSrc <= "01";
+                    new_flags.ALUSrc := "01";
                 -- ALUSrc = 2 for everything else
                 when others =>
-                    control_flags.ALUSrc <= "10";
+                    new_flags.ALUSrc := "10";
             end case;
 
             -- Branch = (bit_7 << 1) + bit_6
-            control_flags.Branch <= bit_7 & bit_6;
+            new_flags.Branch := bit_7 & bit_6;
 
             -- SP_Write = (bit_5 & ~bit_0) & 1
-            control_flags.SP_Write <= bit_5 and (not bit_0);
+            new_flags.SP_Write := bit_5 and (not bit_0);
 
             -- Flag_W Logic
             case opcode is
                 when "0000001000" | "0000001001" | "0000001010" | "0000001110" | "0100001000" | "1000001000" | "0000000101" | "1100110000" =>
-                    control_flags.Flag_Write <= '1';
+                    new_flags.Flag_Write := '1';
                 when others =>
-                    control_flags.Flag_Write <= '0';
+                    new_flags.Flag_Write := '0';
             end case;
 
             -- MemtoReg = (bit_4 & 1) + ((bit_2 & bit_1 & bit_0) << 1)
-            control_flags.MemtoReg <= ((bit_2 and bit_1 and bit_0) & (bit_4));
+            new_flags.MemtoReg := ((bit_2 and bit_1 and bit_0) & (bit_4));
 
 
             -- Jump_Mem = ((bit_5 | bit_9) & bit_8 & bit_4) & 1
-            control_flags.Jump_Mem <= (bit_5 or bit_9) and bit_8 and bit_4;
+            new_flags.Jump_Mem := (bit_5 or bit_9) and bit_8 and bit_4;
 
             -- Jump_Imm = ((bit_5 | bit_9) & bit_8 & ~bit_4) & 1
-            control_flags.Jump_Imm <= (bit_5 or bit_9) and bit_8 and (not bit_4);
+            new_flags.Jump_Imm := (bit_5 or bit_9) and bit_8 and (not bit_4);
 
             -- RegDst = ~(bit_3 & bit_8) & 0b1
-            control_flags.RegDst <= not (bit_3 and bit_8);
+            new_flags.RegDst := not (bit_3 and bit_8);
 
             -- AddrSrc = bit_2
-            control_flags.AddrSrc <= bit_2;
+            new_flags.AddrSrc := bit_2;
 
             -- Out_Write = '1' for OUT opcode (0000000100), else '0'
             if opcode = "0000000100" then
-                control_flags.Out_Write <= '1';
+                new_flags.Out_Write := '1';
             else
-                control_flags.Out_Write <= '0';
+                new_flags.Out_Write := '0';
             end if;
 
         end if;
+        control_flags <= new_flags;
     end process;
 
 end architecture arch_control_unit;

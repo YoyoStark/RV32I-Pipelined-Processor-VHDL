@@ -13,5 +13,5 @@ vsim -c work.Control_Unit_TB
 run -all
 
 # Print statistics
-echo "=========================================="
-echo "Control Unit Testbench simulation complete!"
+# echo "=========================================="
+# echo "Control Unit Testbench simulation complete!"
