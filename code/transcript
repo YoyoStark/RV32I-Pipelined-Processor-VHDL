@@ -348,3 +348,106 @@ mem load -filltype value -filldata 100 -fillradix symbolic /cpu/Decode_Stage_Ins
 mem load -filltype value -filldata 101 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(5)
 mem load -filltype value -filldata 110 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(6)
 mem load -filltype value -filldata 111 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(7)
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+add wave -position insertpoint sim:/cpu/Decode_Stage_Inst/*
+add wave -position insertpoint sim:/cpu/Memory_Stage_Inst/*
+add wave -position insertpoint sim:/cpu/Writeback_Stage_Inst/*
+restart -f
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+force -freeze sim:/cpu/clk 0 0, 1 {50 ps} -r 100
+force -freeze sim:/cpu/reset 1 0
+run
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu/Memory_Block
+mem load -filltype value -filldata 1 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(1)
+mem load -filltype value -filldata 10 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(2)
+mem load -filltype value -filldata 11 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(3)
+mem load -filltype value -filldata 100 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(4)
+mem load -filltype value -filldata 101 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(5)
+mem load -filltype value -filldata 110 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(6)
+mem load -filltype value -filldata 111 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(7)
+force -freeze sim:/cpu/reset 0 0
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+restart 
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+force -freeze sim:/cpu/clk 0 0, 1 {50 ps} -r 100
+run
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu/Memory_Block
+force -freeze sim:/cpu/reset 0 0
+force -freeze sim:/cpu/reset 01 0
+# ** UI-Msg: (vsim-4026) Value "01" does not represent a literal of the enumeration type.
+# ** UI-Msg: (vsim-4011) Invalid force value: 01 0.
+# 
+run
+restart
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+force -freeze sim:/cpu/clk 0 0, 1 {50 ps} -r 100
+force -freeze sim:/cpu/reset 1 0
+run
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu/Memory_Block
+force -freeze sim:/cpu/reset 0 0
+mem load -filltype value -filldata {01000010000011000000000000000101 } -fillradix symbolic /cpu/Memory_Block/mem(1)
+mem load -filltype value -filldata 01000010000011000000000000000101 -fillradix symbolic /cpu/Memory_Block/mem(2)
+mem load -filltype value -filldata 01000010000011000000000000000101 -fillradix symbolic /cpu/Memory_Block/mem(3)
+mem load -filltype value -filldata 01000010000011000000000000000101 -fillradix symbolic /cpu/Memory_Block/mem(4)
+mem load -filltype value -filldata 01000010000011000000000000000101 -fillradix symbolic /cpu/Memory_Block/mem(5)
+mem load -filltype value -filldata {000000000001000000000000000000000 } -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(1)
+# (vsim-3862) Too many digits in data '000000000001000000000000000000000'.
+mem load -filltype value -filldata {1 } -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(1)
+mem load -filltype value -filldata 1 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(2)
+mem load -filltype value -filldata 10 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(2)
+mem load -filltype value -filldata 11 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(3)
+mem load -filltype value -filldata 100 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(4)
+mem load -filltype value -filldata 101 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(5)
+mem load -filltype value -filldata 110 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(6)
+mem load -filltype value -filldata 111 -fillradix symbolic /cpu/Decode_Stage_Inst/RF/Mem(7)
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+quit
+# End time: 21:52:01 on Dec 17,2025, Elapsed time: 1:16:56
+# Errors: 0, Warnings: 3
