@@ -5,6 +5,7 @@ use work.cpu_pkg.all;
 
 entity PCSrc_Control_Unit is
     Port ( opcode : in  std_logic_vector (9 downto 0);
+            clk : in std_logic;
             reset : in std_logic;
             Jump_Mem : in std_logic;
             branch_fetch : in std_logic;
@@ -34,20 +35,23 @@ BEGIN
 
     Jump_Imm <= (bit_5 or bit_9) and bit_8 and (not bit_4);
     -- Decode Logic
-    process(reset, opcode, Jump_Mem, branch_fetch)
+    process(clk, reset, opcode, Jump_Mem, branch_fetch)
     begin
         if reset = '1' then
             PCSrc <= "01"; -- mem address on reset M[0]
         else
-            if Jump_Mem = '1' then
+            if rising_edge(clk) then
+                if Jump_Mem = '1' then
                 PCSrc <= "01"; -- jump to mem address
-            elsif Jump_Imm = '1' then
-                PCSrc <= "10"; -- jump to immediate address
-            elsif branch_fetch = '1' then
-                PCSrc <= "11"; -- branch
-            else
-                PCSrc <= "00"; -- pc+1
+                elsif Jump_Imm = '1' then
+                    PCSrc <= "10"; -- jump to immediate address
+                elsif branch_fetch = '1' then
+                    PCSrc <= "11"; -- branch
+                else
+                    PCSrc <= "00"; -- pc+1
+                end if;
             end if;
+            
 
         end if;
     end process;
