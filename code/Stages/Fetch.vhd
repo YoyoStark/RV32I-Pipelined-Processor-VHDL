@@ -34,6 +34,7 @@ architecture arch_fetch_stage of Fetch_Stage is
 
     component PCSrc_Control_Unit is
         Port ( opcode : in  std_logic_vector (9 downto 0);
+                clk : in std_logic;
                 reset : in std_logic;
                 Jump_Mem : in std_logic;
                 branch_fetch : in std_logic;
@@ -62,6 +63,7 @@ begin
     U_PCSrc_Control : PCSrc_Control_Unit
     port map (
         opcode => Mem_Data_In(31 downto 22),
+        clk => clk,
         reset => reset,
         Jump_Mem => Jump_Mem,
         branch_fetch => branch_fetch,
