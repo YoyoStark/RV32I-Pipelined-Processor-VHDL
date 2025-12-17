@@ -1,56 +1,56 @@
 # do {.\compile.do}
 # ** Warning: (vlib-34) Library already exists at "work".
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:52 on Dec 17,2025
+# Start time: 23:23:20 on Dec 17,2025
 # vcom -reportprogress 300 -work work pkg/records.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Compiling package cpu_pkg
-# End time: 22:57:53 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:20 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:53 on Dec 17,2025
+# Start time: 23:23:20 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/ALU/oneBitAdder.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Compiling entity oneBitAdder
 # -- Compiling architecture oba of oneBitAdder
-# End time: 22:57:53 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:20 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:53 on Dec 17,2025
+# Start time: 23:23:20 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/ALU/NBitAdder.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Compiling entity Full_N_Adder
 # -- Compiling architecture F_nadd of Full_N_Adder
-# End time: 22:57:54 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:21 on Dec 17,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:54 on Dec 17,2025
+# Start time: 23:23:21 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/ALU/CarrySelecterAdder_N.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Compiling entity CarrySelectAdder_N
 # -- Compiling architecture rtl of CarrySelectAdder_N
-# End time: 22:57:54 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:21 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:54 on Dec 17,2025
+# Start time: 23:23:21 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/ALU/Adder_N.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Compiling entity AdderN
 # -- Compiling architecture adderN of AdderN
-# End time: 22:57:55 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:21 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:55 on Dec 17,2025
+# Start time: 23:23:21 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/ALU/ALU.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -58,10 +58,10 @@
 # -- Loading package NUMERIC_STD
 # -- Compiling entity ALU
 # -- Compiling architecture YoyoStark of ALU
-# End time: 22:57:55 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:22 on Dec 17,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:55 on Dec 17,2025
+# Start time: 23:23:22 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/memory/memory.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -70,10 +70,10 @@
 # -- Loading package std_logic_textio
 # -- Compiling entity memory
 # -- Compiling architecture Behavioral of memory
-# End time: 22:57:55 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:22 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:55 on Dec 17,2025
+# Start time: 23:23:22 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/memory/sp.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -81,10 +81,10 @@
 # -- Loading package NUMERIC_STD
 # -- Compiling entity StackPointer
 # -- Compiling architecture sp of StackPointer
-# End time: 22:57:56 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:22 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:56 on Dec 17,2025
+# Start time: 23:23:22 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/register_file/register_file.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -92,20 +92,20 @@
 # -- Loading package NUMERIC_STD
 # -- Compiling entity register_file
 # -- Compiling architecture register_file1 of register_file
-# End time: 22:57:56 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:23 on Dec 17,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:56 on Dec 17,2025
+# Start time: 23:23:23 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/SigExt/SignExtender.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Compiling entity SignExtend
 # -- Compiling architecture Behavioral of SignExtend
-# End time: 22:57:56 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:23 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:56 on Dec 17,2025
+# Start time: 23:23:23 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/control_unit/control_unit.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -114,10 +114,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Control_Unit
 # -- Compiling architecture arch_control_unit of Control_Unit
-# End time: 22:57:57 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:23 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:57 on Dec 17,2025
+# Start time: 23:23:23 on Dec 17,2025
 # vcom -reportprogress 300 -work work components/control_unit/pc_src_control_unit.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -126,10 +126,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity PCSrc_Control_Unit
 # -- Compiling architecture arch_pc_src_control_unit of PCSrc_Control_Unit
-# End time: 22:57:57 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:24 on Dec 17,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:57 on Dec 17,2025
+# Start time: 23:23:24 on Dec 17,2025
 # vcom -reportprogress 300 -work work Pipeline_Registers/IF_ID.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -137,10 +137,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Pipe_IF_ID
 # -- Compiling architecture IF_ID of Pipe_IF_ID
-# End time: 22:57:57 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:24 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:57 on Dec 17,2025
+# Start time: 23:23:24 on Dec 17,2025
 # vcom -reportprogress 300 -work work Pipeline_Registers/ID_EX.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -148,10 +148,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Pipe_ID_EX
 # -- Compiling architecture ID_EX of Pipe_ID_EX
-# End time: 22:57:58 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:24 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:58 on Dec 17,2025
+# Start time: 23:23:24 on Dec 17,2025
 # vcom -reportprogress 300 -work work Pipeline_Registers/EX_MEM.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -159,10 +159,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Pipe_EX_MEM
 # -- Compiling architecture EX_MEM of Pipe_EX_MEM
-# End time: 22:57:58 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:25 on Dec 17,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:58 on Dec 17,2025
+# Start time: 23:23:25 on Dec 17,2025
 # vcom -reportprogress 300 -work work Pipeline_Registers/MEM_WB.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -170,10 +170,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Pipe_Mem_WB
 # -- Compiling architecture MEM_WB of Pipe_Mem_WB
-# End time: 22:57:59 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:25 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:59 on Dec 17,2025
+# Start time: 23:23:25 on Dec 17,2025
 # vcom -reportprogress 300 -work work stages/Fetch.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -182,10 +182,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Fetch_Stage
 # -- Compiling architecture arch_fetch_stage of Fetch_Stage
-# End time: 22:57:59 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:25 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:59 on Dec 17,2025
+# Start time: 23:23:25 on Dec 17,2025
 # vcom -reportprogress 300 -work work stages/Memory_Stage.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -193,10 +193,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Memory_Stage
 # -- Compiling architecture Behavioral of Memory_Stage
-# End time: 22:57:59 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:26 on Dec 17,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:57:59 on Dec 17,2025
+# Start time: 23:23:26 on Dec 17,2025
 # vcom -reportprogress 300 -work work stages/Writeback.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -205,10 +205,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity writeback
 # -- Compiling architecture rtl of writeback
-# End time: 22:58:00 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:26 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:58:00 on Dec 17,2025
+# Start time: 23:23:26 on Dec 17,2025
 # vcom -reportprogress 300 -work work stages/Decode.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -217,10 +217,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity decode
 # -- Compiling architecture rtl of decode
-# End time: 22:58:00 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:26 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:58:00 on Dec 17,2025
+# Start time: 23:23:26 on Dec 17,2025
 # vcom -reportprogress 300 -work work stages/Execute.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -229,10 +229,10 @@
 # -- Loading package cpu_pkg
 # -- Compiling entity Stage_Execute
 # -- Compiling architecture Behavioral of Stage_Execute
-# End time: 22:58:00 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:27 on Dec 17,2025, Elapsed time: 0:00:01
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:58:00 on Dec 17,2025
+# Start time: 23:23:27 on Dec 17,2025
 # vcom -reportprogress 300 -work work cpu.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
@@ -252,21 +252,21 @@
 # -- Loading entity Stage_Execute
 # -- Loading entity Memory_Stage
 # -- Loading entity writeback
-# End time: 22:58:01 on Dec 17,2025, Elapsed time: 0:00:01
+# End time: 23:23:27 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 # Model Technology ModelSim - Intel FPGA Edition vcom 2020.1 Compiler 2020.02 Feb 28 2020
-# Start time: 22:58:01 on Dec 17,2025
+# Start time: 23:23:27 on Dec 17,2025
 # vcom -reportprogress 300 -work work cpu_tb.vhd 
 # -- Loading package STANDARD
 # -- Loading package TEXTIO
 # -- Loading package std_logic_1164
 # -- Compiling entity cpu_tb
 # -- Compiling architecture behavior of cpu_tb
-# End time: 22:58:01 on Dec 17,2025, Elapsed time: 0:00:00
+# End time: 23:23:27 on Dec 17,2025, Elapsed time: 0:00:00
 # Errors: 0, Warnings: 0
 vsim work.cpu(arch_cpu)
 # vsim work.cpu(arch_cpu) 
-# Start time: 22:58:18 on Dec 17,2025
+# Start time: 23:24:02 on Dec 17,2025
 # Loading std.standard
 # Loading std.textio(body)
 # Loading ieee.std_logic_1164(body)
@@ -294,49 +294,9 @@ vsim work.cpu(arch_cpu)
 # Loading work.carryselectadder_n(rtl)
 # Loading work.memory_stage(behavioral)
 # Loading work.writeback(rtl)
-add wave -position insertpoint sim:/cpu/Memory_Block/*
-add wave -position insertpoint sim:/cpu/Fetch_Stage_Inst/*
-add wave -position insertpoint sim:/cpu/Decode_Stage_Inst/*
-add wave -position insertpoint sim:/cpu/Execute_Stage_Inst/*
-add wave -position insertpoint sim:/cpu/Memory_Stage_Inst/*
-add wave -position insertpoint sim:/cpu/Writeback_Stage_Inst/*
 add wave -position insertpoint  \
-sim:/cpu/Writeback_Stage_Inst/WB_WrEn1 \
-sim:/cpu/Writeback_Stage_Inst/WB_WrData1 \
-sim:/cpu/Writeback_Stage_Inst/WB_WrAddr1 \
-sim:/cpu/Writeback_Stage_Inst/WB_RegWrite \
-sim:/cpu/Writeback_Stage_Inst/reset \
-sim:/cpu/Writeback_Stage_Inst/out_port_data_reg \
-sim:/cpu/Writeback_Stage_Inst/Out_Port_Data \
-sim:/cpu/Writeback_Stage_Inst/MEM_WB \
-sim:/cpu/Writeback_Stage_Inst/clk
-force -freeze sim:/cpu/Fetch_Stage_Inst/clk 0 0, 1 {50 ps} -r 100
-# ** Warning: (vsim-8780) Forcing /cpu/clk as root of /cpu/Fetch_Stage_Inst/clk specified in the force.
-force -freeze sim:/cpu/Fetch_Stage_Inst/reset 1 0
-# ** Warning: (vsim-8780) Forcing /cpu/reset as root of /cpu/Fetch_Stage_Inst/reset specified in the force.
-run
-# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
-#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
-# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
-#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
-# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
-#    Time: 0 ps  Iteration: 1  Instance: /cpu/Memory_Block
-force -freeze sim:/cpu/Fetch_Stage_Inst/reset 0 0
-# ** Warning: (vsim-8780) Forcing /cpu/reset as root of /cpu/Fetch_Stage_Inst/reset specified in the force.
-add wave -position insertpoint  \
-sim:/cpu/In_Port
-force -freeze sim:/cpu/In_Port 5 0
-# Value length (1) does not equal array index length (32).
-# ** UI-Msg: (vsim-4011) Invalid force value: 5 0.
-# 
-force -freeze sim:/cpu/In_Port x\"5\" 0
-force -freeze sim:/cpu/Fetch_Stage_Inst/reset 0 0
-# ** Warning: (vsim-8780) Forcing /cpu/reset as root of /cpu/Fetch_Stage_Inst/reset specified in the force.
-run
-add wave -position insertpoint sim:/cpu/Pipe_IF_ID_Inst/*
-add wave -position insertpoint sim:/cpu/Pipe_ID_EX_Inst/*
-add wave -position insertpoint sim:/cpu/Pipe_EX_MEM_Inst/*
-add wave -position insertpoint sim:/cpu/Pipe_MEM_WB_Inst/*
+sim:/cpu/reset \
+sim:/cpu/clk
 add wave -position insertpoint  \
 sim:/cpu/Write_en \
 sim:/cpu/WB_WrData1 \
@@ -360,6 +320,154 @@ sim:/cpu/EX_MEM_Pipe_Sig_Out \
 sim:/cpu/EX_MEM_Pipe_Sig_In \
 sim:/cpu/clk \
 sim:/cpu/branch_fetch
+add wave -position insertpoint sim:/cpu/Memory_Block/*
+add wave -position insertpoint sim:/cpu/Fetch_Stage_Inst/*
+add wave -position insertpoint sim:/cpu/Decode_Stage_Inst/*
+add wave -position insertpoint sim:/cpu/Execute_Stage_Inst/*
+add wave -position insertpoint sim:/cpu/Memory_Stage_Inst/*
+add wave -position insertpoint sim:/cpu/Writeback_Stage_Inst/*
+force -freeze sim:/cpu/clk 0 0, 1 {50 ps} -r 100
+force -freeze sim:/cpu/reset 1 0
+run
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu/Memory_Block
+force -freeze sim:/cpu/reset 0 0
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+restart 
+# ** Note: (vsim-12125) Error and warning message counts have been reset to '0' because of 'restart'.
+restart
+force -freeze sim:/cpu/reset 1 0
+force -freeze sim:/cpu/clk 0 0, 1 {50 ps} -r 100
+run
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 0  Instance: /cpu/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ps  Iteration: 1  Instance: /cpu/Memory_Block
+force -freeze sim:/cpu/reset 0 0
+force -freeze sim:/cpu/In_Port x\"10\" 0
+force -freeze sim:/cpu/reset 0 0
+force -freeze sim:/cpu/In_Port x\"5\" 0
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
+run
 run
 run
 run
@@ -369,5 +477,5 @@ run
 run
 run
 quit
-# End time: 23:10:20 on Dec 17,2025, Elapsed time: 0:12:02
-# Errors: 0, Warnings: 7
+# End time: 23:48:16 on Dec 17,2025, Elapsed time: 0:24:14
+# Errors: 0, Warnings: 3
