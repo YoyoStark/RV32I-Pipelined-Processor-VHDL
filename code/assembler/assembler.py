@@ -57,9 +57,10 @@ def reg_bin(reg):
 
 def imm_bin(val, bits):
     val = val.strip()
-    return format(int(val) & ((1 << bits) - 1), f"0{bits}b")
+    return format(int(val, 16) & ((1 << bits) - 1), f"0{bits}b")
 
 # ---------- ENCODE ONE LINE ----------
+# ---------- ENCODE ONE LINE (returns hex now) ----------
 def encode_line(line):
     # Remove comments
     line = line.split(";")[0].strip()
@@ -98,7 +99,9 @@ def encode_line(line):
             rsrc1 = reg_bin(tokens[1])
             rdst  = reg_bin(tokens[2])
 
-        return opcode + rsrc1 + rsrc2 + rdst + "0"*13
+        unused = "0"*13
+        bin_str = opcode + rsrc1 + rsrc2 + rdst + unused
+        return f"{int(bin_str,2):08X}"  # Convert binary to 8-digit hex
 
     # ================= I-TYPE =================
     elif instr in I_TYPE:
@@ -114,23 +117,27 @@ def encode_line(line):
             rsrc2 = reg_bin(tokens[1])
             imm   = imm_bin(tokens[2], 16)
         elif instr == "LDD":
-            rsrc2 = reg_bin(tokens[1])
             rsrc1 = reg_bin(tokens[3])
+            rsrc2 = reg_bin(tokens[1])
             imm   = imm_bin(tokens[2], 16)
         elif instr == "STD":
-            rsrc2 = reg_bin(tokens[1])
             rsrc1 = reg_bin(tokens[3])
+            rsrc2 = reg_bin(tokens[1])
             imm   = imm_bin(tokens[2], 16)
 
-        return opcode + rsrc1 + rsrc2 + imm
+        bin_str = opcode + rsrc1 + rsrc2 + imm
+        return f"{int(bin_str,2):08X}"  # 32-bit hex
 
     # ================= J-TYPE =================
     elif instr in J_TYPE:
-        addr_val = int(tokens[1].strip())
+        addr_val = int(tokens[1].strip(), 16)
         if instr == "INT":
             addr_val += 2
         addr = imm_bin(str(addr_val), 18)
-        return opcode + "0000" + addr
+        unused = "0000"
+        bin_str = opcode + unused + addr
+        return f"{int(bin_str,2):08X}"
+
 
 # ---------- ASSEMBLER DRIVER ----------
 def assemble(asm_file, mem_file):
@@ -140,7 +147,25 @@ def assemble(asm_file, mem_file):
     addr = 0
     with open(mem_file, "w") as f:
         for line in lines:
-            encoded = encode_line(line)
+
+            # Strip comments FIRST
+            clean = line.split("#")[0]
+            clean = clean.split(";")[0]
+            clean = clean.strip()
+
+            if not clean:
+                continue
+
+            # Handle .ORG HERE
+            if clean.upper().startswith(".ORG"):
+                parts = clean.split()
+                if len(parts) != 2:
+                    raise ValueError(f"Invalid .ORG syntax: {clean}")
+                addr = int(parts[1], 16)
+                continue
+
+            # Normal instruction
+            encoded = encode_line(clean)
             if encoded:
                 f.write(f"{addr:04X}: {encoded}\n")
                 addr += 1
@@ -155,9 +180,3 @@ if __name__ == "__main__":
         exit(1)
 
     assemble(sys.argv[1], sys.argv[2])
-  
-
-################  to run copy&paste in terminal  ###############
-#python assembler.py program.asm program.mem
-
-
