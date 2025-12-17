@@ -30,5 +30,6 @@ vcom -work work stages/Decode.vhd
 vcom -work work stages/Execute.vhd
 
 vcom -work work cpu.vhd
+vcom -work work cpu_tb.vhd
 
-vsim -voptargs=+acc work.cpu
+vsim cpu_tb
