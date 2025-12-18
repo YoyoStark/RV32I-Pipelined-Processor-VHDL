@@ -99,24 +99,26 @@ begin
     ----------------------------------------------------
     -- ID/EX Pipeline Register
     ----------------------------------------------------
-    process(clk, reset)
-    begin
-        if reset = '1' then
-            ID_EX <= C_ID_EX_RESET;
+    -- process(clk, reset)
+    -- begin
+    --     if reset = '1' then
+    --         ID_EX <= C_ID_EX_RESET;
 
-        elsif rising_edge(clk) then
-            ID_EX.PC_Plus_1         <= IF_ID.PC_Plus_1;
-            ID_EX.Reg_Read_Data_1   <= rd_data1;
-            ID_EX.Reg_Read_Data_2   <= rd_data2;
-            ID_EX.Imm               <= imm16;
-            ID_EX.IN_Port           <= IF_ID.IN_Port;
+    --     elsif rising_edge(clk) then
+            
+    --         end if;
+    -- end process;
 
-            ID_EX.Rsrc2_addr        <= rd_addr2;
-            ID_EX.Rdst_addr         <= IF_ID.Instruction(15 downto 13);
+    ID_EX.PC_Plus_1         <= IF_ID.PC_Plus_1;
+    ID_EX.Reg_Read_Data_1   <= rd_data1;
+    ID_EX.Reg_Read_Data_2   <= rd_data2;
+    ID_EX.Imm               <= imm16;
+    ID_EX.IN_Port           <= IF_ID.IN_Port;
 
-            -- Control signals
-            ID_EX.Control_Flags   <= ctrl_flags_sig;
-            end if;
-    end process;
+    ID_EX.Rsrc2_addr        <= rd_addr2;
+    ID_EX.Rdst_addr         <= IF_ID.Instruction(15 downto 13);
+
+    -- Control signals
+    ID_EX.Control_Flags     <= ctrl_flags_sig;
 
 end architecture rtl;

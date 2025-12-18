@@ -600,3 +600,4 @@ do {.\compile.do}
 # C:/questasim64_2021.1/win64/vcom failed.
 #     while executing
 # "vcom -work work -2008 cpu_tb.vhd"
+quit
