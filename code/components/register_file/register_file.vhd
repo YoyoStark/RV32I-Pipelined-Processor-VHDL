@@ -32,6 +32,7 @@ BEGIN
             if WrEn1 = '1' then
                 Mem(to_integer(unsigned(WrAddr1))) <= WrData1;
             end if;
+        elsif falling_edge(clk) then
             if WrEn2 = '1' then
                 Mem(to_integer(unsigned(WrAddr2))) <= WrData2;
             end if;
