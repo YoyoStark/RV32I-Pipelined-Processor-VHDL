@@ -348,3 +348,6 @@ run -all
 #    Time: 140 ns  Iteration: 0  Instance: /tb_cpu
 # ** Error: Error: OUT R2 failed
 #    Time: 150 ns  Iteration: 0  Instance: /tb_cpu
+quit
+# End time: 00:35:18 on Dec 19,2025, Elapsed time: 0:02:09
+# Errors: 18, Warnings: 3
