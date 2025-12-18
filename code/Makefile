@@ -30,6 +30,9 @@ compile:
 
 	vcom cpu.vhd
 
+asm_file=program.asm
+assemble:
+	python assembler/assembler.py assembler/${asm_file} components/memory/program2.mem
 
 test:
 	vsim -do components\control_unit\run_control_unit_tb.do
