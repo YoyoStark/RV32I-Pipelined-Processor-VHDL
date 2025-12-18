@@ -6,52 +6,23 @@
 # ---------- Don't forget to Reset before you start anything ---------- #
 
 .ORG 0  #this means the the following line would be  at address  0 , and this is the reset address
-A0
+FF
 
-.ORG A0
-NOP            #No change
-NOT R1         #R1 =FFFFFFFF , C--> no change, N --> 1, Z --> 0
-NOP
-NOP
-NOP
-NOP
-INC R1	       #R1 =00000000 , C --> 1 , N --> 0 , Z --> 1
-NOP
-NOP
-NOP
-IN R1	       #R1= 5,add 5 on the in port,flags no change
-NOP
-NOP
-NOP	
-IN R2          #R2= 10,add 10 on the in port, flags no change
-NOP
-NOP
-NOP
-NOT R2	       #R2= FFFFFFEF, C --> no change, N -->1,Z --> 0
-NOP
-NOP
-NOP
-INC R1         #R1= 6, C --> 0, N --> 0, Z--> 0
-NOP
-NOP
-NOP
-OUT R1
-NOP
-NOP
-NOP
-OUT R2
-NOP
-NOP
-NOP
-SETC	       C --> 1, N --> no change, Z --> no change
-NOP
-NOP
-NOP
-NOP
-INC R2	       #R2= FFFFFFF0, C --> 0, N -->1, Z --> 0
-NOP
-NOP
-NOP
-OUT R2
+.ORG FF
+
+IN R1             #add 5 in R1
+IN R2             #add 19 in R2
+IN R3             #FFFFFFFF
+IN R4             #FFFFF320
+MOV R3, R5        #R5 = FFFFFFFF , flags no change
+ADD R4,R1,R4      #R4 = FFFFF325 , C-->0, N-->1, Z-->0
+SUB R6,R5,R4      #R6 = 00000CDA , C-->1, N-->0, Z-->0 carry as not borrow
+AND R4,R7,R4      #R4 = 00000000 , C-->no change, N-->0, Z-->1
+ADDI R2,R2,FFFF   #R2 = 00010018 (C = 0,N,Z= 0) OR R2=18 and C = 1 if implementing sign extend
+SWAP R2, R4
+ADD R2,R1,R2      #R2 = 5 (C = 0, N = 0, Z = 0)
+ADD R6,R4,R2      #R6 = 0001001D
+IADD R6, R6, 2    #R6 = 0001001F
+AND R3, R2, R6    #R3 = 00000005
 
 HLT
