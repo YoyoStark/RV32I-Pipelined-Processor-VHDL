@@ -115,6 +115,7 @@ begin
     ID_EX.Imm               <= imm16;
     ID_EX.IN_Port           <= IF_ID.IN_Port;
 
+    ID_EX.Rsrc1_addr        <= rd_addr1;
     ID_EX.Rsrc2_addr        <= rd_addr2;
     ID_EX.Rdst_addr         <= IF_ID.Instruction(15 downto 13);
 

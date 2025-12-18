@@ -52,6 +52,7 @@ package cpu_pkg is
        
         
         -- Addresses for Forwarding/Writeback
+        Rsrc1_addr    : std_logic_vector(2 downto 0);
         Rsrc2_addr    : std_logic_vector(2 downto 0);
         Rdst_addr    : std_logic_vector(2 downto 0);
         
@@ -66,6 +67,7 @@ package cpu_pkg is
         Reg_Read_Data_2 => (others => '0'),
         Imm => (others => '0'),
         Rdst_addr => (others => '0'),
+        Rsrc1_addr => (others => '0'),
         Rsrc2_addr => (others => '0'),
         IN_Port => (others => '0'),
         Control_Flags => C_CONTROL_RESET  -- Nested reset
