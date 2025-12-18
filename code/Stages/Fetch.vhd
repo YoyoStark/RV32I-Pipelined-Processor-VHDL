@@ -31,7 +31,8 @@ architecture arch_fetch_stage of Fetch_Stage is
     signal Next_PC    : std_logic_vector(31 downto 0);
     signal PC_Plus_1  : std_logic_vector(31 downto 0);
     signal PCSrc     : std_logic_vector(1 downto 0);   -- 00=Next, 01 mem, 10=jump_imm, 11=Branch
-
+    signal start_up_flag: std_logic;
+    signal start_up_flag_2: std_logic;
     component PCSrc_Control_Unit is
         Port ( opcode : in  std_logic_vector (9 downto 0);
                 clk : in std_logic;
@@ -49,7 +50,15 @@ begin
         if reset = '1' then
             -- Reset Vector: Typically 0 or a specific start address
             PC_Reg <= (others => '0'); 
+            start_up_flag<='1';
+            start_up_flag_2<='1';
         elsif rising_edge(clk) then
+            if start_up_flag = '1' then
+                start_up_flag<='0';
+            else
+                start_up_flag_2<='0';
+            end if;
+
             if Stall = '0' then 
                 -- Only update PC if we are NOT stalled by the Memory Stage
                 PC_Reg <= Next_PC;
@@ -87,7 +96,7 @@ begin
     -- 4. Outputs
     PC_Out          <= PC_Reg;     -- Sent to Top Level to fight for Memory Access
     IF_ID_Out.PC_Plus_1   <= PC_Plus_1;  -- Sent to IF/ID
-    IF_ID_Out.Instruction <= Mem_Data_In;-- The data on the bus IS the instruction
+    IF_ID_Out.Instruction <= Mem_Data_In when start_up_flag='0' else C_IF_ID_RESET.instruction;-- The data on the bus IS the instruction
                                    -- (Note: If Stalled, IF/ID reg will ignore this anyway)
     IF_ID_Out.IN_Port <= IN_Port_Data; -- Pass along IN Port Data
 
