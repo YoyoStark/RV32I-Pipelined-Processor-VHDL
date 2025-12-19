@@ -50,8 +50,11 @@ begin
             Halt_Latched <= '0';
         elsif rising_edge(clk) then
             -- If we see HLT on the bus, we lock the state to '1'
-            if (instruction(31 downto 22) = "0000000110") then 
-                Halt_Latched <= '1';
+            if (EX_MEM_Reg.Control_Flags.MemRead = '0') and (EX_MEM_Reg.Control_Flags.MemWrite = '0') then
+
+                if (instruction(31 downto 22) = "0000000110") then 
+                    Halt_Latched <= '1';
+                end if;
             end if;
             -- Implicit else: Keep Halt_Latched value (Stay frozen)
         end if;
@@ -100,17 +103,6 @@ begin
 
         -- 3. Detect Conditions
 
-        -- A. Halt Detection
-        -- If HLT is in any active stage, we freeze the processor.
-        -- Assuming 'Halt' is a bit in Control_Flags (from Opcode 1111100000)
-        -- Note: We check ID_EX, EX_MEM, MEM_WB. IF_ID hasn't been decoded yet (Control_Flags not valid).
-
-        -- HLT
-        if (instruction(31 downto 22) = "0000000110") or (Halt_Latched = '1') then 
-            Halt_Active := true;
-        else
-            Halt_Active := false;
-        end if;
 
         -- B. Structural Hazard (Unified Memory)
         -- If MEM stage is accessing memory (Read or Write), IF stage cannot fetch.
@@ -119,6 +111,22 @@ begin
         else
             Mem_Busy := false;
         end if;
+
+        -- A. Halt Detection
+        -- If HLT is in any active stage, we freeze the processor.
+        -- Assuming 'Halt' is a bit in Control_Flags (from Opcode 1111100000)
+        -- Note: We check ID_EX, EX_MEM, MEM_WB. IF_ID hasn't been decoded yet (Control_Flags not valid).
+
+        -- HLT
+        if (Halt_Latched = '1') then
+            Halt_Active := true;
+        elsif (Mem_Busy = false) and (instruction(31 downto 22) = "0000000110")  then 
+            Halt_Active := true;
+        else
+            Halt_Active := false;
+        end if;
+
+        
 
         -- C. Load-Use Data Hazard
         -- If EX is loading a value that ID needs immediately.
