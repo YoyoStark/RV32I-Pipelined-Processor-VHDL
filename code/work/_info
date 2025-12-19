@@ -14,137 +14,119 @@ R0
 cModel Technology
 Z1 dD:/college/Arch/labs/lab5
 <<<<<<< HEAD
-Z2 !s110 1765996483
-!i10b 1
-Z3 !s108 1765996482.000000
-Z4 !s90 -reportprogress|300|-work|work|stages/Writeback.vhd|
-Z5 !s107 stages/Writeback.vhd|
-Z6 =======
-Z7 !s110 1766000407
-!i10b 1
-Z8 !s108 1766000407.000000
-Z9 !s90 stages\Writeback.vhd|
-Z10 !s107 stages\Writeback.vhd|
-R1
+!i122 1237
+Z2 dC:/Users/Yahia Galal/OneDrive/Desktop/Faculty of Engineering/Year-4/Courses/Computer Architecture/CMPS301-Project/code
+8components/ALU/ALU.vhd
+Fcomponents/ALU/ALU.vhd
+Z3 =======
+!i122 1332
+Z4 dD:/college/Arch/project/CMPS301-Project/code
+Z5 8components\alu\alu.vhd
+Z6 Fcomponents\alu\alu.vhd
 <<<<<<< HEAD
-Z11 DPx4 work 7 cpu_pkg 0 22 T<Ql5WAg:C`M`a6m?L9:N1
-Z12 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
-Z13 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
-Z14 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
-Z15 DEx4 work 9 writeback 0 22 QYNA=:mPV3Z<LleTMBRIX1
-!i122 1250
-R6
-Z16 !s90 -reportprogress|300|-work|work|cpu.vhd|
-R12
-R13
-R14
-Z17 DEx4 work 9 writeback 0 22 HjhmXL55oVj;=<;Q:TE0V3
-!i122 1345
-R1
-<<<<<<< HEAD
-R2
+Z7 !s110 1765996479
 !i10b 1
+Z8 !s108 1765996478.000000
+!s90 -reportprogress|300|-work|work|components/ALU/ALU.vhd|
+!s107 components/ALU/ALU.vhd|
 R3
+Z9 !s110 1766000402
+!i10b 1
+Z10 !s108 1766000402.000000
+Z11 !s90 components\alu\alu.vhd|
+Z12 !s107 components\alu\alu.vhd|
+R1
+<<<<<<< HEAD
+DEx4 work 3 alu 0 22 =m4K`kXHfWYDEgKGmlkP_2
+!i122 1237
+R3
+Z13 DEx4 work 3 alu 0 22 =ii?e@O[`;Jk1W:g`@oQM2
+!i122 1332
+R1
+<<<<<<< HEAD
+!i122 1235
+R2
+8components/ALU/CarrySelecterAdder_N.vhd
+Fcomponents/ALU/CarrySelecterAdder_N.vhd
+R3
+!i122 1330
 R4
-R5
-R6
-R7
+Z14 8components\alu\CarrySelecterAdder_N.vhd
+Z15 Fcomponents\alu\CarrySelecterAdder_N.vhd
+<<<<<<< HEAD
+Z16 !s110 1765996478
 !i10b 1
 R8
-R9
-R10
+Z17 !s90 -reportprogress|300|-work|work|components/ALU/CarrySelecterAdder_N.vhd|
+Z18 !s107 components/ALU/CarrySelecterAdder_N.vhd|
+R3
+!s110 1766000401
+!i10b 1
+Z19 !s108 1766000401.000000
+Z20 !s90 components\alu\CarrySelecterAdder_N.vhd|
+Z21 !s107 components\alu\CarrySelecterAdder_N.vhd|
 R1
 <<<<<<< HEAD
-Z18 w1765921764
-R11
-R12
-R13
-R14
-!i122 1250
-Z19 dC:/Users/Yahia Galal/OneDrive/Desktop/Faculty of Engineering/Year-4/Courses/Computer Architecture/CMPS301-Project/code
-Z20 8stages/Writeback.vhd
-Z21 Fstages/Writeback.vhd
-R6
-Z22 !s108 1765996483.000000
-R16
-R12
-R13
-R14
-!i122 1345
-Z23 dD:/college/Arch/project/CMPS301-Project/code
-8stages\Writeback.vhd
-Fstages\Writeback.vhd
-<<<<<<< HEAD
-Z24 !s90 -reportprogress|300|-work|work|components/ALU/ALU_tb.vhd|
-!i10b 1
-Z25 !s107 components/ALU/ALU_tb.vhd|
-R24
-R25
-R6
-Z26 !s110 1765584950
-!i10b 1
-Z27 !s108 1765584950.000000
-R24
-R25
+DEx4 work 18 carryselectadder_n 0 22 i^WXIJUaH]7Yajfz_<Klc2
+!i122 1235
+R3
+Z22 DEx4 work 18 carryselectadder_n 0 22 ZOTMAL7O`AF?R^lc_MF^i3
+!i122 1330
 R1
 <<<<<<< HEAD
+R8
+R17
+R18
+R3
+R19
+R20
+R21
+R1
+<<<<<<< HEAD
+Z23 w1765921764
+Z24 DPx4 work 7 cpu_pkg 0 22 T<Ql5WAg:C`M`a6m?L9:N1
+Z25 DPx4 ieee 11 numeric_std 0 22 aU^R8eGcicLcUFIaBQSL>3
+Z26 DPx3 std 6 textio 0 22 zE1`LPoLg^DX3Oz^4Fj1K3
+Z27 DPx4 ieee 14 std_logic_1164 0 22 cVAk:aDinOX8^VGI1ekP<3
+!i122 1242
+R2
+Z28 8components/control_unit/control_unit.vhd
+Z29 Fcomponents/control_unit/control_unit.vhd
+l0
+L6 1
+VnF_Nf`A]1HEA1DU]bVzA_0
+Z30 !s100 gBc?i^_hL:f`nB^;G86=12
+Z31 OV;C;2020.1;71
+32
+Z32 !s110 1765996480
+!i10b 1
+Z33 !s108 1765996480.000000
+Z34 !s90 -reportprogress|300|-work|work|components/control_unit/control_unit.vhd|
+Z35 !s107 components/control_unit/control_unit.vhd|
+!i113 1
+Z36 o-work work
+Z37 tExplicit 1 CvgOpt 0
+Aarch_control_unit
+R24
+R25
 R26
-!i10b 1
 R27
-R24
-R25
-R6
-R26
-!i10b 1
-R27
-R24
-R25
-R1
-<<<<<<< HEAD
-Z28 8components/ALU/ALU_tb.vhd
-Z29 Fcomponents/ALU/ALU_tb.vhd
-R6
-R28
-R29
-R1
-<<<<<<< HEAD
-Z30 w1765582026
-R6
-R30
-R1
-<<<<<<< HEAD
-R22
-Z31 !s90 -reportprogress|300|-work|work|stages/Execute.vhd|
-Z32 !s107 stages/Execute.vhd|
-R6
-Z33 DEx4 work 13 stage_execute 0 22 glb3>[3ohQ3=oS`3`n2i30
-Z34 !s90 stages\Execute.vhd|
-Z35 !s107 stages\Execute.vhd|
-R1
-<<<<<<< HEAD
-R11
-R12
-R13
-R14
-R33
-!i122 1252
-R6
-R16
-R12
-R13
-R14
-Z36 DEx4 work 13 stage_execute 0 22 LzD;lL7b:z9O5A?=ILcY43
-!i122 1347
-R1
-<<<<<<< HEAD
-R22
+DEx4 work 12 control_unit 0 22 nF_Nf`A]1HEA1DU]bVzA_0
+!i122 1242
+l18
+L13 91
+VdCe1;OYUEVPgGZa=nCgkB1
+!s100 A;K;E30X1iP<PT[f>^4501
 R31
+32
 R32
-R6
+!i10b 1
 R33
 R34
 R35
-R1
+!i113 1
+R36
+R37
 <<<<<<< HEAD
 w1765924016
 R11
@@ -351,11 +333,15 @@ Fcomponents\alu\OneBitAdder.vhd
 <<<<<<< HEAD
 Z81 !s110 1765996482
 !i10b 1
+Z90 !s108 1765996482.000000
+!s90 -reportprogress|300|-work|work|stages/Fetch.vhd|
+!s107 stages/Fetch.vhd|
 R3
-R6
-R7
+Z91 !s110 1766000407
 !i10b 1
-R8
+Z92 !s108 1766000406.000000
+Z93 !s90 stages\Fetch.vhd|
+Z94 !s107 stages\Fetch.vhd|
 R1
 <<<<<<< HEAD
 R11
@@ -373,6 +359,9 @@ R1
 <<<<<<< HEAD
 R81
 !i10b 1
+R90
+R91
+R92
 R3
 Z84 !s90 -reportprogress|300|-work|work|stages/Memory_Stage.vhd|
 Z85 !s107 stages/Memory_Stage.vhd|
@@ -428,10 +417,10 @@ Z94 !s107 components\memory\memory.vhd|
 R1
 <<<<<<< HEAD
 w1765992808
-R17
-R12
-R13
-R14
+R59
+R25
+R26
+R27
 !i122 1238
 R19
 Z95 8components/memory/memory.vhd
@@ -443,9 +432,9 @@ R12
 R13
 R14
 !i122 1336
-R23
-8components\memory\memory.vhd
-Fcomponents\memory\memory.vhd
+R4
+Z101 8components\memory\memory.vhd
+Z102 Fcomponents\memory\memory.vhd
 <<<<<<< HEAD
 Z98 !s110 1765996478
 !i10b 1
@@ -453,7 +442,9 @@ R70
 R6
 Z99 !s110 1766000402
 !i10b 1
-R11
+Z104 !s108 1766000403.000000
+Z105 !s90 components\memory\memory.vhd|
+Z106 !s107 components\memory\memory.vhd|
 R1
 <<<<<<< HEAD
 Z100 DEx4 work 12 full_n_adder 0 22 >aD`BP]Jn[NW:b`6]VR][1
@@ -488,6 +479,9 @@ Fcomponents\alu\NBitAdder.vhd
 <<<<<<< HEAD
 R81
 !i10b 1
+R90
+!s90 -reportprogress|300|-work|work|stages/Memory_Stage.vhd|
+!s107 stages/Memory_Stage.vhd|
 R3
 R7
 Z107 !s108 1766000406.000000
@@ -516,6 +510,7 @@ R1
 <<<<<<< HEAD
 R81
 !i10b 1
+R90
 R3
 Z112 !s90 -reportprogress|300|-work|work|stages/Fetch.vhd|
 Z113 !s107 stages/Fetch.vhd|
@@ -647,13 +642,23 @@ Z136 o-work work
 R74
 R1
 <<<<<<< HEAD
-!i122 1232
-R18
-R19
-R6
-!i122 1349
-R22
 R23
+R25
+R26
+R27
+!i122 1239
+R2
+8components/memory/sp.vhd
+Fcomponents/memory/sp.vhd
+R3
+R47
+R25
+R26
+R27
+!i122 1335
+R4
+Z134 8components\memory\sp.vhd
+Z135 Fcomponents\memory\sp.vhd
 <<<<<<< HEAD
 R15
 R82
@@ -698,7 +703,14 @@ R143
 V9^UlDBHdabl`gL6Idz[>40
 R1
 <<<<<<< HEAD
-R2
+DEx4 work 12 stackpointer 0 22 Z>Ig5dEAYV:R`4fo4X5h53
+!i122 1239
+R3
+Z140 DEx4 work 12 stackpointer 0 22 `:OjT<noEl`cbm1o_C6=k1
+!i122 1335
+R1
+<<<<<<< HEAD
+R7
 !i10b 1
 R22
 R16
@@ -879,7 +891,10 @@ R1
 R136
 R74
 R1
-Artl
+Ayoyostark
+R25
+R26
+R27
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L7 1
@@ -919,16 +934,13 @@ R53
 32
 R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
-R12
-R13
-R14
-!i122 64
-R19
->>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 !i113 1
 R136
 R74
 R1
+Artl
+R26
+R27
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l59
 L18 105
@@ -944,7 +956,6 @@ R1
 R136
 R74
 R1
-Abehavioral
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L6 1
@@ -973,10 +984,6 @@ R1
 R136
 R74
 R1
-Asp
-R12
-R13
-R14
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L5 1
@@ -990,15 +997,23 @@ R1
 R136
 R74
 R1
+Aarch_cpu
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
+!s100 JMkRD9Q8mcL1gUGPFS0I?3
+R31
+32
+R52
+!i10b 1
+R53
+R54
+R55
 !i113 1
 R136
 R74
 R1
-Abehavioral
-R13
-R14
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
+8pkg/records.vhd
+Fpkg/records.vhd
 l0
 L4 1
 Z187 VzFY=^WhOo5G7YjOnzoPb?3
@@ -1026,10 +1041,6 @@ R1
 R136
 R74
 R1
-Aregister_file1
-R12
-R13
-R14
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L5 1
@@ -1071,6 +1082,7 @@ R74
 R136
 R74
 R1
+Artl
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 Z198 !s100 =n:@7mRag03`BLTF]4B_<1
 R53
@@ -1083,9 +1095,6 @@ R1
 R136
 R74
 R1
-Aoba
-R13
-R14
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L4 1
@@ -1103,6 +1112,7 @@ R87
 R136
 R74
 R1
+Aarch_fetch_stage
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l24
 Z201 L21 46
@@ -1116,7 +1126,6 @@ R1
 R136
 R74
 R1
-Abehavioral
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L5 1
@@ -1134,6 +1143,9 @@ R94
 R136
 R74
 R1
+Af_nadd
+R26
+R27
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l56
 Z206 L26 60
@@ -1143,6 +1155,8 @@ R53
 32
 R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
+R98
+R99
 !i113 1
 R136
 R74
@@ -1167,6 +1181,11 @@ R104
 R136
 R74
 R1
+Abehavioral
+R56
+R25
+R26
+R27
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l25
 Z211 L15 17
@@ -1176,13 +1195,14 @@ R53
 32
 R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
+!i10b 1
+R104
+R105
+R106
 !i113 1
 R136
 R74
 R1
-Af_nadd
-R13
-R14
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L4 1
@@ -1196,6 +1216,7 @@ R1
 R136
 R74
 R1
+Abehavioral
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l44
 L29 66
@@ -1205,11 +1226,12 @@ R53
 32
 R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
+R109
+R110
 !i113 1
 R136
 R74
 R1
-Aarch_fetch_stage
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L6 1
@@ -1223,6 +1245,9 @@ R1
 R136
 R74
 R1
+Aoba
+R26
+R27
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l61
 L28 95
@@ -1238,7 +1263,6 @@ R1
 R136
 R74
 R1
-Artl
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L6 1
@@ -1248,8 +1272,9 @@ R53
 32
 !s110 1766000408
 !i10b 1
-R1
->>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
+Z182 !s108 1765996481.000000
+Z183 !s90 -reportprogress|300|-work|work|Pipeline_Registers/EX_MEM.vhd|
+Z184 !s107 Pipeline_Registers/EX_MEM.vhd|
 !i113 1
 R136
 R74
@@ -1279,15 +1304,21 @@ R53
 32
 R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
-R13
-R14
-!i122 1254
-R19
+R120
+R121
+!i113 1
+R36
+R37
+R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 Z218 8pkg/records.vhd
 Z219 Fpkg/records.vhd
 l0
 L4 1
+VzFY=^WhOo5G7YjOnzoPb?3
+Z187 !s100 _a:9k[XE03;F56e^K5SWk3
+R31
+32
 R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 Z220 !s100 JMkRD9Q8mcL1gUGPFS0I?3
@@ -1302,12 +1333,14 @@ R110
 R136
 R74
 R1
+Abehavioral
+R26
+R27
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 !i113 1
 R136
 R74
 R1
-Aarch_cpu
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L5 1
@@ -1319,7 +1352,13 @@ R1
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 R149
 !i113 1
+R36
+R37
 R1
+Asp
+R25
+R26
+R27
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 R12
 R13
@@ -1346,6 +1385,7 @@ R1
 R136
 R74
 R1
+Abehavioral
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l27
 Z221 L14 30
@@ -1393,10 +1433,6 @@ R1
 R136
 R74
 R1
-Ayoyostark
-R12
-R13
-R14
 >>>>>>> 6337fc0c8e496c16ba7fe051240ce9de1df2c720
 l0
 L5 1
@@ -1436,7 +1472,7 @@ Z234 8components/ALU/Adder_N.vhd
 Z235 Fcomponents/ALU/Adder_N.vhd
 l0
 L4 1
-VT[JEX18RGL0]PRDRJNPaO1
+VA027kg_EQ;@<UNkC3iKcl2
 !s100 7?icj8zbCCMGdN_[0Ncl11
 Z236 OL;C;2021.1;73
 32
@@ -1455,7 +1491,7 @@ DEx4 work 6 addern 0 22 T[JEX18RGL0]PRDRJNPaO1
 !i122 1795
 l45
 L17 62
-VEc]iU1EI:iJ<PJ?XO`XZ63
+Vl<AdK[IJPZimOn1<2ljgZ2
 !s100 Uzo`ohY2ZY?>hbMC`PJ5J2
 R236
 32
@@ -2803,6 +2839,7 @@ R186
 R236
 32
 R247
+R247
 !i10b 1
 R242
 R46
@@ -2822,6 +2859,7 @@ R183
 R184
 R236
 32
+R247
 R247
 !i10b 1
 R242
@@ -2924,9 +2962,9 @@ R286
 R74
 Etb_cpu_script2
 w1766096162
-R12
-R13
-R14
+R25
+R26
+R27
 !i122 1696
 R19
 R132
@@ -2937,6 +2975,7 @@ V[ZNDlV_iNN9kV10mMZNP=2
 !s100 748nT^3gLX`F>GgDeRU<F2
 R236
 33
+!s110 1766096170
 !s110 1766096170
 !i10b 1
 !s108 1766096170.000000
@@ -2969,9 +3008,9 @@ R127
 R286
 R74
 Abehavioral
-R12
-R13
-R14
+R25
+R26
+R27
 DEx4 work 16 tb_script_verify 0 22 @I]5JdGnG4ZBQJR0CG1>]1
 !i122 1790
 l42
