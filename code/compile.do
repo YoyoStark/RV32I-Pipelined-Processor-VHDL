@@ -33,7 +33,7 @@ vcom -work work hazard.vhd
 vcom -work work cpu.vhd
 vcom -work work -2008 cpu_tb.vhd
 
-vsim OneOperand_tb
+vsim -voptargs=+acc work.OneOperand_tb
 
 # ==================================================
 # CLOCK & RESET
@@ -50,7 +50,7 @@ add wave sim:/OneOperand_tb/In_Port
 add wave sim:/OneOperand_tb/Out_Port
 
 # ==================================================
-# REGISTER FILE (Architectural State)
+# REGISTER FILE
 # ==================================================
 add wave -divider "Registers"
 add wave sim:/OneOperand_tb/DBG_R0
@@ -65,18 +65,16 @@ add wave sim:/OneOperand_tb/DBG_R7
 # ==================================================
 # ALU
 # ==================================================
-add wave -divider "ALU"
-add wave sim:/OneOperand_tb/DUT/ALU_result_1
-add wave sim:/OneOperand_tb/DUT/ALU_result_2
+add wave -divider "Execute Stage - ALU"
+add wave sim:/OneOperand_tb/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_1
+add wave sim:/OneOperand_tb/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_2
 
 # ==================================================
 # FLAGS
 # ==================================================
 add wave -divider "Flags"
-add wave sim:/OneOperand_tb/DUT/Z_flag
-add wave sim:/OneOperand_tb/DUT/N_flag
-add wave sim:/OneOperand_tb/DUT/C_flag
-add wave sim:/OneOperand_tb/DUT/V_flag
+add wave -divider "Execute Stage - Flags"
+add wave sim:/OneOperand_tb/DUT/EX_MEM_Pipe_Sig_Out.CCR
 
 # ==================================================
 # RUN SIMULATION
