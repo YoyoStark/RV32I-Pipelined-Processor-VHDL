@@ -182,7 +182,7 @@ architecture arch_cpu of cpu is
             ID_EX_Reg  => ID_EX_Pipe_Sig_Out,
             EX_MEM_Reg => EX_MEM_Pipe_Sig_Out,
             MEM_WB_Reg => MEM_WB_Pipe_Sig_Out,
-            instruction => Mem_Read_Data,
+            instruction => IF_ID_Pipe_Sig_Out.Instruction,
             Branch_Taken => branch_fetch, 
 
             

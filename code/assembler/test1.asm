@@ -23,8 +23,3 @@ INC R2	       #R2= FFFFFFF0, C --> 0, N -->1, Z --> 0
 OUT R2
 
 HLT
-
-f d e m w
-  f d e m w
-    f d e m w
-      f d e
