@@ -30,8 +30,6 @@ vcom -work work stages/Decode.vhd
 vcom -work work stages/Execute.vhd
 
 vcom -work work cpu.vhd
-vcom -work work cpu_tb.vhd
+vcom -work work -2008 cpu_tb.vhd
 
-vsim cpu.vhd
-
-#vsim cpu_tb
+vsim tb_CPU

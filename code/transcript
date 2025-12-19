@@ -1,0 +1,353 @@
+# //  Questa Sim-64
+# //  Version 2021.1 win64 Jan 19 2021
+# //
+# //  Copyright 1991-2021 Mentor Graphics Corporation
+# //  All Rights Reserved.
+# //
+# //  QuestaSim and its associated documentation contain trade
+# //  secrets and commercial or financial information that are the property of
+# //  Mentor Graphics Corporation and are privileged, confidential,
+# //  and exempt from disclosure under the Freedom of Information Act,
+# //  5 U.S.C. Section 552. Furthermore, this information
+# //  is prohibited from disclosure under the Trade Secrets Act,
+# //  18 U.S.C. Section 1905.
+# //
+# do {.\compile.do}
+# ** Warning: (vlib-34) Library already exists at "work".
+# Errors: 0, Warnings: 1
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:06 on Dec 19,2025
+# vcom -reportprogress 300 -work work pkg/records.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling package cpu_pkg
+# End time: 00:33:06 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:06 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/ALU/oneBitAdder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity oneBitAdder
+# -- Compiling architecture oba of oneBitAdder
+# End time: 00:33:07 on Dec 19,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:07 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/ALU/NBitAdder.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity Full_N_Adder
+# -- Compiling architecture F_nadd of Full_N_Adder
+# End time: 00:33:07 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:07 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/ALU/CarrySelecterAdder_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity CarrySelectAdder_N
+# -- Compiling architecture rtl of CarrySelectAdder_N
+# End time: 00:33:07 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:07 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/ALU/Adder_N.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity AdderN
+# -- Compiling architecture adderN of AdderN
+# End time: 00:33:07 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:07 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/ALU/ALU.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity ALU
+# -- Compiling architecture YoyoStark of ALU
+# End time: 00:33:07 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:07 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/memory/memory.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package std_logic_textio
+# -- Compiling entity memory
+# -- Compiling architecture Behavioral of memory
+# End time: 00:33:07 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:07 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/memory/sp.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity StackPointer
+# -- Compiling architecture sp of StackPointer
+# End time: 00:33:07 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:07 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/register_file/register_file.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity register_file
+# -- Compiling architecture register_file1 of register_file
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/SigExt/SignExtender.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Compiling entity SignExtend
+# -- Compiling architecture Behavioral of SignExtend
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/control_unit/control_unit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package cpu_pkg
+# -- Compiling entity Control_Unit
+# -- Compiling architecture arch_control_unit of Control_Unit
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work components/control_unit/pc_src_control_unit.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package cpu_pkg
+# -- Compiling entity PCSrc_Control_Unit
+# -- Compiling architecture arch_pc_src_control_unit of PCSrc_Control_Unit
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work Pipeline_Registers/IF_ID.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package cpu_pkg
+# -- Compiling entity Pipe_IF_ID
+# -- Compiling architecture IF_ID of Pipe_IF_ID
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work Pipeline_Registers/ID_EX.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package cpu_pkg
+# -- Compiling entity Pipe_ID_EX
+# -- Compiling architecture ID_EX of Pipe_ID_EX
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work Pipeline_Registers/EX_MEM.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package cpu_pkg
+# -- Compiling entity Pipe_EX_MEM
+# -- Compiling architecture EX_MEM of Pipe_EX_MEM
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work Pipeline_Registers/MEM_WB.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package cpu_pkg
+# -- Compiling entity Pipe_Mem_WB
+# -- Compiling architecture MEM_WB of Pipe_Mem_WB
+# End time: 00:33:08 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:08 on Dec 19,2025
+# vcom -reportprogress 300 -work work stages/Fetch.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package cpu_pkg
+# -- Compiling entity Fetch_Stage
+# -- Compiling architecture arch_fetch_stage of Fetch_Stage
+# End time: 00:33:09 on Dec 19,2025, Elapsed time: 0:00:01
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:09 on Dec 19,2025
+# vcom -reportprogress 300 -work work stages/Memory_Stage.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package cpu_pkg
+# -- Compiling entity Memory_Stage
+# -- Compiling architecture Behavioral of Memory_Stage
+# End time: 00:33:09 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:09 on Dec 19,2025
+# vcom -reportprogress 300 -work work stages/Writeback.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package cpu_pkg
+# -- Compiling entity writeback
+# -- Compiling architecture rtl of writeback
+# End time: 00:33:09 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:09 on Dec 19,2025
+# vcom -reportprogress 300 -work work stages/Decode.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package cpu_pkg
+# -- Compiling entity decode
+# -- Compiling architecture rtl of decode
+# End time: 00:33:09 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:09 on Dec 19,2025
+# vcom -reportprogress 300 -work work stages/Execute.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Loading package cpu_pkg
+# -- Compiling entity Stage_Execute
+# -- Compiling architecture Behavioral of Stage_Execute
+# End time: 00:33:09 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:09 on Dec 19,2025
+# vcom -reportprogress 300 -work work cpu.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package cpu_pkg
+# -- Compiling entity cpu
+# -- Compiling architecture arch_cpu of cpu
+# -- Loading entity Pipe_IF_ID
+# -- Loading entity Pipe_ID_EX
+# -- Loading entity Pipe_EX_MEM
+# -- Loading entity Pipe_Mem_WB
+# -- Loading package NUMERIC_STD
+# -- Loading package std_logic_textio
+# -- Loading entity memory
+# -- Loading entity Fetch_Stage
+# -- Loading entity decode
+# -- Loading entity Stage_Execute
+# -- Loading entity Memory_Stage
+# -- Loading entity writeback
+# End time: 00:33:09 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# QuestaSim-64 vcom 2021.1 Compiler 2021.01 Jan 19 2021
+# Start time: 00:33:09 on Dec 19,2025
+# vcom -reportprogress 300 -work work -2008 cpu_tb.vhd 
+# -- Loading package STANDARD
+# -- Loading package TEXTIO
+# -- Loading package std_logic_1164
+# -- Loading package NUMERIC_STD
+# -- Compiling entity tb_script_verify
+# -- Compiling architecture Behavioral of tb_script_verify
+# End time: 00:33:09 on Dec 19,2025, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# vsim tb_CPU 
+# Start time: 00:33:09 on Dec 19,2025
+# ** Note: (vsim-3813) Design is being optimized due to module recompilation...
+# Loading std.standard
+# Loading std.textio(body)
+# Loading ieee.std_logic_1164(body)
+# Loading ieee.numeric_std(body)
+# Loading work.cpu_pkg
+# Loading work.tb_cpu(behavioral)#1
+# Loading ieee.std_logic_textio(body)
+# Loading work.cpu(arch_cpu)#1
+# Loading work.decode(rtl)#1
+# Loading work.register_file(register_file1)#1
+# Loading work.carryselectadder_n(rtl)#1
+add wave -position insertpoint  \
+sim:/tb_cpu/Z_flag \
+sim:/tb_cpu/rst_tb \
+sim:/tb_cpu/R2_reg \
+sim:/tb_cpu/R1_reg \
+sim:/tb_cpu/out_port_tb \
+sim:/tb_cpu/N_flag \
+sim:/tb_cpu/in_port_tb \
+sim:/tb_cpu/clk_tb \
+sim:/tb_cpu/CLK_PERIOD \
+sim:/tb_cpu/C_flag
+run -all
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_cpu/UUT/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 0  Instance: /tb_cpu/UUT/Decode_Stage_Inst/RF
+# ** Warning: NUMERIC_STD.TO_INTEGER: metavalue detected, returning 0
+#    Time: 0 ns  Iteration: 1  Instance: /tb_cpu/UUT/Memory_Block
+# ** Error: Error: NOT R1 failed
+#    Time: 50 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: N flag after NOT R1
+#    Time: 50 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: Z flag after NOT R1
+#    Time: 50 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: INC R1 failed
+#    Time: 60 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: C flag after INC R1
+#    Time: 60 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: N flag after INC R1
+#    Time: 60 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: Z flag after INC R1
+#    Time: 60 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: IN R1 failed
+#    Time: 70 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: IN R2 failed
+#    Time: 80 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: NOT R2 failed
+#    Time: 90 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: N flag after NOT R2
+#    Time: 90 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: INC R1 failed
+#    Time: 100 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: OUT R1 failed
+#    Time: 110 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: OUT R2 failed
+#    Time: 120 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: SETC failed
+#    Time: 130 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: INC R2 failed
+#    Time: 140 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: N flag after INC R2
+#    Time: 140 ns  Iteration: 0  Instance: /tb_cpu
+# ** Error: Error: OUT R2 failed
+#    Time: 150 ns  Iteration: 0  Instance: /tb_cpu
+quit
+# End time: 00:35:18 on Dec 19,2025, Elapsed time: 0:02:09
+# Errors: 18, Warnings: 3
