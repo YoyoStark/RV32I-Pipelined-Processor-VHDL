@@ -3,8 +3,10 @@ compile:
 	vmap work work
 	vcom pkg\records.vhd
 	vcom components\alu\OneBitAdder.vhd
-	vcom components\alu\CarrySelecterAdder_N.vhd
 	vcom components\alu\NBitAdder.vhd
+	vcom components\alu\CarrySelecterAdder_N.vhd
+	vcom components/ALU/Adder_N.vhd
+
 	vcom components\alu\alu.vhd
 
 
