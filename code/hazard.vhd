@@ -4,6 +4,8 @@ use work.cpu_pkg.ALL;
 
 entity Hazard_Unit is
     Port (
+        clk: std_logic;
+        reset: std_logic;
         -- Pipeline Registers (Inputs for analysis)
         -- We read the state of the pipeline to detect conflicts
         IF_ID_Reg  : in t_IF_ID_Pipe;
@@ -37,8 +39,25 @@ entity Hazard_Unit is
 end Hazard_Unit;
 
 architecture Behavioral of Hazard_Unit is
+    signal Halt_Latched : std_logic;
+
 begin
-    process(IF_ID_Reg, ID_EX_Reg, EX_MEM_Reg, MEM_WB_Reg, Branch_Taken)
+    -- 1. SYNCHRONOUS PROCESS: The "Memory" of the Hazard Unit
+    -- This ensures that once HLT is detected, it stays detected until Reset.
+    process(clk, reset)
+    begin
+        if reset = '1' then
+            Halt_Latched <= '0';
+        elsif rising_edge(clk) then
+            -- If we see HLT on the bus, we lock the state to '1'
+            if (instruction(31 downto 22) = "0000000110") then 
+                Halt_Latched <= '1';
+            end if;
+            -- Implicit else: Keep Halt_Latched value (Stay frozen)
+        end if;
+    end process;
+
+    process(IF_ID_Reg, ID_EX_Reg, EX_MEM_Reg, MEM_WB_Reg, Branch_Taken, instruction)
         -- Helper Variables for Readability
         variable Rs_Addr_ID : std_logic_vector(2 downto 0);
         variable Rt_Addr_ID : std_logic_vector(2 downto 0);
@@ -87,8 +106,7 @@ begin
         -- Note: We check ID_EX, EX_MEM, MEM_WB. IF_ID hasn't been decoded yet (Control_Flags not valid).
 
         -- HLT
-        if (instruction(31 downto 22) = "0000000110") and   
-           (EX_MEM_Reg.Control_Flags.MemRead = '0')  then
+        if (instruction(31 downto 22) = "0000000110") or (Halt_Latched = '1') then 
             Halt_Active := true;
         else
             Halt_Active := false;
@@ -114,17 +132,9 @@ begin
 
         -- 4. Resolution Logic (Priority Driven)
 
-        if Halt_Active then
-            -- FREEZE EVERYTHING
-            -- PC and all pipeline registers stop updating.
-            -- The processor effectively pauses in time. Reset is required to unlock.
-            PC_Write     <= '0';
-            IF_ID_Write  <= '0';
-            ID_EX_Write  <= '0';
-            EX_MEM_Write <= '0';
-            MEM_WB_Write <= '0';
+        
 
-        elsif Mem_Busy then
+        if Mem_Busy then
             -- Structural Hazard Solution
             -- 1. Freeze PC (Can't fetch new)
             -- 2. Freeze IF/ID (Can't update instruction)
@@ -152,6 +162,11 @@ begin
             ID_EX_Flush <= '1';
         end if;
 
+        if Halt_Active then
+            PC_Write    <= '0'; -- Stop Fetching
+            IF_ID_Flush <= '1'; -- Turn HLT into NOP (Bubble)
+            -- Note: ID_EX_Write etc. remain '1' (Default) unless Mem_Busy set them to '0'.
+        end if;
 
         -- 5. Data Forwarding Logic (Combinational)
         -- Handles EX Hazard (Distance 1) and MEM Hazard (Distance 2)
