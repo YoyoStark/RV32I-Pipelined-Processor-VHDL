@@ -21,7 +21,17 @@ entity decode is
         WB_WrData2   : in std_logic_vector(31 downto 0);
 
         -- To ID/EX pipeline register
-        ID_EX   : out t_ID_EX_Pipe
+        ID_EX   : out t_ID_EX_Pipe;
+
+        -- add debug ports
+        DBG_R0 : out std_logic_vector(31 downto 0);
+        DBG_R1 : out std_logic_vector(31 downto 0);
+        DBG_R2 : out std_logic_vector(31 downto 0);
+        DBG_R3 : out std_logic_vector(31 downto 0);
+        DBG_R4 : out std_logic_vector(31 downto 0);
+        DBG_R5 : out std_logic_vector(31 downto 0);
+        DBG_R6 : out std_logic_vector(31 downto 0);
+        DBG_R7 : out std_logic_vector(31 downto 0)
     );
 end entity decode;
 
@@ -40,7 +50,16 @@ component register_file is
             RdAddr1 : in  std_logic_vector(2 downto 0);
             RdAddr2 : in  std_logic_vector(2 downto 0);
             RdData1 : out std_logic_vector(31 downto 0);
-            RdData2 : out std_logic_vector(31 downto 0)
+            RdData2 : out std_logic_vector(31 downto 0);
+
+            DBG_R0 : out std_logic_vector(31 downto 0);
+            DBG_R1 : out std_logic_vector(31 downto 0);
+            DBG_R2 : out std_logic_vector(31 downto 0);
+            DBG_R3 : out std_logic_vector(31 downto 0);
+            DBG_R4 : out std_logic_vector(31 downto 0);
+            DBG_R5 : out std_logic_vector(31 downto 0);
+            DBG_R6 : out std_logic_vector(31 downto 0);
+            DBG_R7 : out std_logic_vector(31 downto 0)
         );
     end component;
 
@@ -57,6 +76,9 @@ component Control_Unit is
     signal imm16 : std_logic_vector(15 downto 0);
 
     signal ctrl_flags_sig : t_Control_Flags;
+        -- internal signals
+    signal dbg_r0_sig, dbg_r1_sig, dbg_r2_sig, dbg_r3_sig : std_logic_vector(31 downto 0);
+    signal dbg_r4_sig, dbg_r5_sig, dbg_r6_sig, dbg_r7_sig : std_logic_vector(31 downto 0);
 
 begin
 
@@ -78,7 +100,16 @@ begin
             RdAddr1 => rd_addr1,
             RdAddr2 => rd_addr2,
             RdData1 => rd_data1,
-            RdData2 => rd_data2
+            RdData2 => rd_data2,
+
+            DBG_R0 => dbg_r0_sig,
+            DBG_R1 => dbg_r1_sig,
+            DBG_R2 => dbg_r2_sig,
+            DBG_R3 => dbg_r3_sig,
+            DBG_R4 => dbg_r4_sig,
+            DBG_R5 => dbg_r5_sig,
+            DBG_R6 => dbg_r6_sig,
+            DBG_R7 => dbg_r7_sig
         );
 
     CU : Control_Unit
@@ -121,5 +152,14 @@ begin
 
     -- Control signals
     ID_EX.Control_Flags     <= ctrl_flags_sig;
+
+    DBG_R0 <= dbg_r0_sig;
+    DBG_R1 <= dbg_r1_sig;
+    DBG_R2 <= dbg_r2_sig;
+    DBG_R3 <= dbg_r3_sig;
+    DBG_R4 <= dbg_r4_sig;
+    DBG_R5 <= dbg_r5_sig;
+    DBG_R6 <= dbg_r6_sig;
+    DBG_R7 <= dbg_r7_sig;
 
 end architecture rtl;

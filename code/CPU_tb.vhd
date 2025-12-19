@@ -1,134 +1,167 @@
 library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
+use IEEE.STD_LOGIC_TEXTIO.ALL;  -- for to_hstring
 
-entity tb_script_verify is
--- No ports
-end tb_script_verify;
+entity OneOperand_tb is
+end OneOperand_tb;
 
-architecture Behavioral of tb_script_verify is
+architecture behavior of OneOperand_tb is
+    constant CLK_PERIOD : time := 50 ns;
 
-    -- UUT Declaration
-    component cpu is
-    Port ( 
-        clk      : in  std_logic;
-        reset    : in  std_logic;
-        In_Port  : in  std_logic_vector (31 downto 0);
-        Out_Port : out std_logic_vector (31 downto 0)
-    );
-    end component;
+    signal clk   : std_logic := '0';
+    signal reset : std_logic := '1';
 
-    -- Signals
-    signal clk      : std_logic := '0';
-    signal reset    : std_logic := '0';
     signal In_Port  : std_logic_vector(31 downto 0) := (others => '0');
     signal Out_Port : std_logic_vector(31 downto 0);
 
-    -- Simulation Constants
-    constant clk_period : time := 10 ns;
+    -- Register debug outputs
+    signal DBG_R0, DBG_R1, DBG_R2, DBG_R3 : std_logic_vector(31 downto 0);
+    signal DBG_R4, DBG_R5, DBG_R6, DBG_R7 : std_logic_vector(31 downto 0);
 
-    -- =========================================================
-    -- VHDL-2008 SIGNAL SPYING (ALIASES)
-    -- =========================================================
-    -- These allow us to read the Register File directly!
-    -- NOTE: Check paths "Decode_Stage_Inst" and "RF" match your architecture names.
-    
-    -- Define the array type locally to match the DUT (assuming array of 32-bit vectors)
-    type reg_array_t is array (0 to 7) of std_logic_vector(31 downto 0);
-    
-    -- Create an alias to the internal signal "registers" inside the Register File
-    alias internal_regs is << signal .tb_script_verify.uut.Decode_Stage_Inst.RF.registers : reg_array_t >>;
+    -- helper function for assertion messages
+    function assert_msg(signal_name: string; expected, actual: std_logic_vector(31 downto 0)) return string is
+    begin
+        return signal_name & " mismatch: expected=" & to_hstring(expected) & ", actual=" & to_hstring(actual);
+    end function;
 
 begin
-
-    uut: cpu PORT MAP (
-          clk => clk,
-          reset => reset,
-          In_Port => In_Port,
-          Out_Port => Out_Port
+    ----------------------------------------------------------------
+    -- Instantiate CPU
+    ----------------------------------------------------------------
+    DUT: entity work.cpu
+        port map(
+            clk      => clk,
+            reset    => reset,
+            In_Port  => In_Port,
+            Out_Port => Out_Port,
+            DBG_R0   => DBG_R0,
+            DBG_R1   => DBG_R1,
+            DBG_R2   => DBG_R2,
+            DBG_R3   => DBG_R3,
+            DBG_R4   => DBG_R4,
+            DBG_R5   => DBG_R5,
+            DBG_R6   => DBG_R6,
+            DBG_R7   => DBG_R7
         );
 
-    -- Clock Process
-    clk_process :process
+    ----------------------------------------------------------------
+    -- Clock generation
+    ----------------------------------------------------------------
+    clk_process: process
     begin
-        clk <= '0';
-        wait for clk_period/2;
-        clk <= '1';
-        wait for clk_period/2;
+        while true loop
+            clk <= '0';
+            wait for CLK_PERIOD/2;
+            clk <= '1';
+            wait for CLK_PERIOD/2;
+        end loop;
     end process;
 
-    -- Stimulus Process
+    ----------------------------------------------------------------
+    -- Test sequence (check registers only)
+    ----------------------------------------------------------------
     stim_proc: process
-    begin       
+    begin
+        -- Reset CPU for 1 cycle
         reset <= '1';
-        wait for clk_period*2;
+        wait for CLK_PERIOD;
         reset <= '0';
-        report "Simulation Started. Waiting for .ORG FF offset..." severity note;
+        wait for CLK_PERIOD;
 
-        -- 1. Handle .ORG FF (Address 255)
-        -- The CPU must run 255 cycles of NOPs before reaching your code.
-        wait for clk_period * 255; 
-        
-        -- Add slight padding to align with Fetch
-        wait for clk_period * 2; 
+        ----------------------------------------------------------------
+        -- NOP (no change)
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        wait for CLK_PERIOD;
+        wait for CLK_PERIOD;
 
-        -- 2. IN R1 (Add 5)
         In_Port <= x"00000005";
-        wait for clk_period * 2; -- Hold for fetch/decode
 
-        -- 3. IN R2 (Add 19)
-        In_Port <= std_logic_vector(to_unsigned(19, 32)); -- 0x13
-        wait for clk_period * 2;
+        wait for CLK_PERIOD;
 
-        -- 4. IN R3 (FFFFFFFF)
-        In_Port <= x"FFFFFFFF";
-        wait for clk_period * 2;
+        In_Port <= x"0000000A";
+       
+        wait for CLK_PERIOD;
+        ----------------------------------------------------------------
+        -- NOT R1
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert DBG_R1 = x"FFFFFFFF"
+            report assert_msg("R1 after NOT", x"FFFFFFFF", DBG_R1) severity error;
 
-        -- 5. IN R4 (FFFFF320)
-        In_Port <= x"FFFFF320";
-        wait for clk_period * 2;
+        ----------------------------------------------------------------
+        -- INC R1
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert DBG_R1 = x"00000000"
+            report assert_msg("R1 after INC", x"00000000", DBG_R1) severity error;
 
-        -- 6. Execute Rest of Script
-        -- (MOV, ADD, SUB, AND, ADDI, SWAP, ADD, ADD, IADD, AND, HLT)
-        -- Approx 12 instructions. We wait 40 cycles to be safe and let pipeline finish.
-        wait for clk_period * 40;
-        
-        report "Execution finished. Checking Registers..." severity note;
+        ----------------------------------------------------------------
+        -- IN R1
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert DBG_R1 = x"00000005"
+            report assert_msg("R1 after IN", x"00000005", DBG_R1) severity error;
+        ----------------------------------------------------------------
+        -- IN R2
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert DBG_R2 = x"0000000A"
+            report assert_msg("R2 after IN", x"0000000A", DBG_R2) severity error;
 
-        -- =========================================================
-        -- ASSERTIONS (Checking Internal Register Values)
-        -- =========================================================
-        
-        -- R1 should be 5
-        assert internal_regs(1) = x"00000005"
-            report "FAILURE: R1 mismatch. Expected 5, got " & to_hstring(internal_regs(1))
-            severity error;
-            
-        -- R2 should be 5 (After SWAP and ADD R2, R1, R2)
-        assert internal_regs(2) = x"00000005"
-            report "FAILURE: R2 mismatch. Expected 5, got " & to_hstring(internal_regs(2))
-            severity error;
+        ----------------------------------------------------------------
+        -- NOT R2
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert DBG_R2 = x"FFFFFFF5"
+            report assert_msg("R2 after NOT", x"FFFFFFF5", DBG_R2) severity error;
 
-        -- R3 should be 5 (Result of AND R3, R2, R6)
-        assert internal_regs(3) = x"00000005"
-            report "FAILURE: R3 mismatch. Expected 5, got " & to_hstring(internal_regs(3))
-            severity error;
+        ----------------------------------------------------------------
+        -- INC R1
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert DBG_R1 = x"00000006"
+            report assert_msg("R1 after 2nd INC", x"00000006", DBG_R1) severity error;
 
-        -- R5 should be FFFFFFFF (From MOV R5, R3)
-        assert internal_regs(5) = x"FFFFFFFF"
-            report "FAILURE: R5 mismatch. Expected FFFFFFFF, got " & to_hstring(internal_regs(5))
-            severity error;
+        ----------------------------------------------------------------
+        -- OUT R1
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert Out_Port = DBG_R1
+            report assert_msg("OUT R1", DBG_R1, Out_Port) severity error;
 
-        -- R6 should be 0001001F (Final result of IADD)
-        assert internal_regs(6) = x"0001001F"
-            report "FAILURE: R6 mismatch. Expected 0001001F, got " & to_hstring(internal_regs(6))
-            severity error;
+        ----------------------------------------------------------------
+        -- OUT R2
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert Out_Port = DBG_R2
+            report assert_msg("OUT R2", DBG_R2, Out_Port) severity error;
 
-        if (internal_regs(6) = x"0001001F" and internal_regs(3) = x"00000005") then
-            report "SUCCESS: All Register Values Match Script Comments!" severity note;
-        end if;
+        ----------------------------------------------------------------
+        -- SETC (we can't check flags yet)
+        wait for CLK_PERIOD;
 
+        ----------------------------------------------------------------
+        -- INC R2
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert DBG_R2 = x"FFFFFFF6"
+            report assert_msg("R2 after INC", x"FFFFFFF6", DBG_R2) severity error;
+
+        ----------------------------------------------------------------
+        -- OUT R2
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        assert Out_Port = DBG_R2
+            report assert_msg("OUT R2 2nd time", DBG_R2, Out_Port) severity error;
+
+        ----------------------------------------------------------------
+        -- HLT (simulation stop)
+        ----------------------------------------------------------------
+        wait for CLK_PERIOD;
+        report "Simulation finished successfully" severity note;
         wait;
     end process;
 
-end Behavioral;
+end behavior;

@@ -16,7 +16,16 @@ ENTITY register_file IS
         WrData1, WrData2 : IN STD_LOGIC_VECTOR(Data_width-1 DOWNTO 0);
         -- read ports
         RdAddr1, RdAddr2 : IN STD_LOGIC_VECTOR(2 DOWNTO 0);
-        RdData1, RdData2 : OUT STD_LOGIC_VECTOR(Data_width-1 DOWNTO 0)
+        RdData1, RdData2 : OUT STD_LOGIC_VECTOR(Data_width-1 DOWNTO 0);
+
+        DBG_R0 : out std_logic_vector(31 downto 0);
+        DBG_R1 : out std_logic_vector(31 downto 0);
+        DBG_R2 : out std_logic_vector(31 downto 0);
+        DBG_R3 : out std_logic_vector(31 downto 0);
+        DBG_R4 : out std_logic_vector(31 downto 0);
+        DBG_R5 : out std_logic_vector(31 downto 0);
+        DBG_R6 : out std_logic_vector(31 downto 0);
+        DBG_R7 : out std_logic_vector(31 downto 0)
     );
 END register_file;
 
@@ -64,5 +73,14 @@ BEGIN
         end if;
     end process;
 
+    -- Debug outputs
+    DBG_R0 <= Mem(0);
+    DBG_R1 <= Mem(1);
+    DBG_R2 <= Mem(2);
+    DBG_R3 <= Mem(3);
+    DBG_R4 <= Mem(4);
+    DBG_R5 <= Mem(5);
+    DBG_R6 <= Mem(6);
+    DBG_R7 <= Mem(7);
     
 END register_file1;

@@ -6,7 +6,17 @@ entity cpu is
     Port ( clk : in  std_logic;
            reset : in  std_logic;
            In_Port: in  std_logic_vector (31 downto 0);
-           Out_Port: out  std_logic_vector (31 downto 0)
+           Out_Port: out  std_logic_vector (31 downto 0);
+           
+            DBG_R0 : out std_logic_vector(31 downto 0);
+            DBG_R1 : out std_logic_vector(31 downto 0);
+            DBG_R2 : out std_logic_vector(31 downto 0);
+            DBG_R3 : out std_logic_vector(31 downto 0);
+            DBG_R4 : out std_logic_vector(31 downto 0);
+            DBG_R5 : out std_logic_vector(31 downto 0);
+            DBG_R6 : out std_logic_vector(31 downto 0);
+            DBG_R7 : out std_logic_vector(31 downto 0)
+
     );
 end cpu;
 
@@ -46,6 +56,9 @@ architecture arch_cpu of cpu is
     signal EX_MEM_Flush : std_logic;
     signal ForwardA : std_logic_vector(2 downto 0);
     signal ForwardB : std_logic_vector(2 downto 0);
+
+    signal R0_out_sig, R1_out_sig, R2_out_sig, R3_out_sig : std_logic_vector(31 downto 0);
+    signal R4_out_sig, R5_out_sig, R6_out_sig, R7_out_sig : std_logic_vector(31 downto 0);
 
     begin
         -- Instantiate pipeline registers
@@ -134,7 +147,17 @@ architecture arch_cpu of cpu is
             WB_WrAddr2 => (others => '0'), -- TODO
             WB_WrData2 => (others => '0'), -- TODO
 
-            ID_EX => ID_EX_Pipe_Sig_In
+            ID_EX => ID_EX_Pipe_Sig_In,
+
+            DBG_R0 => R0_out_sig,
+            DBG_R1 => R1_out_sig,
+            DBG_R2 => R2_out_sig,
+            DBG_R3 => R3_out_sig,
+            DBG_R4 => R4_out_sig,
+            DBG_R5 => R5_out_sig,
+            DBG_R6 => R6_out_sig,
+            DBG_R7 => R7_out_sig
+
         );
 
     -- Instantiate Execute Stage
@@ -204,5 +227,14 @@ architecture arch_cpu of cpu is
             ForwardA     => ForwardA,
             ForwardB     => ForwardB
         );
+
+        DBG_R0 <= R0_out_sig;
+        DBG_R1 <= R1_out_sig;
+        DBG_R2 <= R2_out_sig;
+        DBG_R3 <= R3_out_sig;
+        DBG_R4 <= R4_out_sig;
+        DBG_R5 <= R5_out_sig;
+        DBG_R6 <= R6_out_sig;
+        DBG_R7 <= R7_out_sig;
     
 end arch_cpu;
