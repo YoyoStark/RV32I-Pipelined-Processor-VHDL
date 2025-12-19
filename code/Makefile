@@ -1,4 +1,6 @@
 compile:
+	vlib work
+	vmap work work
 	vcom pkg\records.vhd
 	vcom components\alu\OneBitAdder.vhd
 	vcom components\alu\CarrySelecterAdder_N.vhd
@@ -28,6 +30,7 @@ compile:
 	vcom stages\Decode.vhd
 	vcom stages\Execute.vhd
 
+	vcom hazard.vhd
 	vcom cpu.vhd
 
 asm_file=program.asm

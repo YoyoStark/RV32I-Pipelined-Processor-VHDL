@@ -28,17 +28,41 @@ BEGIN
     begin
         if rst = '1' then
             Mem <= (others => (others => '0'));
-        elsif rising_edge(clk) then
-            if WrEn1 = '1' then
-                Mem(to_integer(unsigned(WrAddr1))) <= WrData1;
-            end if;
-        elsif falling_edge(clk) then
-            if WrEn2 = '1' then
-                Mem(to_integer(unsigned(WrAddr2))) <= WrData2;
+        else
+            if  rising_edge(clk) then
+                if WrEn1 = '1' then
+                    Mem(to_integer(unsigned(WrAddr1))) <= WrData1;
+                end if;
+                if WrEn2 = '1' then
+                    Mem(to_integer(unsigned(WrAddr2))) <= WrData2;
+                end if;
             end if;
         end if;
     end process;
 
-    RdData1 <= Mem(to_integer(unsigned(RdAddr1)));
-    RdData2 <= Mem(to_integer(unsigned(RdAddr2)));
+    -- port 1 read
+   process(RdAddr1, WrEn1, WrAddr1, WrData1, WrEn2, WrAddr2, WrData2, Mem)
+    begin
+        if (WrEn1 = '1') and (WrAddr1 = RdAddr1) then
+            RdData1 <= WrData1; -- Forward from Write Port 1
+        elsif (WrEn2 = '1') and (WrAddr2 = RdAddr1) then
+            RdData1 <= WrData2; -- Forward from Write Port 2
+        else
+            RdData1 <= Mem(to_integer(unsigned(RdAddr1))); -- Normal Read
+        end if;
+    end process;
+
+    -- Port 2 Read
+    process(RdAddr2, WrEn1, WrAddr1, WrData1, WrEn2, WrAddr2, WrData2, Mem)
+    begin
+        if (WrEn1 = '1') and (WrAddr1 = RdAddr2) then
+            RdData2 <= WrData1; -- Forward from Write Port 1
+        elsif (WrEn2 = '1') and (WrAddr2 = RdAddr2) then
+            RdData2 <= WrData2; -- Forward from Write Port 2
+        else
+            RdData2 <= Mem(to_integer(unsigned(RdAddr2))); -- Normal Read
+        end if;
+    end process;
+
+    
 END register_file1;

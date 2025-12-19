@@ -5,6 +5,7 @@ package cpu_pkg is
 
     type t_Control_Flags is record
         RegWrite   : std_logic;
+        RegWrite2   : std_logic;
         MemRead    : std_logic;
         MemWrite   : std_logic;
         SP_Write   : std_logic;
@@ -21,7 +22,7 @@ package cpu_pkg is
     end record t_Control_Flags;
 
     constant C_CONTROL_RESET : t_Control_Flags := (
-        RegWrite => '0', MemRead => '0', MemWrite => '0', ALUSrc => "00", RegDst => '0',  AddrSrc => '0',
+        RegWrite => '0', RegWrite2 => '0', MemRead => '0', MemWrite => '0', ALUSrc => "00", RegDst => '0',  AddrSrc => '0',
         Branch => "00", Jump_Mem => '0', Jump_Imm => '0',
         MemToReg => "00", SP_Write => '0', Flag_Write => '0', ALUOp => "000", Out_Write => '0'
     );
@@ -52,6 +53,7 @@ package cpu_pkg is
        
         
         -- Addresses for Forwarding/Writeback
+        Rsrc1_addr    : std_logic_vector(2 downto 0);
         Rsrc2_addr    : std_logic_vector(2 downto 0);
         Rdst_addr    : std_logic_vector(2 downto 0);
         
@@ -66,6 +68,7 @@ package cpu_pkg is
         Reg_Read_Data_2 => (others => '0'),
         Imm => (others => '0'),
         Rdst_addr => (others => '0'),
+        Rsrc1_addr => (others => '0'),
         Rsrc2_addr => (others => '0'),
         IN_Port => (others => '0'),
         Control_Flags => C_CONTROL_RESET  -- Nested reset

@@ -34,7 +34,18 @@ architecture arch_cpu of cpu is
     signal branch_fetch : std_logic;
     signal Write_en : std_logic;
     signal Read_en : std_logic;
-    signal Read_en_Or_1 : std_logic;
+    signal Read_en_Or_PC_Write : std_logic;
+    signal PC_Write     : std_logic; 
+    signal IF_ID_Write  : std_logic;
+    signal ID_EX_Write  : std_logic;
+    signal EX_MEM_Write : std_logic;
+    signal MEM_WB_Write : std_logic;
+
+    signal IF_ID_Flush  : std_logic;
+    signal ID_EX_Flush  : std_logic;
+    signal EX_MEM_Flush : std_logic;
+    signal ForwardA : std_logic_vector(2 downto 0);
+    signal ForwardB : std_logic_vector(2 downto 0);
 
     begin
         -- Instantiate pipeline registers
@@ -42,8 +53,8 @@ architecture arch_cpu of cpu is
         port map (
             clk => clk,
             rst => reset,
-            en => '1',
-            flush => '0',
+            en => IF_ID_Write,
+            flush => IF_ID_Flush,
             INN => IF_ID_Pipe_Sig_In,
             OUTT => IF_ID_Pipe_Sig_Out
         );
@@ -51,8 +62,8 @@ architecture arch_cpu of cpu is
         port map (
             clk => clk,
             rst => reset,
-            en => '1',
-            flush => '0',
+            en => ID_EX_Write,
+            flush => ID_EX_Flush,
             INN => ID_EX_Pipe_Sig_In,
             OUTT => ID_EX_Pipe_Sig_Out
         );
@@ -60,8 +71,8 @@ architecture arch_cpu of cpu is
         port map (
             clk => clk,
             rst => reset,
-            en => '1',
-            flush => '0',
+            en => EX_MEM_Write,
+            flush => EX_MEM_Flush,
             INN => EX_MEM_Pipe_Sig_In,
             OUTT => EX_MEM_Pipe_Sig_Out
         );
@@ -69,13 +80,13 @@ architecture arch_cpu of cpu is
     port map (
         clk => clk,
         rst => reset,
-        en => '1',
+        en => MEM_WB_Write,
         INN => MEM_WB_Pipe_Sig_In,
         OUTT => MEM_WB_Pipe_Sig_Out
     );
 
     -- Instantiate Memory
-    Read_en_Or_1 <= Read_en or '1';  -- Example logic to ensure read enable is active
+    Read_en_Or_PC_Write <= Read_en or PC_Write;  
     Mem_Addr <= PC_Out when ((Read_en or Write_en) = '0') else Mem_Addr_Out; -- memory address mux logic
     Memory_Block: entity work.Memory 
         Generic map (
@@ -86,24 +97,23 @@ architecture arch_cpu of cpu is
         port map (
             clk => clk,
             reset => reset,
-            re_en => Read_en_Or_1 ,  -- Placeholder, connect as needed
-            wr_en => Write_en,  -- Placeholder, connect as needed
-            addr => Mem_Addr(11 downto 0),  -- Assuming word-aligned addresses
-            data_in => Mem_Write_Data,  -- Connect as needed
-            data_out => Mem_Read_Data  -- Placeholder, connect as needed
+            re_en => Read_en_Or_PC_Write ,  
+            wr_en => Write_en,  
+            addr => Mem_Addr(11 downto 0),  
+            data_in => Mem_Write_Data,  
+            data_out => Mem_Read_Data  
         );
-        Read_en_Or_1 <= Read_en or '1';  -- Example logic to ensure read enable is active
 
     -- Instantiate Fetch Stage
     Fetch_Stage_Inst : entity work.Fetch_Stage
         port map (
             clk => clk,
             reset => reset,
-            Stall => '0',  -- Placeholder, connect as needed : TODO
-            Jump_Mem => MEM_WB_Pipe_Sig_Out.control_flags.Jump_Mem,  -- Placeholder, connect as needed
-            branch_fetch => branch_fetch,  -- Placeholder, connect as needed
-            Branch_Target => EX_MEM_Pipe_Sig_Out.Offset,  -- Placeholder, connect as needed
-            Mem_Data_In => Mem_Read_Data,  -- Placeholder, connect as needed
+            PC_Write => PC_Write,  
+            Mem_Data_In => Mem_Read_Data,
+            Jump_Mem => MEM_WB_Pipe_Sig_Out.control_flags.Jump_Mem,  
+            branch_fetch => branch_fetch,  
+            Branch_Target => EX_MEM_Pipe_Sig_Out.Offset, 
             IN_Port_Data => In_Port,
             PC_Out => PC_Out,  
             IF_ID_Out => IF_ID_Pipe_Sig_In
@@ -120,9 +130,9 @@ architecture arch_cpu of cpu is
             WB_WrAddr1 => MEM_WB_Pipe_Sig_Out.Reg_Write_addr_1,
             WB_WrData1 => WB_WrData1,
             
-            WB_WrEn2 => '0',
-            WB_WrAddr2 => (others => '0'),
-            WB_WrData2 => (others => '0'),
+            WB_WrEn2 => '0', -- TODO
+            WB_WrAddr2 => (others => '0'), -- TODO
+            WB_WrData2 => (others => '0'), -- TODO
 
             ID_EX => ID_EX_Pipe_Sig_In
         );
@@ -133,6 +143,11 @@ architecture arch_cpu of cpu is
             clk => clk,
             reset => reset,
             ID_EX_In => ID_EX_Pipe_Sig_Out,
+            ForwardA => ForwardA,
+            ForwardB => ForwardB,
+            ALU_Forwarded_Data_1 => EX_MEM_Pipe_Sig_Out.ALU_Result_1,
+            Mem_Forwarded_Data => WB_WrData1,
+            Mem_Forwarded_In_Port_Data =>  MEM_WB_Pipe_Sig_Out.In_Port,
             EX_MEM_Out => EX_MEM_Pipe_Sig_In
         );
 
@@ -140,11 +155,11 @@ architecture arch_cpu of cpu is
     Memory_Stage_Inst : entity work.Memory_Stage
         port map (
             EX_MEM_In => EX_MEM_Pipe_Sig_Out,
-            Mem_Data_IN => Mem_Read_Data,  -- Placeholder, connect as needed
+            Mem_Data_IN => Mem_Read_Data,  
             Mem_Wr_En => Write_en,  
             Mem_Rd_En => Read_en,  
-            branch_fetch => branch_fetch,  -- New output connection
-            Mem_Write_Data_Out => Mem_Write_Data,  -- Connect as needed
+            branch_fetch => branch_fetch,  
+            Mem_Write_Data_Out => Mem_Write_Data,  
             Mem_Addr_Out => Mem_Addr_Out, 
             Mem_WB_Out => MEM_WB_Pipe_Sig_In
         );
@@ -156,7 +171,38 @@ architecture arch_cpu of cpu is
             reset => reset,
             WB_WrData1 => WB_WrData1,
             MEM_WB => MEM_WB_Pipe_Sig_Out,
-            Out_Port_Data => Out_Port -- Output assignment
+            Out_Port_Data => Out_Port 
+        );
+
+    Hazard_Control_Unit: entity work.Hazard_Unit
+        port map(
+            clk => clk,
+            reset => reset,
+            IF_ID_Reg  => IF_ID_Pipe_Sig_Out,
+            ID_EX_Reg  => ID_EX_Pipe_Sig_Out,
+            EX_MEM_Reg => EX_MEM_Pipe_Sig_Out,
+            MEM_WB_Reg => MEM_WB_Pipe_Sig_Out,
+            instruction => Mem_Read_Data,
+            Branch_Taken => branch_fetch, 
+
+            
+            PC_Write     => PC_Write, 
+            IF_ID_Write  => IF_ID_Write,
+            ID_EX_Write  => ID_EX_Write,
+            EX_MEM_Write => EX_MEM_Write,
+            MEM_WB_Write => MEM_WB_Write,
+
+            -- '1' = Clear Register (Insert Bubble), '0' = Normal
+            IF_ID_Flush  => IF_ID_Flush,
+            ID_EX_Flush  => ID_EX_Flush,
+            EX_MEM_Flush => EX_MEM_Flush,
+
+            -- Forwarding Control Signals (Added)
+            -- "00": No Forwarding (Use RegFile value)
+            -- "10": Forward from EX/MEM (ALU Result)
+            -- "01": Forward from MEM/WB (WriteBack Data)
+            ForwardA     => ForwardA,
+            ForwardB     => ForwardB
         );
     
 end arch_cpu;
