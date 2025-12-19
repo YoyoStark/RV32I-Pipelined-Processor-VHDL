@@ -120,7 +120,7 @@ end process;
     Z <= '1' when result_final = X"00000000" else '0';
     N <= result_final(31);
 
-    CCR <= Z & N & C & '0';
+    CCR <= C & N & Z & '0';
     Result <= result_final;
     Result_2 <= A when IsSwap = '1' else B;
 

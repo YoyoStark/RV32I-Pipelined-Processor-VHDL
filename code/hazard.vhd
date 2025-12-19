@@ -180,12 +180,13 @@ begin
         -- Handles EX Hazard (Distance 1) and MEM Hazard (Distance 2)
         -- Priority: EX Hazard overrides MEM Hazard (most recent value)
         
+        -- TODO handle swap
         -- Forwarding for Operand A (Rs)
-        if (((EX_MEM_Reg.Control_Flags.RegWrite = '1') and (EX_MEM_Reg.Reg_Write_addr_1 = Rs_Addr_EX))
-        or ((EX_MEM_Reg.Control_Flags.RegWrite2 = '1') and (EX_MEM_Reg.Reg_Write_addr_2 = Rs_Addr_EX))) then
+        if (((EX_MEM_Reg.Control_Flags.RegWrite = '1') and (EX_MEM_Reg.Reg_Write_addr_1 /= "000") and (EX_MEM_Reg.Reg_Write_addr_1 = Rs_Addr_EX))
+        or ((EX_MEM_Reg.Control_Flags.RegWrite2 = '1') and (EX_MEM_Reg.Reg_Write_addr_2 /= "000") and (EX_MEM_Reg.Reg_Write_addr_2 = Rs_Addr_EX))) then
             ForwardA <= "10"; -- Forward from EX/MEM
-        elsif (((MEM_WB_Reg.Control_Flags.RegWrite = '1') and (MEM_WB_Reg.Reg_Write_addr_1 = Rs_Addr_EX))
-        or ((MEM_WB_Reg.Control_Flags.RegWrite2 = '1') and (MEM_WB_Reg.Reg_Write_addr_2 = Rs_Addr_EX))) then
+        elsif (((MEM_WB_Reg.Control_Flags.RegWrite = '1') and (MEM_WB_Reg.Reg_Write_addr_1 /= "000") and (MEM_WB_Reg.Reg_Write_addr_1 = Rs_Addr_EX))
+        or ((MEM_WB_Reg.Control_Flags.RegWrite2 = '1') and (MEM_WB_Reg.Reg_Write_addr_2 /= "000") and (MEM_WB_Reg.Reg_Write_addr_2 = Rs_Addr_EX))) then
             ForwardA <= "01"; -- Forward from MEM/WB
         else
             ForwardA <= "00"; -- No Forwarding
@@ -193,11 +194,11 @@ begin
         
         -- Forwarding for Operand B (Rt)
         -- Forwarding for Operand B (Rt)
-        if (((EX_MEM_Reg.Control_Flags.RegWrite = '1') and (EX_MEM_Reg.Reg_Write_addr_1 = Rt_Addr_EX))
-        or ((EX_MEM_Reg.Control_Flags.RegWrite2 = '1') and (EX_MEM_Reg.Reg_Write_addr_2 = Rt_Addr_EX))) then
+        if (((EX_MEM_Reg.Control_Flags.RegWrite = '1') and (EX_MEM_Reg.Reg_Write_addr_1 /= "000") and (EX_MEM_Reg.Reg_Write_addr_1 = Rt_Addr_EX))
+        or ((EX_MEM_Reg.Control_Flags.RegWrite2 = '1') and (EX_MEM_Reg.Reg_Write_addr_2 /= "000") and (EX_MEM_Reg.Reg_Write_addr_2 = Rt_Addr_EX))) then
             ForwardB <= "10"; -- Forward from EX/MEM
-        elsif (((MEM_WB_Reg.Control_Flags.RegWrite = '1') and (MEM_WB_Reg.Reg_Write_addr_1 = Rt_Addr_EX))
-        or ((MEM_WB_Reg.Control_Flags.RegWrite2 = '1') and (MEM_WB_Reg.Reg_Write_addr_2 = Rt_Addr_EX))) then
+        elsif (((MEM_WB_Reg.Control_Flags.RegWrite = '1') and (MEM_WB_Reg.Reg_Write_addr_1 /= "000") and (MEM_WB_Reg.Reg_Write_addr_1 = Rt_Addr_EX))
+        or ((MEM_WB_Reg.Control_Flags.RegWrite2 = '1') and (MEM_WB_Reg.Reg_Write_addr_2 /= "000") and (MEM_WB_Reg.Reg_Write_addr_2 = Rt_Addr_EX))) then
             ForwardB <= "01"; -- Forward from MEM/WB
         else
             ForwardB <= "00"; -- No Forwarding

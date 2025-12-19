@@ -34,7 +34,7 @@ architecture arch_cpu of cpu is
     signal branch_fetch : std_logic;
     signal Write_en : std_logic;
     signal Read_en : std_logic;
-    signal Read_en_Or_1 : std_logic;
+    signal Read_en_Or_PC_Write : std_logic;
     signal PC_Write     : std_logic; 
     signal IF_ID_Write  : std_logic;
     signal ID_EX_Write  : std_logic;
@@ -86,7 +86,7 @@ architecture arch_cpu of cpu is
     );
 
     -- Instantiate Memory
-    Read_en_Or_1 <= Read_en or '1';  -- Example logic to ensure read enable is active
+    Read_en_Or_PC_Write <= Read_en or PC_Write;  
     Mem_Addr <= PC_Out when ((Read_en or Write_en) = '0') else Mem_Addr_Out; -- memory address mux logic
     Memory_Block: entity work.Memory 
         Generic map (
@@ -97,13 +97,12 @@ architecture arch_cpu of cpu is
         port map (
             clk => clk,
             reset => reset,
-            re_en => Read_en_Or_1 ,  -- Placeholder, connect as needed
-            wr_en => Write_en,  -- Placeholder, connect as needed
-            addr => Mem_Addr(11 downto 0),  -- Assuming word-aligned addresses
-            data_in => Mem_Write_Data,  -- Connect as needed
-            data_out => Mem_Read_Data  -- Placeholder, connect as needed
+            re_en => Read_en_Or_PC_Write ,  
+            wr_en => Write_en,  
+            addr => Mem_Addr(11 downto 0),  
+            data_in => Mem_Write_Data,  
+            data_out => Mem_Read_Data  
         );
-        Read_en_Or_1 <= Read_en or '1';  -- Example logic to ensure read enable is active
 
     -- Instantiate Fetch Stage
     Fetch_Stage_Inst : entity work.Fetch_Stage
@@ -131,9 +130,9 @@ architecture arch_cpu of cpu is
             WB_WrAddr1 => MEM_WB_Pipe_Sig_Out.Reg_Write_addr_1,
             WB_WrData1 => WB_WrData1,
             
-            WB_WrEn2 => '0',
-            WB_WrAddr2 => (others => '0'),
-            WB_WrData2 => (others => '0'),
+            WB_WrEn2 => '0', -- TODO
+            WB_WrAddr2 => (others => '0'), -- TODO
+            WB_WrData2 => (others => '0'), -- TODO
 
             ID_EX => ID_EX_Pipe_Sig_In
         );
@@ -144,6 +143,10 @@ architecture arch_cpu of cpu is
             clk => clk,
             reset => reset,
             ID_EX_In => ID_EX_Pipe_Sig_Out,
+            ForwardA => ForwardA,
+            ForwardB => ForwardB,
+            ALU_Forwarded_Data_1 => EX_MEM_Pipe_Sig_Out.ALU_Result_1,
+            Mem_Forwarded_Data => MEM_WB_Pipe_Sig_Out.Mem_Read_Data,
             EX_MEM_Out => EX_MEM_Pipe_Sig_In
         );
 
@@ -151,11 +154,11 @@ architecture arch_cpu of cpu is
     Memory_Stage_Inst : entity work.Memory_Stage
         port map (
             EX_MEM_In => EX_MEM_Pipe_Sig_Out,
-            Mem_Data_IN => Mem_Read_Data,  -- Placeholder, connect as needed
+            Mem_Data_IN => Mem_Read_Data,  
             Mem_Wr_En => Write_en,  
             Mem_Rd_En => Read_en,  
-            branch_fetch => branch_fetch,  -- New output connection
-            Mem_Write_Data_Out => Mem_Write_Data,  -- Connect as needed
+            branch_fetch => branch_fetch,  
+            Mem_Write_Data_Out => Mem_Write_Data,  
             Mem_Addr_Out => Mem_Addr_Out, 
             Mem_WB_Out => MEM_WB_Pipe_Sig_In
         );
@@ -167,7 +170,7 @@ architecture arch_cpu of cpu is
             reset => reset,
             WB_WrData1 => WB_WrData1,
             MEM_WB => MEM_WB_Pipe_Sig_Out,
-            Out_Port_Data => Out_Port -- Output assignment
+            Out_Port_Data => Out_Port 
         );
 
     Hazard_Control_Unit: entity work.Hazard_Unit
@@ -179,7 +182,7 @@ architecture arch_cpu of cpu is
             EX_MEM_Reg => EX_MEM_Pipe_Sig_Out,
             MEM_WB_Reg => MEM_WB_Pipe_Sig_Out,
             instruction => Mem_Read_Data,
-            Branch_Taken => branch_fetch, -- High if Branch condition met in EX stage
+            Branch_Taken => branch_fetch, 
 
             
             PC_Write     => PC_Write, 
