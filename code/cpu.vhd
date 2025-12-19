@@ -110,7 +110,7 @@ architecture arch_cpu of cpu is
         port map (
             clk => clk,
             reset => reset,
-            Stall => '0',  -- Placeholder, connect as needed : TODO
+            PC_Write => PC_Write,  
             Mem_Data_In => Mem_Read_Data,
             Jump_Mem => MEM_WB_Pipe_Sig_Out.control_flags.Jump_Mem,  
             branch_fetch => branch_fetch,  
@@ -172,6 +172,8 @@ architecture arch_cpu of cpu is
 
     Hazard_Control_Unit: entity work.Hazard_Unit
         port map(
+            clk => clk,
+            reset => reset,
             IF_ID_Reg  => IF_ID_Pipe_Sig_Out,
             ID_EX_Reg  => ID_EX_Pipe_Sig_Out,
             EX_MEM_Reg => EX_MEM_Pipe_Sig_Out,

@@ -9,7 +9,7 @@ entity Fetch_Stage is
         reset         : in  std_logic;
         
         -- Control Inputs
-        Stall         : in  std_logic;                      -- 1=Freeze PC (Hazard Solution)
+        PC_Write         : in  std_logic;                      -- 1=Freeze PC (Hazard Solution)
         Jump_Mem     : in  std_logic;   -- From mem stage (for call/ret/rti)
         branch_fetch     : in  std_logic;   -- From mem stage (for jc/jz/jnz)
 
@@ -59,11 +59,11 @@ begin
                 start_up_flag_2<='0';
             end if;
 
-            if Stall = '0' then 
+            if PC_Write = '1' then 
                 -- Only update PC if we are NOT stalled by the Memory Stage
                 PC_Reg <= Next_PC;
             end if;
-            -- If Stall = '1', PC_Reg retains value (latches internally)
+            -- If PC_Write = '0', PC_Reg retains value (latches internally)
         end if;
     end process;
 
