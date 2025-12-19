@@ -44,8 +44,8 @@ architecture arch_cpu of cpu is
     signal IF_ID_Flush  : std_logic;
     signal ID_EX_Flush  : std_logic;
     signal EX_MEM_Flush : std_logic;
-    signal ForwardA : std_logic_vector(1 downto 0);
-    signal ForwardB : std_logic_vector(1 downto 0);
+    signal ForwardA : std_logic_vector(2 downto 0);
+    signal ForwardB : std_logic_vector(2 downto 0);
 
     begin
         -- Instantiate pipeline registers
@@ -146,7 +146,8 @@ architecture arch_cpu of cpu is
             ForwardA => ForwardA,
             ForwardB => ForwardB,
             ALU_Forwarded_Data_1 => EX_MEM_Pipe_Sig_Out.ALU_Result_1,
-            Mem_Forwarded_Data => MEM_WB_Pipe_Sig_Out.Mem_Read_Data,
+            Mem_Forwarded_Data => WB_WrData1,
+            Mem_Forwarded_In_Port_Data =>  MEM_WB_Pipe_Sig_Out.In_Port,
             EX_MEM_Out => EX_MEM_Pipe_Sig_In
         );
 

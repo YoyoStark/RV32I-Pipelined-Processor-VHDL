@@ -9,10 +9,11 @@ entity Stage_Execute is
         reset : in  STD_LOGIC;
         -- Inputs from ID/EX Register
         ID_EX_In    : in t_ID_EX_Pipe;
-        ForwardA    : in std_logic_vector(1 downto 0);
-        ForwardB    : in std_logic_vector(1 downto 0);
+        ForwardA    : in std_logic_vector(2 downto 0);
+        ForwardB    : in std_logic_vector(2 downto 0);
         ALU_Forwarded_Data_1    : in std_logic_vector(31 downto 0);
         Mem_Forwarded_Data    : in std_logic_vector(31 downto 0);
+        Mem_Forwarded_In_Port_Data   : in std_logic_vector(31 downto 0);
 
         -- Outputs to EX/MEM Register
         EX_MEM_Out  : out t_EX_MEM_Pipe
@@ -78,18 +79,20 @@ begin
     );
     -- 1. Input A Setup 
     Src_A <= 
-            ALU_Forwarded_Data_1 when ForwardA = "10" else 
-            Mem_Forwarded_Data when ForwardA = "01" else
+            Mem_Forwarded_In_Port_Data when ForwardA = "100" else
+            ID_EX_In.IN_Port when ForwardA = "011" else
+            ALU_Forwarded_Data_1 when ForwardA = "010" else 
+            Mem_Forwarded_Data when ForwardA = "001" else
             ID_EX_In.Reg_Read_Data_1 when ID_EX_In.Control_Flags.SP_Write = '0' else
             Current_SP;
 
     -- 2. Input B Setup (Mux between Register and Immediate)
     -- If ALUSrc='00' use Reg_Data_2, If '01' use Immediate, if '10' use 1 
     Src_B <= 
-        ALU_Forwarded_Data_1 when ForwardB = "10" else 
-        Mem_Forwarded_Data when ForwardB = "01" else
-        ID_EX_In.Reg_Read_Data_2  when ID_EX_In.Control_Flags.ALUSrc = "00" else 
-        Extended_Imm              when ID_EX_In.Control_Flags.ALUSrc = "01" else
+        ALU_Forwarded_Data_1 when ForwardB = "010" else 
+        Mem_Forwarded_Data when ForwardB = "001" else
+        ID_EX_In.Reg_Read_Data_2  when ID_EX_In.Control_Flags.ALUSrc = "000" else 
+        Extended_Imm              when ID_EX_In.Control_Flags.ALUSrc = "001" else
         x"00000001";            
         
     -- 3. ALU Instantiation
