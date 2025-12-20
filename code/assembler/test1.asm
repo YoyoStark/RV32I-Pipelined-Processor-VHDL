@@ -12,6 +12,8 @@ A0
 NOP            #No change
 INC R1
 INC R1
-IADD R2, R1, A # C
+LDM R2, 5
 
+STD R1, 200(R2) # Mem[205(hexa)]= 2
+LDD R5, 200(R2)
 HLT
