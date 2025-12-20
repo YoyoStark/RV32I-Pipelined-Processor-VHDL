@@ -1,10 +1,11 @@
 # ModelSim / QuestaSim compiled library
-work/
+code/work/
 
 # Simulation artifacts and logs
-transcript
-vsim.wlf
-*.wlf
+code/transcript
+code/vsim.wlf
+code/components/memory/program2.mem
+code/*.wlf
 
 # Project files (optional - if you want to ignore local project settings)
 *.mpf
