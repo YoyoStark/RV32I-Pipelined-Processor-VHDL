@@ -27,10 +27,10 @@ compile:
 	vcom Pipeline_Registers\MEM_WB.vhd
 
 	vcom stages\Fetch.vhd
-	vcom stages\Memory_Stage.vhd
-	vcom stages\Writeback.vhd
 	vcom stages\Decode.vhd
 	vcom stages\Execute.vhd
+	vcom stages\Memory_Stage.vhd
+	vcom stages\Writeback.vhd
 
 	vcom hazard.vhd
 	vcom cpu.vhd
