@@ -32,6 +32,7 @@ compile:
 	vcom stages\Memory_Stage.vhd
 	vcom stages\Writeback.vhd
 
+	vcom components\Dynamic_Branch_Prediction\DBP.vhd
 	vcom hazard.vhd
 	vcom cpu.vhd
 

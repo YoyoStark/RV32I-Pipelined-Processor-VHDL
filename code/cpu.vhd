@@ -61,23 +61,33 @@ architecture arch_cpu of cpu is
     signal R0_out_sig, R1_out_sig, R2_out_sig, R3_out_sig : std_logic_vector(31 downto 0);
     signal R4_out_sig, R5_out_sig, R6_out_sig, R7_out_sig : std_logic_vector(31 downto 0);
 
+    signal Branch_Executed : std_logic;
+
+    signal update_PC_en :  std_logic;
+    signal new_PC :  STD_LOGIC_VECTOR (31 downto 0);
+    signal predict_taken :  std_logic;
+
+    signal IF_ID_Flush_Or_Wrong_Prediction : std_logic;
+    signal ID_EX_Flush_Or_Wrong_Prediction : std_logic;
     begin
         -- Instantiate pipeline registers
+    IF_ID_Flush_Or_Wrong_Prediction <=IF_ID_Flush or update_PC_en;
     Pipe_IF_ID_Inst : entity work.Pipe_IF_ID
         port map (
             clk => clk,
             rst => reset,
             en => IF_ID_Write,
-            flush => IF_ID_Flush,
+            flush => IF_ID_Flush_Or_Wrong_Prediction,
             INN => IF_ID_Pipe_Sig_In,
             OUTT => IF_ID_Pipe_Sig_Out
         );
+    ID_EX_Flush_Or_Wrong_Prediction <=ID_EX_Flush or update_PC_en;
     Pipe_ID_EX_Inst : entity work.Pipe_ID_EX
         port map (
             clk => clk,
             rst => reset,
             en => ID_EX_Write,
-            flush => ID_EX_Flush,
+            flush => ID_EX_Flush_Or_Wrong_Prediction,
             INN => ID_EX_Pipe_Sig_In,
             OUTT => ID_EX_Pipe_Sig_Out
         );
@@ -127,6 +137,9 @@ architecture arch_cpu of cpu is
             Mem_Data_In => Mem_Read_Data,
             Jump_Mem => MEM_WB_Pipe_Sig_Out.control_flags.Jump_Mem,  
             branch_fetch => branch_fetch,  
+            update_PC_en => update_PC_en,
+            new_PC => new_PC,
+            predict_taken => predict_taken,
             Branch_Target => EX_MEM_Pipe_Sig_Out.Offset, 
             IN_Port_Data => In_Port,
             PC_Out => PC_Out,  
@@ -234,6 +247,22 @@ architecture arch_cpu of cpu is
             ForwardA     => ForwardA,
             ForwardB     => ForwardB
         );
+        -- TODO revise if/id, id/ex flush
+
+        Branch_Executed <= EX_MEM_Pipe_Sig_Out.Control_Flags.Branch(0) or EX_MEM_Pipe_Sig_Out.Control_Flags.Branch(1);
+        Dynamic_Prediction_Unit: entity work.Dynamic_Branch_Prediction
+            port map(
+                clk    => clk,
+                reset  => reset,
+                opcode => Mem_Read_Data(31 downto 22),
+                Branch_Executed     => Branch_Executed,
+                PC_Plus_1 => EX_MEM_Pipe_Sig_Out.PC_Plus_1,
+                Branch_Target => EX_MEM_Pipe_Sig_Out.Offset,
+                Branch_Taken => branch_fetch,
+                update_PC_en => update_PC_en,
+                new_PC => new_PC,
+                predict_taken => predict_taken  
+            );
 
         DBG_R0 <= R0_out_sig;
         DBG_R1 <= R1_out_sig;
