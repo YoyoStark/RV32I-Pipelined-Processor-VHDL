@@ -55,14 +55,14 @@ BEGIN
             -- ALUSrc Logic
             case opcode is
                 -- ALUSrc = 0 for these opcodes
-                when "0000001000" | "0000001001" | "0000001010" | "0000000100" | "0000001100" | "0000001110" =>
-                    new_flags.ALUSrc := "00";
+                when "0000100110" | "0000111000" | "1000001000" | "1100100110" | "0100110000" | "0100100110" | "1100110000" =>
+                    new_flags.ALUSrc := "10";
                 -- ALUSrc = 1 for these opcodes
                 when "0100001000" | "0100011000" | "0100001011" | "0100000000" =>
                     new_flags.ALUSrc := "01";
                 -- ALUSrc = 2 for everything else
                 when others =>
-                    new_flags.ALUSrc := "10";
+                    new_flags.ALUSrc := "00";
             end case;
 
             -- Branch = (bit_7 << 1) + bit_6
