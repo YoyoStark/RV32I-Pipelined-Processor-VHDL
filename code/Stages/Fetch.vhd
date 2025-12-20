@@ -12,7 +12,9 @@ entity Fetch_Stage is
         PC_Write         : in  std_logic;                      -- 1=Freeze PC (Hazard Solution)
         Jump_Mem     : in  std_logic;   -- From mem stage (for call/ret/rti)
         branch_fetch     : in  std_logic;   -- From mem stage (for jc/jz/jnz)
-
+        update_PC_en : in std_logic;
+        new_PC : in std_logic_vector(31 downto 0);
+        Predict_Taken : in std_logic;
         -- Data Inputs
         Branch_Target : in  std_logic_vector(11 downto 0);  -- From EX Stage (for JMP/Branch)
         Mem_Data_In   : in  std_logic_vector(31 downto 0);  -- SHARED BUS: Instruction OR mem Return Addr
@@ -61,7 +63,11 @@ begin
 
             if PC_Write = '1' then 
                 -- Only update PC if we are NOT stalled by the Memory Stage
-                PC_Reg <= Next_PC;
+                if update_PC_en = '1' then
+                    PC_Reg <= new_PC;
+                else
+                    PC_Reg <= Next_PC;
+                end if;
             end if;
             -- If PC_Write = '0', PC_Reg retains value (latches internally)
         end if;
@@ -82,19 +88,31 @@ begin
     -- 3. Next PC Logic (The 4-to-1 Mux)
     PC_Plus_1 <= std_logic_vector(unsigned(PC_Reg) + 1);
     
-    process(PCSrc, PC_Plus_1, Branch_Target, Mem_Data_In)
+    process(PCSrc, PC_Plus_1, Mem_Data_In, Predict_Taken)
     begin
-        case PCSrc is
-            when "00" =>   Next_PC <= PC_Plus_1;      -- Normal Flow
-            when "01" =>   Next_PC <= Mem_Data_In;    -- RET / RTI / Reset (From Memory!)
-            when "10" =>   Next_PC <= std_logic_vector(resize(unsigned(Mem_Data_In(11 downto 0)), 32));  -- JMP / Call / Branch Taken
-            when "11" =>   Next_PC <= std_logic_vector(resize(unsigned(Branch_Target), 32));  -- JMP / Call / Branch Taken
-            when others => Next_PC <= PC_Plus_1;
-        end case;
+        if PCSrc = "00" then
+            Next_PC <= PC_Plus_1; 
+        elsif PCSrc = "01" then
+            Next_PC <= Mem_Data_In;
+        elsif PCSrc = "10" then
+            Next_PC <= std_logic_vector(resize(unsigned(Mem_Data_In(11 downto 0)), 32));
+        elsif Predict_Taken = '1' then
+            Next_PC <= std_logic_vector(resize(unsigned(Mem_Data_In(11 downto 0)), 32));
+        else 
+            Next_PC <= PC_Plus_1; 
+        end if;
+
+        -- case PCSrc is
+        --     when "00" =>   Next_PC <= PC_Plus_1;      -- Normal Flow
+        --     when "01" =>   Next_PC <= Mem_Data_In;    -- RET / RTI / Reset (From Memory!)
+        --     when "10" =>   Next_PC <= std_logic_vector(resize(unsigned(Mem_Data_In(11 downto 0)), 32));  -- JMP / Call / Branch Taken
+        --     -- when "11" =>   Next_PC <= std_logic_vector(resize(unsigned(Branch_Target), 32));  -- JMP / Call / Branch Taken
+        --     when others => Next_PC <= PC_Plus_1;
+        -- end case;
     end process;
 
     -- 4. Outputs
-    PC_Out          <= PC_Reg;     -- Sent to Top Level to fight for Memory Access
+    PC_Out          <= PC_Reg;     -- Sent to Top Level to fight for Memory Access 
     IF_ID_Out.PC_Plus_1   <= PC_Plus_1;  -- Sent to IF/ID
     IF_ID_Out.Instruction <= Mem_Data_In when start_up_flag='0' else C_IF_ID_RESET.instruction;-- The data on the bus IS the instruction
                                    -- (Note: If Stalled, IF/ID reg will ignore this anyway)
