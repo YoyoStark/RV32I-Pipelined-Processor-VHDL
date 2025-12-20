@@ -114,9 +114,12 @@ def encode_line(line):
             rsrc1 = reg_bin(tokens[2])
             rsrc2 = reg_bin(tokens[3])
 
-        elif instr in {"MOV", "SWAP"}:
+        elif instr in {"MOV"}:
             rsrc1 = reg_bin(tokens[1])
             rdst = reg_bin(tokens[2])
+        elif instr in {"SWAP"}:
+            rsrc1 = reg_bin(tokens[1])
+            rsrc2 = reg_bin(tokens[2])
 
         return opcode + rsrc1 + rsrc2 + rdst + "0" * 13
 

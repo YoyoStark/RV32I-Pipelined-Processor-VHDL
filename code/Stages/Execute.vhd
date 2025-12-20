@@ -9,10 +9,14 @@ entity Stage_Execute is
         reset : in  STD_LOGIC;
         -- Inputs from ID/EX Register
         ID_EX_In    : in t_ID_EX_Pipe;
-        ForwardA    : in std_logic_vector(2 downto 0);
-        ForwardB    : in std_logic_vector(2 downto 0);
+        ForwardA    : in std_logic_vector(3 downto 0);
+        ForwardB    : in std_logic_vector(3 downto 0);
         ALU_Forwarded_Data_1    : in std_logic_vector(31 downto 0);
         Mem_Forwarded_Data    : in std_logic_vector(31 downto 0);
+        ALU_Result_1_EX_MEM    : in std_logic_vector(31 downto 0);
+        ALU_Result_1_MEM_WB    : in std_logic_vector(31 downto 0);
+        ALU_Result_2_EX_MEM    : in std_logic_vector(31 downto 0);
+        ALU_Result_2_MEM_WB    : in std_logic_vector(31 downto 0);
         Mem_Forwarded_In_Port_Data   : in std_logic_vector(31 downto 0);
 
         -- Outputs to EX/MEM Register
@@ -79,20 +83,28 @@ begin
     );
     -- 1. Input A Setup 
     Src_A <= 
-            Mem_Forwarded_In_Port_Data when ForwardA = "100" else
-            ID_EX_In.IN_Port when ForwardA = "011" else
-            ALU_Forwarded_Data_1 when ForwardA = "010" else 
-            Mem_Forwarded_Data when ForwardA = "001" else
+            ALU_Result_1_EX_MEM when ForwardA ="0101" else
+            ALU_Result_1_MEM_WB when ForwardA ="0110" else
+            ALU_Result_2_EX_MEM when ForwardA ="0111" else
+            ALU_Result_2_MEM_WB when ForwardA ="1000" else
+            Mem_Forwarded_In_Port_Data when ForwardA = "0100" else
+            ID_EX_In.IN_Port when ForwardA = "0011" else
+            ALU_Forwarded_Data_1 when ForwardA = "0010" else 
+            Mem_Forwarded_Data when ForwardA = "0001" else
             ID_EX_In.Reg_Read_Data_1 when ID_EX_In.Control_Flags.SP_Write = '0' else
             Current_SP;
 
     -- 2. Input B Setup (Mux between Register and Immediate)
     -- If ALUSrc='00' use Reg_Data_2, If '01' use Immediate, if '10' use 1 
     Src_B <= 
-        ALU_Forwarded_Data_1 when ForwardB = "010" else 
-        Mem_Forwarded_Data when ForwardB = "001" else
-        ID_EX_In.Reg_Read_Data_2  when ID_EX_In.Control_Flags.ALUSrc = "000" else 
-        Extended_Imm              when ID_EX_In.Control_Flags.ALUSrc = "001" else
+        ALU_Result_1_EX_MEM when ForwardB ="0101" else
+        ALU_Result_1_MEM_WB when ForwardB ="0110" else
+        ALU_Result_2_EX_MEM when ForwardB ="0111" else
+        ALU_Result_2_MEM_WB when ForwardB ="1000" else
+        ALU_Forwarded_Data_1 when ForwardB = "0010" else 
+        Mem_Forwarded_Data when ForwardB = "0001" else
+        ID_EX_In.Reg_Read_Data_2  when ID_EX_In.Control_Flags.ALUSrc = "00" else 
+        Extended_Imm              when ID_EX_In.Control_Flags.ALUSrc = "01" else
         x"00000001";            
         
     -- 3. ALU Instantiation
@@ -120,8 +132,11 @@ begin
     -- Memory Write Data
     EX_MEM_Out.Mem_Write_Data <= ID_EX_In.Reg_Read_Data_2; 
 
-    EX_MEM_Out.Reg_Write_addr_1 <= ID_EX_In.Rdst_addr;  -- TODO
-    EX_MEM_Out.Reg_Write_addr_2 <= ID_EX_In.Rsrc2_addr;  -- TODO
+    EX_MEM_Out.Reg_Write_addr_1 <= 
+                                ID_EX_In.Rsrc1_addr when (ID_EX_In.Control_Flags.Swap = '1') else 
+                                ID_EX_In.Rdst_addr when ID_EX_In.Control_Flags.RegDst = '1' else
+                                ID_EX_In.Rsrc2_addr;  
+    EX_MEM_Out.Reg_Write_addr_2 <= ID_EX_In.Rsrc2_addr;  
 
     -- CCR Mapping (Mapping 4-bit ALU CCR to 3-bit Pipe CCR)
     EX_MEM_Out.CCR(2) <= ALU_CCR_Sig(3); -- C

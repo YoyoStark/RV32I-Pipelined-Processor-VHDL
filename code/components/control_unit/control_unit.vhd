@@ -102,6 +102,15 @@ BEGIN
                 new_flags.Out_Write := '0';
             end if;
 
+            -- SWAP
+            if opcode = "1000001111" then
+                new_flags.Swap := '1';
+                new_flags.RegWrite2 := '1';
+            else
+                new_flags.Swap := '0';
+                new_flags.RegWrite2 := '0';
+            end if;
+
         end if;
         control_flags <= new_flags;
     end process;

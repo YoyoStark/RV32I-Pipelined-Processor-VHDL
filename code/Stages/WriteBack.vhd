@@ -15,6 +15,9 @@ entity writeback is
         WB_WrEn1   : out std_logic;
         WB_WrAddr1 : out std_logic_vector(2 downto 0);
         WB_WrData1 : out std_logic_vector(31 downto 0);
+        WB_WrEn2   : out std_logic;
+        WB_WrAddr2 : out std_logic_vector(2 downto 0);
+        WB_WrData2 : out std_logic_vector(31 downto 0);
         WB_RegWrite: out std_logic;
         Out_Port_Data: out std_logic_vector(31 downto 0)
     );
@@ -25,18 +28,21 @@ architecture rtl of writeback is
 begin
 
     WB_WrEn1 <= MEM_WB.Control_Flags.RegWrite;
+    WB_WrEn2 <= MEM_WB.Control_Flags.RegWrite2;
 
     WB_WrAddr1 <= MEM_WB.Reg_Write_addr_1;
+    WB_WrAddr2 <= MEM_WB.Reg_Write_addr_2;
 
     WB_RegWrite <= MEM_WB.Control_Flags.RegWrite;
 
-    with MEM_WB.Control_Flags.MemToReg select
-        WB_WrData1 <=
-            MEM_WB.ALU_Result_1  when "00",  -- ALU result
-            MEM_WB.Mem_Read_Data when "01",  -- Memory
-            MEM_WB.IN_Port       when "10",  -- Input port
-            (others => '0')      when others;
+    WB_WrData1 <=
+                MEM_WB.ALU_Result_1  when (MEM_WB.Control_Flags.MemToReg = "00") or (MEM_WB.Control_Flags.Swap = '1') else  -- ALU result
+                MEM_WB.Mem_Read_Data when MEM_WB.Control_Flags.MemToReg = "01" else  -- Memory
+                MEM_WB.IN_Port       when (MEM_WB.Control_Flags.MemToReg = "10") and (MEM_WB.Control_Flags.Swap = '0') else  -- Input port
+                (others => '0');      
 
+    WB_WrData2 <= MEM_WB.ALU_Result_2;
+    
     process(clk, reset)
     begin
         if reset = '1' then

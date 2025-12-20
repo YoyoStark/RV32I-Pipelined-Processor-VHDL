@@ -91,11 +91,11 @@ begin
             rst     => reset,
 
             WrEn1   => WB_WrEn1,
-            WrEn2   => '0',           -- only one WB port used
+            WrEn2   => WB_WrEn2,           -- only one WB port used
             WrAddr1 => WB_WrAddr1,
-            WrAddr2 => (others => '0'),
+            WrAddr2 => WB_WrAddr2,
             WrData1 => WB_WrData1,
-            WrData2 => (others => '0'),
+            WrData2 => WB_WrData2,
 
             RdAddr1 => rd_addr1,
             RdAddr2 => rd_addr2,
