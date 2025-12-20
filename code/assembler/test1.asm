@@ -10,16 +10,8 @@ A0
 
 .ORG A0
 NOP            #No change
-NOT R1         #R1 =FFFFFFFF , C--> no change, N --> 1, Z --> 0
-INC R1	       #R1 =00000000 , C --> 1 , N --> 0 , Z --> 1
-IN R1	       #R1= 5,add 5 on the in port,flags no change	
-IN R2          #R2= 10,add 10 on the in port, flags no change
-NOT R2	       #R2= FFFFFFEF, C --> no change, N -->1,Z --> 0
-INC R1         #R1= 6, C --> 0, N --> 0, Z--> 0
-OUT R1
-OUT R2
-SETC	       C --> 1, N --> no change, Z --> no change
-INC R2	       #R2= FFFFFFF0, C --> 0, N -->1, Z --> 0
-OUT R2
+INC R1
+INC R1
+IADD R2, R1, A # C
 
 HLT

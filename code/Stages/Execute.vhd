@@ -132,7 +132,10 @@ begin
     -- Memory Write Data
     EX_MEM_Out.Mem_Write_Data <= ID_EX_In.Reg_Read_Data_2; 
 
-    EX_MEM_Out.Reg_Write_addr_1 <= ID_EX_In.Rsrc1_addr when (ID_EX_In.Control_Flags.Swap = '1') else ID_EX_In.Rdst_addr;  
+    EX_MEM_Out.Reg_Write_addr_1 <= 
+                                ID_EX_In.Rsrc1_addr when (ID_EX_In.Control_Flags.Swap = '1') else 
+                                ID_EX_In.Rdst_addr when ID_EX_In.Control_Flags.RegDst = '1' else
+                                ID_EX_In.Rsrc2_addr;  
     EX_MEM_Out.Reg_Write_addr_2 <= ID_EX_In.Rsrc2_addr;  
 
     -- CCR Mapping (Mapping 4-bit ALU CCR to 3-bit Pipe CCR)
