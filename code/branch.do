@@ -7,6 +7,7 @@ vcom -work work components/ALU/CarrySelecterAdder_N.vhd
 vcom -work work components/ALU/Adder_N.vhd
 vcom -work work components/ALU/ALU.vhd
 vcom -work work components/register_file/register_file.vhd
+vcom -work work components/Dynamic_Branch_Prediction/DBP.vhd
 
 vcom -work work components/memory/memory.vhd
 vcom -work work components/memory/sp.vhd
