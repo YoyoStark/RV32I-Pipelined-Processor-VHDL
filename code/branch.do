@@ -80,11 +80,60 @@ add wave sim:/cpu/Execute_Stage_Inst/Current_SP
 add wave sim:/cpu/PC_Out
 
 # ==================================================
-# RUN SIMULATION
+# CLOCK
+# ==================================================
+force -freeze sim:/cpu/clk 0 0, 1 25 ns -r 50 ns
+
+# ==================================================
+# RESET
+# ==================================================
+force sim:/cpu/reset 1
+run 100 ns
+force sim:/cpu/reset 0
+
+# Default input
+force sim:/cpu/In_Port 32'h00000000
+
+# ==================================================
+# INPUT PORT TIMING
+# 1 cycle = 50 ns → 5 cycles = 250 ns
 # ==================================================
 
-force -freeze sim:/cpu/clk 0 0, 1 {50 ps} -r 100
-force -freeze sim:/cpu/reset 1 0 
-run
-force -freeze sim:/cpu/reset 0 0
-run 1000ns
+# IN R1 = 30h
+run 250 ns
+force sim:/cpu/In_Port 32'h00000030
+
+# IN R2 = 50h
+run 50 ns
+force sim:/cpu/In_Port 32'h00000050
+
+# IN R3 = 100h
+run 50 ns
+force sim:/cpu/In_Port 32'h00000100
+
+# IN R4 = 300h
+run 50 ns
+force sim:/cpu/In_Port 32'h00000300
+
+# ---------- HW Interrupt ----------
+# IN R7 = 5h
+run 500 ns
+force sim:/cpu/In_Port 32'h00000005
+
+# ---------- Later ----------
+# IN R1 = 60h
+run 300 ns
+force sim:/cpu/In_Port 32'h00000060
+
+# IN R1 = 70h
+run 300 ns
+force sim:/cpu/In_Port 32'h00000070
+
+# IN R6 = 700h
+run 300 ns
+force sim:/cpu/In_Port 32'h00000700
+
+# ==================================================
+# RUN TO END
+# ==================================================
+run 5 us
