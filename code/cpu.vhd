@@ -37,6 +37,7 @@ architecture arch_cpu of cpu is
     signal Mem_Write_Data : std_logic_vector(31 downto 0);
     signal PC_Out : std_logic_vector(31 downto 0);
     signal WB_WrData1 : std_logic_vector(31 downto 0);
+    signal WB_WrData2 : std_logic_vector(31 downto 0);
     signal Mem_Addr_Out : std_logic_vector(31 downto 0);
     signal Mem_Addr : std_logic_vector(31 downto 0);
 
@@ -54,8 +55,8 @@ architecture arch_cpu of cpu is
     signal IF_ID_Flush  : std_logic;
     signal ID_EX_Flush  : std_logic;
     signal EX_MEM_Flush : std_logic;
-    signal ForwardA : std_logic_vector(2 downto 0);
-    signal ForwardB : std_logic_vector(2 downto 0);
+    signal ForwardA : std_logic_vector(3 downto 0);
+    signal ForwardB : std_logic_vector(3 downto 0);
 
     signal R0_out_sig, R1_out_sig, R2_out_sig, R3_out_sig : std_logic_vector(31 downto 0);
     signal R4_out_sig, R5_out_sig, R6_out_sig, R7_out_sig : std_logic_vector(31 downto 0);
@@ -140,12 +141,13 @@ architecture arch_cpu of cpu is
             IF_ID => IF_ID_Pipe_Sig_Out,
 
             WB_WrEn1 => MEM_WB_Pipe_Sig_Out.Control_Flags.RegWrite,
+            WB_WrEn2 => MEM_WB_Pipe_Sig_Out.Control_Flags.RegWrite2,
             WB_WrAddr1 => MEM_WB_Pipe_Sig_Out.Reg_Write_addr_1,
+            WB_WrAddr2 => MEM_WB_Pipe_Sig_Out.Reg_Write_addr_2,
             WB_WrData1 => WB_WrData1,
+            WB_WrData2 => WB_WrData2,
             
-            WB_WrEn2 => '0', -- TODO
-            WB_WrAddr2 => (others => '0'), -- TODO
-            WB_WrData2 => (others => '0'), -- TODO
+            
 
             ID_EX => ID_EX_Pipe_Sig_In,
 
@@ -170,6 +172,10 @@ architecture arch_cpu of cpu is
             ForwardB => ForwardB,
             ALU_Forwarded_Data_1 => EX_MEM_Pipe_Sig_Out.ALU_Result_1,
             Mem_Forwarded_Data => WB_WrData1,
+            ALU_Result_1_EX_MEM => EX_MEM_Pipe_Sig_Out.ALU_Result_1,
+            ALU_Result_1_MEM_WB => MEM_WB_Pipe_Sig_Out.ALU_Result_1,
+            ALU_Result_2_EX_MEM => EX_MEM_Pipe_Sig_Out.ALU_Result_2,
+            ALU_Result_2_MEM_WB => MEM_WB_Pipe_Sig_Out.ALU_Result_2,
             Mem_Forwarded_In_Port_Data =>  MEM_WB_Pipe_Sig_Out.In_Port,
             EX_MEM_Out => EX_MEM_Pipe_Sig_In
         );
@@ -193,6 +199,7 @@ architecture arch_cpu of cpu is
             clk => clk,
             reset => reset,
             WB_WrData1 => WB_WrData1,
+            WB_WrData2 => WB_WrData2,
             MEM_WB => MEM_WB_Pipe_Sig_Out,
             Out_Port_Data => Out_Port 
         );
