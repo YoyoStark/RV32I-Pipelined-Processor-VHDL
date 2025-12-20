@@ -3,10 +3,10 @@ use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 use IEEE.STD_LOGIC_TEXTIO.ALL;  -- for to_hstring
 
-entity OneOperand_tb is
-end OneOperand_tb;
+entity One_TB is
+end One_TB;
 
-architecture behavior of OneOperand_tb is
+architecture behavior of One_TB is
     constant CLK_PERIOD : time := 50 ns;
 
     signal clk   : std_logic := '0';
