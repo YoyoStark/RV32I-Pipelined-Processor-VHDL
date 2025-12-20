@@ -6,33 +6,26 @@ entity Hazard_Unit is
     Port (
         clk: std_logic;
         reset: std_logic;
-        -- Pipeline Registers (Inputs for analysis)
-        -- We read the state of the pipeline to detect conflicts
+        
         IF_ID_Reg  : in t_IF_ID_Pipe;
         ID_EX_Reg  : in t_ID_EX_Pipe;
         EX_MEM_Reg : in t_EX_MEM_Pipe;
         MEM_WB_Reg : in t_MEM_WB_Pipe;
         instruction : in std_logic_vector(31 downto 0);
-        -- Additional Control Inputs
         Branch_Taken : in std_logic; -- High if Branch condition met in EX stage
 
-        -- Outputs (Pipeline Controls)
-        -- '1' = Normal Operation, '0' = Stall/Freeze
+        
         PC_Write     : out std_logic; 
         IF_ID_Write  : out std_logic;
         ID_EX_Write  : out std_logic;
         EX_MEM_Write : out std_logic;
         MEM_WB_Write : out std_logic;
 
-        -- '1' = Clear Register (Insert Bubble), '0' = Normal
         IF_ID_Flush  : out std_logic;
         ID_EX_Flush  : out std_logic;
         EX_MEM_Flush : out std_logic;
 
-         -- Forwarding Control Signals (Added)
-        -- "00": No Forwarding (Use RegFile value)
-        -- "10": Forward from EX/MEM (ALU Result)
-        -- "01": Forward from MEM/WB (WriteBack Data)
+       
         ForwardA     : out std_logic_vector(3 downto 0);
         ForwardB     : out std_logic_vector(3 downto 0)
     );
@@ -42,26 +35,22 @@ architecture Behavioral of Hazard_Unit is
     signal Halt_Latched : std_logic;
 
 begin
-    -- 1. SYNCHRONOUS PROCESS: The "Memory" of the Hazard Unit
-    -- This ensures that once HLT is detected, it stays detected until Reset.
+   
     process(clk, reset)
     begin
         if reset = '1' then
             Halt_Latched <= '0';
         elsif rising_edge(clk) then
-            -- If we see HLT on the bus, we lock the state to '1'
             if (EX_MEM_Reg.Control_Flags.MemRead = '0') and (EX_MEM_Reg.Control_Flags.MemWrite = '0') then
 
                 if (instruction(31 downto 22) = "0000000110") then 
                     Halt_Latched <= '1';
                 end if;
             end if;
-            -- Implicit else: Keep Halt_Latched value (Stay frozen)
         end if;
     end process;
 
     process(IF_ID_Reg, ID_EX_Reg, EX_MEM_Reg, MEM_WB_Reg, Branch_Taken, instruction)
-        -- Helper Variables for Readability
         variable Rs_Addr_ID : std_logic_vector(2 downto 0);
         variable Rt_Addr_ID : std_logic_vector(2 downto 0);
         variable Rd_Addr_EX : std_logic_vector(2 downto 0);
@@ -74,7 +63,6 @@ begin
         variable Load_Use   : boolean;
         variable Halt_Active : boolean;
     begin
-        -- 1. Default State: Everything Enabled, No Flushes
         PC_Write     <= '1';
         IF_ID_Write  <= '1';
         ID_EX_Write  <= '1';
@@ -97,25 +85,17 @@ begin
         Rs_Addr_EX := ID_EX_Reg.Rsrc1_addr; 
         Rt_Addr_EX := ID_EX_Reg.Rsrc2_addr;
 
-        -- Check Instruction currently in EX stage
         Rd_Addr_EX := ID_EX_Reg.Rdst_addr; 
         MemRead_EX := ID_EX_Reg.Control_Flags.MemRead;
 
-        -- 3. Detect Conditions
-
-
-        -- B. Structural Hazard (Unified Memory)
-        -- If MEM stage is accessing memory (Read or Write), IF stage cannot fetch.
+        
         if (EX_MEM_Reg.Control_Flags.MemRead = '1') or (EX_MEM_Reg.Control_Flags.MemWrite = '1') then
             Mem_Busy := true;
         else
             Mem_Busy := false;
         end if;
 
-        -- A. Halt Detection
-        -- If HLT is in any active stage, we freeze the processor.
-        -- Assuming 'Halt' is a bit in Control_Flags (from Opcode 1111100000)
-        -- Note: We check ID_EX, EX_MEM, MEM_WB. IF_ID hasn't been decoded yet (Control_Flags not valid).
+        
 
         -- HLT
         if (Halt_Latched = '1') then
@@ -128,44 +108,31 @@ begin
 
         
 
-        -- C. Load-Use Data Hazard
-        -- If EX is loading a value that ID needs immediately.
+        
         Load_Use := false;
         if (MemRead_EX = '1') then
-            -- If destination of Load matches Source 1 or Source 2 of Decode
             if (Rd_Addr_EX = Rs_Addr_ID) or (Rd_Addr_EX = Rt_Addr_ID) then
                 Load_Use := true;
             end if;
         end if;
 
-        -- 4. Resolution Logic (Priority Driven)
 
         
 
         if Mem_Busy then
-            -- Structural Hazard Solution
-            -- 1. Freeze PC (Can't fetch new)
-            -- 2. Freeze IF/ID (Can't update instruction)
-            -- 3. Flush ID/EX (Send a bubble to EX so the pipeline drains while we wait)
+            
             PC_Write    <= '0';
             IF_ID_Write <= '0';
             ID_EX_Flush <= '1'; 
 
         elsif Load_Use then
-            -- Data Hazard Solution (Stall)
-            -- 1. Freeze PC (Retake fetch later)
-            -- 2. Freeze IF/ID (Retake decode later)
-            -- 3. Flush ID/EX (Insert bubble)
+           
             PC_Write    <= '0';
             IF_ID_Write <= '0';
             ID_EX_Flush <= '1';
 
         elsif Branch_Taken = '1' then
-            -- Control Hazard Solution (Flush)
-            -- Branch decided in EX stage. The Instructions in IF and ID are wrong path.
-            -- 1. Flush IF/ID
-            -- 2. Flush ID/EX
-            -- PC is updated automatically by the Branch Mux in Fetch Stage
+            
             IF_ID_Flush <= '1';
             ID_EX_Flush <= '1';
         end if;
@@ -173,14 +140,10 @@ begin
         if Halt_Active then
             PC_Write    <= '0'; -- Stop Fetching
             IF_ID_Flush <= '1'; -- Turn HLT into NOP (Bubble)
-            -- Note: ID_EX_Write etc. remain '1' (Default) unless Mem_Busy set them to '0'.
         end if;
 
-        -- 5. Data Forwarding Logic (Combinational)
-        -- Handles EX Hazard (Distance 1) and MEM Hazard (Distance 2)
-        -- Priority: EX Hazard overrides MEM Hazard (most recent value)
         
-        -- TODO handle swap
+        
         -- Forwarding for Operand A (Rs)
         if ((EX_MEM_Reg.Control_Flags.RegWrite = '1') and (EX_MEM_Reg.Reg_Write_addr_1 /= "000") and (EX_MEM_Reg.Reg_Write_addr_1 = Rs_Addr_EX)) then
             if (EX_MEM_Reg.Control_Flags.Swap = '1') then
@@ -208,7 +171,6 @@ begin
             ForwardA <= "0000"; -- No Forwarding
         end if;
         
-        -- Forwarding for Operand B (Rt)
         -- Forwarding for Operand B (Rt)
         if ((EX_MEM_Reg.Control_Flags.RegWrite = '1') and (EX_MEM_Reg.Reg_Write_addr_1 /= "000") and (EX_MEM_Reg.Reg_Write_addr_1 = Rt_Addr_EX)) then
             if (EX_MEM_Reg.Control_Flags.Swap = '1') then
