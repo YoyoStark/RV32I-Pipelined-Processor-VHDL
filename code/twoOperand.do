@@ -38,7 +38,6 @@ vsim Two_Operand_tb
 # ==================================================
 # CLOCK & RESET
 # ==================================================
-add wave -divider "Clock & Reset"
 add wave sim:/Two_Operand_tb/clk
 add wave sim:/Two_Operand_tb/reset
 
@@ -73,10 +72,9 @@ add wave sim:/Two_Operand_tb/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_2
 # FLAGS
 # ==================================================
 add wave -divider "Flags"
-add wave -divider "Execute Stage - Flags"
 add wave sim:/Two_Operand_tb/DUT/EX_MEM_Pipe_Sig_Out.CCR
 
 # ==================================================
 # RUN SIMULATION
 # ==================================================
-run -all
+run 1000ns

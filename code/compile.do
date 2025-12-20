@@ -38,7 +38,6 @@ vsim cpu_tb_memory
 # ==================================================
 # CLOCK & RESET
 # ==================================================
-add wave -divider "Clock & Reset"
 add wave sim:/cpu_tb_memory/clk
 add wave sim:/cpu_tb_memory/reset
 
@@ -73,10 +72,9 @@ add wave sim:/cpu_tb_memory/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_2
 # FLAGS
 # ==================================================
 add wave -divider "Flags"
-add wave -divider "Execute Stage - Flags"
-add wave sim:/cpu_tb_memory/DUT/EX_MEM_Pipe_Sig_Out.CCR
+add wave sim:/cpu_tb_memory/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_2
 
 # ==================================================
 # RUN SIMULATION
 # ==================================================
-run -all
+run 1000ns

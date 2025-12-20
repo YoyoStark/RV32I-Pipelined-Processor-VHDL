@@ -38,7 +38,6 @@ vsim One_TB
 # ==================================================
 # CLOCK & RESET
 # ==================================================
-add wave -divider "Clock & Reset"
 add wave sim:/One_TB/clk
 add wave sim:/One_TB/reset
 
@@ -73,10 +72,9 @@ add wave sim:/One_TB/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_2
 # FLAGS
 # ==================================================
 add wave -divider "Flags"
-add wave -divider "Execute Stage - Flags"
 add wave sim:/One_TB/DUT/EX_MEM_Pipe_Sig_Out.CCR
 
 # ==================================================
 # RUN SIMULATION
 # ==================================================
-run -all
+run 1000ns
