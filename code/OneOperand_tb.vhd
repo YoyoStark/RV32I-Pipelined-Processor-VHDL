@@ -127,7 +127,7 @@ begin
         ----------------------------------------------------------------
         -- OUT R1
         ----------------------------------------------------------------
-        wait for CLK_PERIOD;
+        wait for CLK_PERIOD*2;
         assert Out_Port = DBG_R1
             report assert_msg("OUT R1", DBG_R1, Out_Port) severity error;
 
@@ -152,7 +152,7 @@ begin
         ----------------------------------------------------------------
         -- OUT R2
         ----------------------------------------------------------------
-        wait for CLK_PERIOD;
+        wait for CLK_PERIOD*2;
         assert Out_Port = DBG_R2
             report assert_msg("OUT R2 2nd time", DBG_R2, Out_Port) severity error;
 

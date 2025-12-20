@@ -31,9 +31,9 @@ vcom -work work stages/Execute.vhd
 vcom -work work hazard.vhd
 
 vcom -work work cpu.vhd
-vcom -work work -2008 cpu_tb.vhd
+vcom -work work -2008 OneOperand_tb.vhd
 
-vsim -voptargs=+acc work.OneOperand_tb
+vsim OneOperand_tb
 
 # ==================================================
 # CLOCK & RESET
