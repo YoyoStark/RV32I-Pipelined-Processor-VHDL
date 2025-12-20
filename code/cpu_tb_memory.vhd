@@ -130,7 +130,7 @@ begin
         ------------------------------------------------------------
         -- ADD R5, R2, R1  => 1E
         ------------------------------------------------------------
-        wait for CLK_PERIOD*3;
+        wait for CLK_PERIOD*2;
         assert DBG_R5 = x"0000001E"
             report assert_msg("R5 after ADD", x"0000001E", DBG_R5)
             severity error;

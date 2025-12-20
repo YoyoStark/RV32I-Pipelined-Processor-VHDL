@@ -31,50 +31,50 @@ vcom -work work stages/Execute.vhd
 vcom -work work hazard.vhd
 
 vcom -work work cpu.vhd
-vcom -work work -2008 OneOperand_tb.vhd
+vcom -work work -2008 cpu_tb_memory.vhd
 
-vsim OneOperand_tb
+vsim cpu_tb_memory
 
 # ==================================================
 # CLOCK & RESET
 # ==================================================
 add wave -divider "Clock & Reset"
-add wave sim:/OneOperand_tb/clk
-add wave sim:/OneOperand_tb/reset
+add wave sim:/cpu_tb_memory/clk
+add wave sim:/cpu_tb_memory/reset
 
 # ==================================================
 # INPUT / OUTPUT PORTS
 # ==================================================
 add wave -divider "I/O Ports"
-add wave sim:/OneOperand_tb/In_Port
-add wave sim:/OneOperand_tb/Out_Port
+add wave sim:/cpu_tb_memory/In_Port
+add wave sim:/cpu_tb_memory/Out_Port
 
 # ==================================================
 # REGISTER FILE
 # ==================================================
 add wave -divider "Registers"
-add wave sim:/OneOperand_tb/DBG_R0
-add wave sim:/OneOperand_tb/DBG_R1
-add wave sim:/OneOperand_tb/DBG_R2
-add wave sim:/OneOperand_tb/DBG_R3
-add wave sim:/OneOperand_tb/DBG_R4
-add wave sim:/OneOperand_tb/DBG_R5
-add wave sim:/OneOperand_tb/DBG_R6
-add wave sim:/OneOperand_tb/DBG_R7
+add wave sim:/cpu_tb_memory/DBG_R0
+add wave sim:/cpu_tb_memory/DBG_R1
+add wave sim:/cpu_tb_memory/DBG_R2
+add wave sim:/cpu_tb_memory/DBG_R3
+add wave sim:/cpu_tb_memory/DBG_R4
+add wave sim:/cpu_tb_memory/DBG_R5
+add wave sim:/cpu_tb_memory/DBG_R6
+add wave sim:/cpu_tb_memory/DBG_R7
 
 # ==================================================
 # ALU
 # ==================================================
 add wave -divider "Execute Stage - ALU"
-add wave sim:/OneOperand_tb/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_1
-add wave sim:/OneOperand_tb/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_2
+add wave sim:/cpu_tb_memory/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_1
+add wave sim:/cpu_tb_memory/DUT/EX_MEM_Pipe_Sig_Out.ALU_Result_2
 
 # ==================================================
 # FLAGS
 # ==================================================
 add wave -divider "Flags"
 add wave -divider "Execute Stage - Flags"
-add wave sim:/OneOperand_tb/DUT/EX_MEM_Pipe_Sig_Out.CCR
+add wave sim:/cpu_tb_memory/DUT/EX_MEM_Pipe_Sig_Out.CCR
 
 # ==================================================
 # RUN SIMULATION
